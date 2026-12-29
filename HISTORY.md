@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.386 brought, as the game's What's new card said it at the time. From 1.386 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.387 brought, as the game's What's new card said it at the time. From 1.387 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.386.1: A sensor night lamp for your home
+
+- In Decorate my home, under Things, there is a sensor night lamp for your cottage: a little round lamp on a stand, with a small round sensor window on the front of its foot.
+- At night it lights up when you walk near it, and stays on for a few seconds after you walk away. Then it dims and goes out. In the daytime it stays off.
+- Its motion sensor notices the warmth of someone moving nearby, and its light sensor tells it when it is dark. A lamp like this saves electricity, because it is only on for a little while each time.
+
+## 1.386.0: Light, temperature, motion or sound sensor?
+
+- A new table, the sensors board, stands west of the house, in the badlands.
+- Each day three cards come up, like street lamps that switch on at dusk, shop doors that open as you walk up or a lamp that switches on when you clap. Say which of four kinds of sensor it is about.
+- Then that one comes to life in one of four windows, from a lamp coming on as the sky goes dark to a lamp that hears a clap. And there is a question about sensors, each day.
 
 ## 1.385.1: An ellipse board for your home
 

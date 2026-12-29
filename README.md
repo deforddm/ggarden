@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Signal flags for your home (v1.388.1)** - after the codes board, a
+  string of flags for the cottage wall, in Decorate my home under Things
+  (`signalflags`, 25 sparkles, for the wall, with a New label): four of
+  the international signal flags that ships use, hung from a cord between
+  two nails, spelling G, U, I and N (G six upright stripes of yellow and
+  blue, U red and white quarters, I yellow with a black circle, N a blue
+  and white chequerboard, four squares by four). They sway gently, each a
+  little after the one before it, as if a breeze were blowing along the
+  string, and the breeze comes and goes (`GG.HomeArt.signalFlagsAt(t)`).
+  From Wikipedia on international maritime signal flags (a row of flags
+  can spell a message, each standing for a letter; each also has a meaning
+  of its own, G being "I require a pilot"; for special occasions ships
+  string them in a line from bow to stern as decoration). The nails and
+  the cord are painted once (`ITEM.signalflags`); the flags are drawn live
+  (`GG.HomeArt.signalFlagsLive`, from the room's `drawWallLive`). What's
+  new keeps only the names of 1.386.0 and 1.386.1 (their lines are in
+  `HISTORY.md`). Test: `tests27080/signalflags.js` (outside the repo).
+
 * **Barcode, QR code, braille or semaphore? (v1.388)** - a codes board,
   four ways of turning words and numbers into patterns that can be read,
   `src/game/codes.js` (`GG.Codes`, on `GG.pickTable` with its usual

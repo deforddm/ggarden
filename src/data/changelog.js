@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.388.0';
+  GG.VERSION = '1.388.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.388.1', title: 'Signal flags for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a string of signal flags for your cottage wall. Its four flags are the ones ships use for G, U, I and N, so they spell your name.',
+        'The flags sway gently, one after another, as if a breeze were blowing along the string.',
+        'At sea, each flag stands for a letter, so a row of flags can spell out a message, and each one on its own has a meaning too: G means “I require a pilot”. On special days, ships string their flags in a line from front to back, as decoration.'
+      ]
+    },
     {
       v: '1.388.0', title: 'Barcode, QR code, braille or semaphore?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like a buzz you can feel in your neck, a k sound made at the back of your mouth or the round shape for the oo in too. Say which of the four parts that make your voice it is about.',
         'Then that one comes to life in one of four windows, from lungs pushing air up to lips saying p. And there is a question about your voice, each day.'
       ]
-    },
-    {
-      v: '1.386.1', title: 'A sensor night lamp for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a sensor night lamp for your cottage: a little round lamp on a stand, with a small round sensor window on the front of its foot.',
-        'At night it lights up when you walk near it, and stays on for a few seconds after you walk away. Then it dims and goes out. In the daytime it stays off.',
-        'Its motion sensor notices the warmth of someone moving nearby, and its light sensor tells it when it is dark. A lamp like this saves electricity, because it is only on for a little while each time.'
-      ]
-    },
-    {
-      v: '1.386.0', title: 'Light, temperature, motion or sound sensor?',
-      lines: [
-        'A new table, the sensors board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like street lamps that switch on at dusk, shop doors that open as you walk up or a lamp that switches on when you clap. Say which of four kinds of sensor it is about.',
-        'Then that one comes to life in one of four windows, from a lamp coming on as the sky goes dark to a lamp that hears a clap. And there is a question about sensors, each day.'
-      ]
     }
   ].concat([
+    '1.386.1 A sensor night lamp for your home',
+    '1.386.0 Light, temperature, motion or sound sensor?',
     '1.385.1 An ellipse board for your home',
     '1.385.0 Circle, ellipse, parabola or hyperbola?',
     '1.384.1 A crow family mobile for your home',

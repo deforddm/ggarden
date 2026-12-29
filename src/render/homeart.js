@@ -3434,6 +3434,65 @@
       c.globalAlpha = 1;
     }
   };
+  /* v1.388.1: after the codes board, a string of signal flags for her
+     wall: four of the flags that ships use, each standing for a letter,
+     hung from a cord between two nails, and spelling G, U, I and N. They
+     sway gently one after another, as if a breeze were blowing along the
+     string (Wikipedia, International maritime signal flags: a series of
+     flags can spell out a message, each flag standing for a letter; each
+     flag on its own also has a set meaning, G being "I require a pilot";
+     for special occasions ships string their flags in a line from the bow
+     over the masts to the stern; G is six upright stripes, yellow and
+     blue; U is red and white quarters; I is yellow with a black circle; N
+     is a chequerboard of blue and white, four squares by four). The nails
+     and the cord are painted once (ITEM.signalflags); the flags are drawn
+     live (A.signalFlagsLive), from how far each has swung at each moment
+     (A.signalFlagsAt). */
+  var SGF = { letters: 'GUIN', top: -32, sag: 4, half: 32, fw: 12, fh: 10, xs: [-21, -7, 7, 21], swing: 0.13, speed: 1.6, lag: 0.9,
+    yel: '#f2c230', blue: '#2a5ab8', red: '#d84a3a', white: '#fbfaf4', black: '#1e2228', cord: '#8a7a64', nail: '#7a6a58' };
+  A.SIGNAL_FLAGS = SGF;
+  /* where the cord is at x (from the item's middle): it sags a little in the middle */
+  A.signalFlagsCordY = function (x) { var S = SGF, u = x / S.half; return S.top + S.sag * (1 - u * u); };
+  /* at time t, for each flag: its letter, where it hangs from the cord
+     (x, y from the item's foot) and how far it has swung (ang, radians);
+     the breeze comes and goes, and each flag swings a little after the
+     one before it */
+  A.signalFlagsAt = function (t) {
+    var S = SGF, tt = +t || 0, out = [], gust = 0.75 + 0.25 * Math.sin(tt * 0.31);
+    for (var i = 0; i < S.letters.length; i++) {
+      var x = S.xs[i];
+      out.push({ letter: S.letters.charAt(i), x: x, y: A.signalFlagsCordY(x), ang: S.swing * gust * Math.sin(tt * S.speed - i * S.lag) });
+    }
+    return out;
+  };
+  ITEM.signalflags = function (c, x, y) {
+    var S = SGF, i;
+    c.fillStyle = S.nail; circ(c, x - S.half, y + S.top - 0.5, 1.2); circ(c, x + S.half, y + S.top - 0.5, 1.2);
+    nib(c, S.cord, 0.8); c.beginPath();
+    for (i = 0; i <= 20; i++) { var cx = -S.half + i * S.half / 10; if (i) c.lineTo(x + cx, y + A.signalFlagsCordY(cx)); else c.moveTo(x + cx, y + A.signalFlagsCordY(cx)); }
+    c.stroke();
+  };
+  /* one flag, its top edge's middle at (0, 0), w wide and h tall */
+  function signalFlag(c, L, w, h) {
+    var S = SGF, x0 = -w / 2, i, j;
+    if (L === 'G') { for (i = 0; i < 6; i++) rect(c, i % 2 ? S.blue : S.yel, x0 + i * w / 6, 0, w / 6 + 0.05, h); }
+    else if (L === 'U') { rect(c, S.white, x0, 0, w, h); rect(c, S.red, x0, 0, w / 2, h / 2); rect(c, S.red, 0, h / 2, w / 2, h / 2); }
+    else if (L === 'I') { rect(c, S.yel, x0, 0, w, h); c.fillStyle = S.black; circ(c, 0, h / 2, h * 0.27); }
+    else if (L === 'N') { for (j = 0; j < 4; j++) for (i = 0; i < 4; i++) rect(c, (i + j) % 2 ? S.white : S.blue, x0 + i * w / 4, j * h / 4, w / 4 + 0.05, h / 4 + 0.05); }
+    nib(c, 'rgba(60,50,40,0.45)', 0.4); c.strokeRect(x0, 0, w, h);
+  }
+  A.signalFlagsLive = function (c, x, y, t) {
+    var S = SGF, F = A.signalFlagsAt(t);
+    for (var i = 0; i < F.length; i++) {
+      var f = F[i];
+      c.save(); c.translate(x + f.x, y + f.y); c.rotate(f.ang);
+      /* the little toggle that holds it on the cord */
+      nib(c, S.cord, 0.6); sline(c, 0, 0, 0, 1.2);
+      c.translate(0, 1.2);
+      signalFlag(c, f.letter, S.fw, S.fh);
+      c.restore();
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3496,6 +3555,7 @@
     if (id === 'cyanometer' && !still) A.cyanometerLive(c, x, y, t || 0);
     if (id === 'corvidmobile' && !still) A.corvidMobileLive(c, x, y, t || 0);
     if (id === 'ellipseboard' && !still) A.ellipseBoardLive(c, x, y, t || 0);
+    if (id === 'signalflags' && !still) A.signalFlagsLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);

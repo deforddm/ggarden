@@ -753,6 +753,7 @@
         if (items[i].id === 'cyanometer') HA.cyanometerLive(c, items[i].x, items[i].y, t);   // v1.381.1: its needle points to the square that matches the sky
         if (items[i].id === 'corvidmobile') HA.corvidMobileLive(c, items[i].x, items[i].y, t);   // v1.384.1: its birds swing and turn, and the raven rolls over
         if (items[i].id === 'ellipseboard') HA.ellipseBoardLive(c, items[i].x, items[i].y, t);   // v1.385.1: its pencil draws ellipses, rounder each time
+        if (items[i].id === 'signalflags') HA.signalFlagsLive(c, items[i].x, items[i].y, t);   // v1.388.1: its flags sway along the cord
       }
     },
 
