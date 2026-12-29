@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.425.1';
+  GG.VERSION = '1.426.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.426.0', title: 'Diamond, box, delta or tetrahedral kite?',
+      lines: [
+        'A new table, the kites board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four kinds of kite: the diamond kite, the box kite, the delta kite and the tetrahedral kite. Say which kite each card is about.',
+        'On the board, the one you are looking for comes to life: a diamond kite sways in the wind with its tail waving, a box kite climbs up its line, a delta kite rides up on rising warm air, and a tetrahedral kite is built up, cell by cell.',
+        'After the three cards, there is a question a day about kites, and twelve facts for your notebook, under Forces and magnets.'
+      ]
+    },
     {
       v: '1.425.1', title: 'A dot painting for your home',
       lines: [

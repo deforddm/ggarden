@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Diamond, box, delta or tetrahedral kite? (v1.426)** - a kites board,
+  four kinds of kite, `src/game/kites.js` (`GG.Kites`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen `kites`, ids
+  `xb-`), at the 353rd table slot, on the rules of all 14, west of the house
+  at -4040,-680 in the badlands, about 4,100 px away. Three cards for each
+  of four: the diamond kite (a tail to keep a flat one steady; William
+  Eddy's bowed cross stick, by 1892, so it flew with no tail; ten Eddy kites
+  in a line that reached 7,128 metres), the box kite (invented by Lawrence
+  Hargrave in 1893; Hargrave lifted 16 feet off Stanwell Park Beach under
+  four of them on 12 November 1894; taken up by weather stations round the
+  world), the delta kite (named after the Greek letter for its shape; first
+  made by Wilbur Green, an architect in Texas, in the mid-1940s; the
+  single-kite height record of about 4,880 metres in 2014) and the
+  tetrahedral kite (built of many cells with four triangle faces; Alexander
+  Graham Bell's work on it from 1895 to 1910; the Cygnet of 1907, with 3,393
+  cells). The pictures share clouds, a kite's sagging line, a diamond kite
+  with its tail, a box kite, a delta kite, a tetrahedral kite's cells and a
+  person flying a kite (`cloud`, `kline`, `diamond`, `boxKite`, `delta`,
+  `cellAt`, `tetKite`, `person`); Franklin's kite, already on the
+  electricity board, is left out. The board is four little windows, and the
+  card's one lights up in gold and comes to life: a diamond kite sways with
+  its tail waving (`GG.Kites.waving(f)`), a box kite climbs up its line
+  (`rising`), a delta kite rides up on rising warm air (`riding`), and a
+  tetrahedral kite is built up cell by cell (`building`). Eight questions,
+  one a day, and twelve facts in the notebook under Forces and magnets.
+  Facts from Wikipedia on kites, the diamond kite, William Abner Eddy, the
+  box kite, Lawrence Hargrave, the delta kite and the tetrahedral kite.
+  Test: `tests28600/kites.js` (outside the repo).
+
 * **A dot painting for your home (v1.425.1)** - after the painters board, a
   dot painting for her wall, in Things for 25 sparkles (`dotpic` in
   `src/data/homedecor.js`, with `grows: 10`, so the cottage remembers the
