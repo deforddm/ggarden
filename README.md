@@ -4921,6 +4921,39 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Channel, Gotthard, Seikan or Thames Tunnel? (v1.421)** - a famous
+  tunnels board, four tunnels that each did something no tunnel had done
+  before, `src/game/tunnels.js` (`GG.Tunnels`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `tunnels`, ids
+  `wo-`), at the 348th table slot, on the rules of all 14, north-west of
+  the house at -3400,-2200 in the tundra, about 4,050 px away. Three cards
+  for each of four: the Channel Tunnel (the two workers, from England and
+  France, who broke through and met under the sea on 1 December 1990; the
+  shuttle trains that carry cars and coaches with their passengers; the
+  longest part under water of any tunnel, 37.9 km), the Gotthard Base
+  Tunnel (the longest railway tunnel in the world, 57.09 km; up to 2,450
+  metres of rock above it, the deepest railway tunnel; the first flat
+  route through the Alps), the Seikan Tunnel (under the Tsugaru Strait
+  between Honshu and Hokkaido; its track 240 metres below sea level, the
+  deepest below the sea; Shinkansen bullet trains through it since 2016)
+  and the Thames Tunnel (the first tunnel known to be built under a river
+  that ships sail on; Marc Brunel and his son Isambard Kingdom Brunel;
+  used first by people on foot, and now by trains). The pictures share
+  rock in a cut through the ground, mountains, a train seen from the side
+  (a bullet train has a long nose and one windscreen), people, hard hats
+  and top hats, a sailing boat, a car, bricks and a tunnel seen in a cut
+  (`rock`, `mountains`, `train`, `person`, `hardHat`, `topHat`,
+  `sailboat`, `car`, `bricks`, `bore`). The board is four little windows,
+  and the card's one lights up in gold and comes to life: a train crosses
+  under the sea from England to France while a boat sails over it
+  (`GG.Tunnels.crossing(f)`), a red train runs straight through under the
+  Alps (`through`), a bullet train dips down under the strait between two
+  islands and up again (`dipping`), and people walk through under the
+  Thames, then a train (`walking`, `oncoming`). Eight questions, one a
+  day, and twelve facts in the notebook under Shapes and measures. Facts
+  from Wikipedia on the Channel Tunnel, the Gotthard Base Tunnel, the
+  Seikan Tunnel and the Thames Tunnel. Test: `tests28400/tunnels.js`
+  (outside the repo).
 * **A periodic table for your home (v1.420.1)** - after the chemists
   board, a periodic table poster for her cottage wall, in Things for 25
   sparkles (`ptable` in `src/data/homedecor.js`): all 118 elements as

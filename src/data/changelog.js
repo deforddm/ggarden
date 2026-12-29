@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.420.1';
+  GG.VERSION = '1.421.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.421.0', title: 'Channel, Gotthard, Seikan or Thames Tunnel?',
+      lines: [
+        'A new table, the famous tunnels board, stands north-west of the house, in the tundra.',
+        'Each day three cards come up about four famous tunnels: the Channel Tunnel between England and France, the Gotthard Base Tunnel under the Alps, the Seikan Tunnel in Japan and the Thames Tunnel in London. Say which tunnel each card is about.',
+        'On the board, the one you are looking for comes to life: a train crosses under the sea to France as a boat sails over it, a red train runs straight through under the Alps, a bullet train dips down under the sea between two islands and up again, and people walk under the river Thames, then a train goes through.',
+        'After the three cards, there is a question a day about famous tunnels, and twelve facts for your notebook, under Shapes and measures.'
+      ]
+    },
     {
       v: '1.420.1', title: 'A periodic table for your home',
       lines: [
