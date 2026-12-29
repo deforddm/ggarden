@@ -4921,6 +4921,33 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Periscope, kaleidoscope, pinhole or binoculars? (v1.393)** - a looking
+  tools board, four things people look through that use light in their own
+  ways, `src/game/lookingtools.js` (`GG.LookingTools`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `lookingtools`, ids `ux-`), at the 320th table slot, on the rules of all
+  14, west of the house at -3400,560 in the badlands, about 3,450 px
+  away. Three cards for each of four:
+  periscope (two mirrors, one at each end of a tube, both tilted at 45
+  degrees, let you see over a wall; a submarine just under the surface uses
+  one to look around above the water; in 1854 one was made for ships),
+  kaleidoscope (its name from Greek words for beautiful, form and to look;
+  loose bits of coloured glass tumble about while mirrors repeat them into
+  a symmetrical pattern; patented by David Brewster in 1817, and about
+  200,000 sold in London and Paris in three months), pinhole camera (a
+  light-proof box with a tiny hole and no lens; its picture is upside down;
+  the smaller the hole, the sharper but dimmer the picture) and binoculars
+  (two telescopes side by side, one for each eye, giving depth; in 8x42,
+  things look eight times bigger and the front lenses are 42 millimetres
+  across; a birdwatcher's most basic tool). The board is four little
+  windows, and the card's one lights up in gold and comes to life: light
+  travels from a butterfly over a wall and down a periscope to an eye
+  (`GG.LookingTools.along(t)`), a kaleidoscope pattern turns, an
+  upside-down tree appears inside a pinhole camera, and a bird is brought
+  closer in binoculars (`GG.LookingTools.grown(t)`). Eight questions, one a
+  day, and eleven facts in the notebook under Light and sound. Facts from
+  Wikipedia on periscopes, kaleidoscopes, pinhole cameras and binoculars.
+  Test: `tests27260/lookingtools.js` (outside the repo).
 * **A little weaving loom for your home (v1.392.1)** - after the fibres
   board, a wooden frame loom for the cottage wall, in Decorate my home
   under Things (`loom`, 25 sparkles, for the wall, with a New label), hung

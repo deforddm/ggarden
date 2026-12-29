@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.392.1';
+  GG.VERSION = '1.393.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.393.0', title: 'Periscope, kaleidoscope, pinhole or binoculars?',
+      lines: [
+        'A new table, the looking tools board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like two mirrors in a tube that let you see over a wall, a box with a tiny hole or a pair of telescopes side by side. Say which of four looking tools it is about.',
+        'Then that one comes to life in one of four windows, from a kaleidoscope pattern turning to a bird brought closer. And there is a question about looking, each day.'
+      ]
+    },
     {
       v: '1.392.1', title: 'A little weaving loom for your home',
       lines: [
