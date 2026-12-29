@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A redwood sapling for your home (v1.412.1)** - after the record trees
+  board, a coast redwood sapling in a terracotta pot, in Things for 25
+  sparkles, for the floor and marked new (`sapling`, after the model
+  junk). Things that grow (`grows` in `src/data/homedecor.js`) remember
+  the day she gets them (`Save.data.home.since`, set by
+  `GG.House.placeItem`), and the sapling grows a little each day after
+  that for ten days, a tier of needles taller each time
+  (`GG.HomeArt.saplingDays()`, `GG.HomeArt.saplingHeight(n)`); it sways a
+  touch, and is still for less motion. The pot is painted once
+  (`ITEM.sapling`) and the tree drawn live (`GG.HomeArt.saplingLive`, from
+  `GG.House.drawEntry`), half grown in Things. From Wikipedia on the coast
+  redwood (the species has produced the tallest living trees on Earth; the
+  tallest, Hyperion, is 116.22 m; its leaves take in water straight from
+  fog). What's new keeps only the names of 1.410.0 and 1.410.1 (their
+  lines are in `HISTORY.md`). Test: `tests28040/sapling.js` (outside the
+  repo).
 * **Hyperion, General Sherman, Methuselah or Pando? (v1.412)** - a record
   trees board, four trees that hold world records,
   `src/game/recordtrees.js` (`GG.RecordTrees`, on `GG.pickTable` with its

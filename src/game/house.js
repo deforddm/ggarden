@@ -362,6 +362,8 @@
       if (buy && (d.sparkles || 0) < def.price) return { ok: false, reason: 'short' };
       var h = this.ensureHome();
       if (buy) { d.sparkles -= def.price; h.owned.push('item:' + id); }
+      /* v1.412.1: a thing that grows remembers the day she got it */
+      if (buy && def.grows) { h.since = h.since || {}; if (h.since[id] == null) h.since[id] = (GG.Time && GG.Time.day) || 0; }
       h.items.push({ id: id, x: p.x, y: p.y });
       this.refresh();
       GG.Save.save();
@@ -817,6 +819,7 @@
       if (e.id === 'musicbox') GG.HomeArt.musicBoxLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.407.1: its cylinder turns and its pins pluck the comb
       if (e.id === 'thaumatrope') GG.HomeArt.thaumatropeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.408.1: its disc twirls and its two pictures blend into one
       if (e.id === 'modeljunk') GG.HomeArt.modelJunkLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.410.1: its sails go up and come down again
+      if (e.id === 'sapling') GG.HomeArt.saplingLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.412.1: as tall as it has grown
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;
         GG.HomeArt.sensorLampStep(SL, GG.Time.isDark(), near, SL.t === null ? 0 : t - SL.t); SL.t = t;

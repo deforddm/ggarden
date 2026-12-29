@@ -5123,6 +5123,49 @@
       }
     });
   };
+  /* v1.412.1: after the record trees board, a coast redwood sapling in a
+     pot for her cottage. It grows a little each day from the day she gets
+     it, for SAP.days days, each day a tier of needles taller, and sways a
+     touch (still for less motion). The pot is painted once
+     (ITEM.sapling); the tree is drawn live (A.saplingLive), as tall as
+     A.saplingDays says (Wikipedia, Sequoia sempervirens: the species has
+     produced the tallest living trees on Earth, the tallest Hyperion at
+     116.22 m; its leaves take in water straight from fog). */
+  var SAP = { days: 10, base: 10, per: 3.4, pot: '#c8703a', potD: '#a8562a', soil: '#6a4e34', bark: '#8a4a2a', n0: '#2a6a3a', n1: '#1e4e2c' };
+  A.SAPLING = SAP;
+  /* how many days it has grown since she got it, 0 to SAP.days, or null if she has not got one */
+  A.saplingDays = function () {
+    var d = GG.Save && GG.Save.data, h = d && d.home, since = h && h.since && h.since.sapling;
+    if (since == null || !GG.Time) return null;
+    var n = Math.floor((GG.Time.day || 0) - since);
+    return isFinite(n) ? Math.max(0, Math.min(SAP.days, n)) : 0;
+  };
+  /* how tall the little tree stands above the soil after n days */
+  A.saplingHeight = function (n) { var k = +n; if (!isFinite(k)) k = 0; k = Math.max(0, Math.min(SAP.days, k)); return SAP.base + SAP.per * k; };
+  ITEM.sapling = function (c, x, y) {
+    var S = SAP;
+    shadow(c, x, y, 13, 3);
+    c.fillStyle = S.potD; c.beginPath(); c.moveTo(x - 11, y - 14); c.lineTo(x + 11, y - 14); c.lineTo(x + 8, y); c.lineTo(x - 8, y); c.closePath(); c.fill();
+    c.fillStyle = S.pot; c.beginPath(); c.moveTo(x - 11, y - 14); c.lineTo(x + 3, y - 14); c.lineTo(x + 1, y); c.lineTo(x - 8, y); c.closePath(); c.fill();
+    rect(c, S.potD, x - 13, y - 17, 26, 4); rect(c, S.pot, x - 13, y - 17, 18, 2.4);
+    c.fillStyle = S.soil; c.beginPath(); c.ellipse(x, y - 16, 10.5, 2, 0, 0, Math.PI * 2); c.fill();
+  };
+  A.saplingLive = function (c, x, y, t, still) {
+    var S = SAP, n = still ? 5 : A.saplingDays(); if (n == null) n = 0;
+    var h = A.saplingHeight(n), foot = y - 16, top = foot - h;
+    var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+    var sway = still || calm ? 0 : Math.sin((+t || 0) * 0.9) * 0.8;
+    c.save(); c.lineCap = 'round';
+    c.strokeStyle = S.bark; c.lineWidth = 1.6 + h * 0.03; c.beginPath(); c.moveTo(x, foot); c.lineTo(x + sway, top); c.stroke();
+    /* a tier of needles for every few px of height, wide at the bottom and narrow at the top */
+    var tiers = Math.max(2, Math.round(h / 5));
+    for (var i = 0; i < tiers; i++) {
+      var f = i / (tiers - 1), ty = foot - h * (0.3 + 0.7 * f), w = 3 + (1 - f) * (3 + h * 0.18), sx = x + sway * (0.3 + 0.7 * f);
+      c.fillStyle = i % 2 ? S.n0 : S.n1; c.beginPath(); c.ellipse(sx, ty, w, 1.8 + (1 - f) * 0.8, 0, 0, Math.PI * 2); c.fill();
+    }
+    c.fillStyle = S.n0; c.beginPath(); c.ellipse(x + sway, top, 1.6, 2.6, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5213,6 +5256,7 @@
     if (id === 'musicbox') A.musicBoxLive(c, x, y, t || 0);
     if (id === 'thaumatrope') A.thaumatropeLive(c, x, y, t || 0);
     if (id === 'modeljunk') A.modelJunkLive(c, x, y, still ? MJK.rise + 1 : t || 0);   // in Things, with its sails up
+    if (id === 'sapling') A.saplingLive(c, x, y, t || 0, still);   // in Things, half grown
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };

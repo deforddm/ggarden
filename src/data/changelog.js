@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.412.0';
+  GG.VERSION = '1.412.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.412.1', title: 'A redwood sapling for your home',
+      lines: [
+        'A little coast redwood in a pot is new in Things, for 25 sparkles. From the day you get it, it grows a little taller every day for ten days, a new tier of needles at a time.',
+        'Coast redwoods have grown the tallest trees on Earth. The tallest of all, Hyperion, is 116 metres tall, and their leaves can even take in water straight from fog.'
+      ]
+    },
     {
       v: '1.412.0', title: 'Hyperion, General Sherman, Methuselah or Pando?',
       lines: [
@@ -58,25 +65,10 @@
         'On the board, the one you are looking for comes to life and runs past: Rocket puffs along with its driver, Flying Scotsman steams by in apple green, Mallard races past in garter blue, and a Shinkansen glides by in front of a snowy mountain.',
         'After the three cards, there is a question a day about famous trains, and twelve facts for your notebook, under Forces and magnets.'
       ]
-    },
-    {
-      v: '1.410.1', title: 'A model junk for your home',
-      lines: [
-        'A model junk on a little wooden stand is new in Things, for 25 sparkles. Its two sails go up one panel at a time, stay up for a while, then drop back down onto the deck, over and over.',
-        'Strips of wood called battens run right across a junk’s sails and keep them from collapsing. To take in sail, the crew only have to let out the rope a little, and the sail drops down into the lines that hold it.',
-        'Junk sails are easy to handle and to look after, so some people sailing small boats across oceans still choose them today.'
-      ]
-    },
-    {
-      v: '1.410.0', title: 'Dhow, junk, outrigger or coracle?',
-      lines: [
-        'A new table, the world boats board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up, like coconut rope, watertight rooms or woven willow. Say which boat it is about: the dhow, the junk, the outrigger canoe or the coracle.',
-        'On the board, the one you are looking for comes to life: a dhow sails along, its sail full of wind, a junk’s battened sail goes up one panel at a time, an outrigger canoe rocks on the waves while its float keeps it steady, and a coracle is paddled across a river.',
-        'After the three cards, there is a question a day about boats from round the world, and twelve facts for your notebook, under Rivers and oceans.'
-      ]
     }
   ].concat([
+    '1.410.1 A model junk for your home',
+    '1.410.0 Dhow, junk, outrigger or coracle?',
     '1.409.1 A cup anemometer by the gate',
     '1.409.0 Knot, mph, km/h or Mach?',
     '1.408.1 A thaumatrope for your home',

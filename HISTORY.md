@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.410 brought, as the game's What's new card said it at the time. From 1.410 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.411 brought, as the game's What's new card said it at the time. From 1.411 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.410.1: A model junk for your home
+
+- A model junk on a little wooden stand is new in Things, for 25 sparkles. Its two sails go up one panel at a time, stay up for a while, then drop back down onto the deck, over and over.
+- Strips of wood called battens run right across a junk’s sails and keep them from collapsing. To take in sail, the crew only have to let out the rope a little, and the sail drops down into the lines that hold it.
+- Junk sails are easy to handle and to look after, so some people sailing small boats across oceans still choose them today.
+
+## 1.410.0: Dhow, junk, outrigger or coracle?
+
+- A new table, the world boats board, stands north-west of the house, in the tundra.
+- Each day three cards come up, like coconut rope, watertight rooms or woven willow. Say which boat it is about: the dhow, the junk, the outrigger canoe or the coracle.
+- On the board, the one you are looking for comes to life: a dhow sails along, its sail full of wind, a junk’s battened sail goes up one panel at a time, an outrigger canoe rocks on the waves while its float keeps it steady, and a coracle is paddled across a river.
+- After the three cards, there is a question a day about boats from round the world, and twelve facts for your notebook, under Rivers and oceans.
 
 ## 1.409.1: A cup anemometer by the gate
 
