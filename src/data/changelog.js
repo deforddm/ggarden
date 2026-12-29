@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.423.1';
+  GG.VERSION = '1.424.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.424.0', title: 'Amazon, Black Forest, Sherwood or Daintree?',
+      lines: [
+        'A new table, the famous forests board, stands west of the house, in the savanna.',
+        'Each day three cards come up about four of the most famous forests in the world: the Amazon rainforest, the Black Forest in Germany, Sherwood Forest in England and the Daintree Rainforest in Australia. Say which forest each card is about.',
+        'On the board, the one you are looking for comes to life: a macaw flies over the treetops of the Amazon, a cuckoo pops out of its clock among the Black Forest’s dark firs, acorns drop from Sherwood’s Major Oak, and waves lap the beach where the Daintree meets the sea.',
+        'After the three cards, there is a question a day about famous forests, and twelve facts for your notebook, under Plants and fungi.'
+      ]
+    },
     {
       v: '1.423.1', title: 'A four seasons picture for your home',
       lines: [

@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Amazon, Black Forest, Sherwood or Daintree? (v1.424)** - a famous
+  forests board, four of the most famous forests in the world,
+  `src/game/forests.js` (`GG.Forests`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `forests`, ids `wy-`), at
+  the 351st table slot, on the rules of all 14, west of the house at
+  -3800,1440 in the savanna, about 4,060 px away. Three cards for each of
+  four: the Amazon rainforest (across parts of nine countries; about 390
+  billion trees of about 16,000 kinds; more than half of all the rainforest
+  on Earth), the Black Forest (wooden cuckoo clocks made by farmers in
+  winter; where two small rivers meet and become the Danube; the Bollenhut,
+  with red bobbles, or black for married women), Sherwood Forest (the Major
+  Oak, 800 to 1,200 years old and about 23 tonnes; the story of Robin Hood
+  and his Merry Men sheltering under it; more than a thousand oaks over 500
+  years old) and the Daintree Rainforest (around 180 million years old;
+  reaching down to white sandy beaches with coral reefs just offshore;
+  southern cassowaries and Bennett's tree-kangaroos). The pictures share
+  rainforest treetops, fir trees, a big old oak with its props, an acorn, a
+  cuckoo clock whose bird comes out, a person, a blue-and-gold macaw, a
+  cassowary and a tree-kangaroo (`canopy`, `fir`, `oak`, `acorn`,
+  `cuckooClock`, `person`, `macaw`, `cassowary`, `treeRoo`). The board is
+  four little windows, and the card's one lights up in gold and comes to
+  life: a macaw flies over the treetops (`GG.Forests.flying(f)`), a cuckoo
+  pops out of its clock among dark firs, twice (`popping`), three acorns
+  drop from the Major Oak one after another (`dropping(f, i)`), and a wave
+  laps up the beach where the rainforest meets the sea (`lapping`). Eight
+  questions, one a day, and twelve facts in the notebook under Plants and
+  fungi. Facts from Wikipedia on the Amazon rainforest, the Black Forest,
+  Sherwood Forest, the Major Oak and the Daintree Rainforest. Test:
+  `tests28520/forests.js` (outside the repo).
+
 * **A four seasons picture for your home (v1.423.1)** - after the composers
   board, a four seasons picture for her wall, in Things for 25 sparkles
   (`seasonspic` in `src/data/homedecor.js`): a painting of a tree on a hill
