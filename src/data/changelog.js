@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.382.1';
+  GG.VERSION = '1.383.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.383.0', title: 'Balance, swim, signal or grip?',
+      lines: [
+        'A new table, the animal tails board, stands north-west of the house, in the tundra.',
+        'Each day three cards come up, like a kangaroo leaning on its tail like a fifth leg, a dolphin moving its tail up and down or a seahorse curling its tail round seagrass. Say which of four things animals do with their tails it is about.',
+        'Then that one comes to life in one of four windows, from a woodpecker hopping up a tree to a seahorse holding on. And there is a question about animal tails, each day.'
+      ]
+    },
     {
       v: '1.382.1', title: 'A model canal lock for your home',
       lines: [

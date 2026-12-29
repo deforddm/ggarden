@@ -4921,6 +4921,41 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Balance, swim, signal or grip? (v1.383)** - an animal tails board,
+  four things animals do with their tails, `src/game/animaltails.js`
+  (`GG.AnimalTails`, on `GG.pickTable` with its usual answers and
+  buttons, save key, card and screen `animaltails`, ids `um-`), at the
+  310th table slot, on the rules of all 14, north-west of the house at -2440,-2120 in the
+  tundra, about 3,230 px away. Three cards for each
+  of four: balance (a red kangaroo leans on its tail like a fifth leg
+  when it walks slowly, and it pushes as hard as its front and back legs
+  together; a snow leopard's very long, thick tail helps it keep steady on
+  the rocks, and it wraps it round its body to keep out the cold; a
+  woodpecker leans back on its stiff tail feathers like the third leg of a
+  tripod), swim (a dolphin moves its flukes up and down, while fish swing
+  their bodies from side to side; a tadpole sways its tail left and right,
+  and it shrinks away as it becomes a frog; a beaver's flat tail steers
+  like a rudder, and on land it helps it stay upright), signal (a
+  white-tailed deer flicks up its white tail like a flag; ring-tailed
+  lemurs hold their stripy tails up to keep the group together; a cat's
+  tail held straight up comes before a friendly hello) and grip (a
+  seahorse curls its tail round seagrass or coral; a harvest mouse holds
+  on to grass stems with its tail; most chameleons wrap their tails round
+  branches). The board is four little windows, and the card's one lights
+  up in gold and comes to life: a woodpecker hops up a trunk
+  (`GG.AnimalTails.hop(t)`), a dolphin swims with its flukes going up and
+  down (`GG.AnimalTails.kick(t)`), a cat's tail rises as it says hello
+  (`GG.AnimalTails.raise(t)`) and a seahorse holds on to swaying seagrass
+  (`GG.AnimalTails.sway(t)`). Eight questions, one a day, and fifteen
+  facts in the notebook under Animals. Facts from UNSW Sydney on
+  kangaroos, WWF on snow leopards, the Cornell Lab of Ornithology on
+  woodpeckers, the National Marine Life Center on how dolphins swim, the
+  University of St Andrews on tadpoles, the Smithsonian's National Zoo on
+  beavers, the US National Park Service on white-tailed deer, the Duke
+  Lemur Center on ring-tailed lemurs, Popular Science on Sarah Brown's
+  study of cats' tails, Birch Aquarium at Scripps on seahorses, the
+  Wildlife Trusts on harvest mice and San Diego Zoo on chameleons. Test:
+  `tests26860/animaltails.js` (outside the repo).
 * **A model canal lock for your home (v1.382.1)** - after the famous
   canals board, a model canal lock for the cottage, in Decorate my home
   under Things (`canallock`, 25 sparkles, for the floor, with a New
