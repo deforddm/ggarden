@@ -4921,6 +4921,31 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Hair, nail, eyelash or eyebrow? (v1.398)** - a hair and nails board,
+  four things that grow from your skin, `src/game/hairnails.js`
+  (`GG.HairNails`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `hairnails`, ids `vc-`), at the 325th table
+  slot, on the rules of all 14, south-west of the house at -3200,1440 on
+  the savanna, about 3,510 px away. Three cards for each of four: the hair
+  on your head (about 90,000 to 150,000 grow on a head; while it is
+  growing, each gets about 1 cm longer a month, for three to five years;
+  two pigments colour it), a nail (fingernails grow up to four times
+  faster than toenails; the whitish crescent at its base is the lunula,
+  from the Latin for little moon; it is flatter than a claw), an eyelash
+  (90 to 160 along an upper eyelid; they grow to about a third of the
+  width of the eye; a touch on one makes you blink) and an eyebrow (it
+  helps keep sweat and rain out of the eyes; a quick lift, for about a
+  fifth of a second, says hello to someone you know; lifted high, it shows
+  surprise). The pictures share one face, one eye and one fingertip
+  (`face`, `eye`, `finger`), so an eye can blink and a face can lift its
+  eyebrows. The board is four little windows, and the card's one lights up
+  in gold and comes to life (`GG.HairNails.beat(t)`,
+  `GG.HairNails.swell(t)`): hair grows longer, a nail grows out from its
+  base, a speck of dust touches an eye's lashes and it blinks, and a face
+  flashes its eyebrows hello. Eight questions, one a day, and twelve facts
+  in the notebook under Your body. Facts from Wikipedia on human hair
+  growth, hair, nails, the lunula, eyelashes, eyebrows and the eyebrow
+  flash. Test: `tests27460/hairnails.js` (outside the repo).
 * **A sliding picture puzzle for your home (v1.397.1)** - after the
   puzzles board, a sliding picture puzzle for the cottage wall, in
   Decorate my home under Things (`slidepuzzle`, 25 sparkles, with a New

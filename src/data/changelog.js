@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.397.1';
+  GG.VERSION = '1.398.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.398.0', title: 'Hair, nail, eyelash or eyebrow?',
+      lines: [
+        'A new table, the hair and nails board, stands south-west of the house, on the savanna.',
+        'Each day three cards come up, like a little white half-moon, a quick hello or a centimetre a month. Say which of the four grows from your skin there: the hair on your head, a nail, an eyelash or an eyebrow.',
+        'On the board, the one you are looking for comes to life: hair grows longer, a nail grows out from its base, an eye blinks when a speck of dust touches its lashes, and a face lifts its eyebrows to say hello.',
+        'After the three cards, there is a question a day about hair and nails, and twelve facts for your notebook, under Your body.'
+      ]
+    },
     {
       v: '1.397.1', title: 'A sliding picture puzzle for your home',
       lines: [
