@@ -4921,6 +4921,37 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Spinning top, yo-yo, diabolo or gyroscope? (v1.408)** - a spinning
+  things board, four toys and tools that keep going by spinning,
+  `src/game/spintoys.js` (`GG.SpinToys`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `spintoys`, ids `vr-`),
+  at the 335th table slot, on the rules of all 14, west of the house at
+  -3520,-1240 in the badlands, about 3,730 px away. Three cards for each
+  of four: the spinning top (it balances on its tip because of the
+  gyroscopic effect; tops are the oldest known toys, found on every
+  inhabited continent, with clay ones from Mesopotamia about 5,000 years
+  old; a well-thrown gasing can spin for two hours; small ones are twirled
+  by the fingers), the yo-yo (an axle joined to two disks, with a string
+  round the axle; played with since at least 440 BC; its name probably
+  comes from Ilocano, a language of the Philippines; spinning at the
+  bottom of its string is called sleeping), the diabolo (an axle with two
+  cups, spun on a string tied to two hand sticks; experts throw it fifty
+  or sixty feet up and catch it again; some whistle as they spin) and the
+  gyroscope (a spinning wheel whose axis can point any way; Foucault named
+  it in 1852; tiny ones are in smartphones, and they help the Hubble Space
+  Telescope keep track of where it points). The pictures share a spinning
+  top with turning stripes, a yo-yo, a diabolo, hand sticks with their
+  string, a gyroscope on its stand and a wooden table top (`top`, `yoyo`,
+  `diabolo`, `sticks`, `gyro`, `grain`). The board is four little windows,
+  and the card's one lights up in gold and comes to life
+  (`GG.SpinToys.beat(t)`): a top spins on its tip, wobbling a little near
+  the end; a yo-yo runs down its string, sleeps and climbs back
+  (`GG.SpinToys.yoDrop(f)`); a diabolo is tossed up from its string and
+  caught again (`GG.SpinToys.diaUp(f)`); and a gyroscope spins on its
+  stand while its axle turns slowly round. Eight questions, one a day, and
+  twelve facts in the notebook under Forces and magnets. Facts from
+  Wikipedia on the spinning top, the yo-yo, the diabolo and the gyroscope.
+  Test: `tests27860/spintoys.js` (outside the repo).
 * **A music box for your home (v1.407.1)** - after the world instruments
   board, a music box in Things (`musicbox`, for the floor): a little
   wooden box with its lid open, where a brass cylinder turns once every 8

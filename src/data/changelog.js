@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.407.1';
+  GG.VERSION = '1.408.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.408.0', title: 'Spinning top, yo-yo, diabolo or gyroscope?',
+      lines: [
+        'A new table, the spinning things board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like sleeping, a whistle or the Hubble Space Telescope. Say which spinning thing it is about: a spinning top, a yo-yo, a diabolo or a gyroscope.',
+        'On the board, the one you are looking for comes to life: a top spins on its tip, a yo-yo runs down its string, sleeps and climbs back, a diabolo is tossed up from its string and caught again, and a gyroscope spins on its stand while its axle turns slowly round.',
+        'After the three cards, there is a question a day about spinning things, and twelve facts for your notebook, under Forces and magnets.'
+      ]
+    },
     {
       v: '1.407.1', title: 'A music box for your home',
       lines: [
