@@ -369,7 +369,9 @@
       /* v1.429.1: after the famous aircraft board, a model of the Wright Flyer on a little wooden stand, whose two propellers now and then spin up, turning opposite ways, and slow down again (drawn live: GG.HomeArt.modelFlyerLive) */
       { id: 'modelflyer', name: 'Model Wright Flyer', price: 25, fw: 56, fd: 16, ht: 42, fresh: 1 },
       /* v1.430.1: after the famous ships board, a ship’s bell for the wall, which keeps ship’s time by the garden clock: at every half hour it strikes a bell for each half hour of the watch, up to eight bells, in pairs (drawn live: GG.HomeArt.shipBellLive) */
-      { id: 'shipbell', name: 'Ship’s bell', price: 25, wall: 1, fw: 38, ht: 46, fresh: 1 }
+      { id: 'shipbell', name: 'Ship’s bell', price: 25, wall: 1, fw: 38, ht: 46, fresh: 1 },
+      /* v1.431.1: after the famous astronauts board, a model of the Moon landing on a little wooden plinth, whose tiny astronaut now and then climbs down the Eagle’s ladder and walks out across the dust (drawn live: GG.HomeArt.moonLanderLive) */
+      { id: 'moonlander', name: 'Model Moon landing', price: 25, fw: 58, fd: 16, ht: 46, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

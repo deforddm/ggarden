@@ -889,6 +889,7 @@
       if (e.id === 'antfarm') GG.HomeArt.antFarmLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.421.1: its ants dig a little further each day, and walk their tunnels
       if (e.id === 'shipcompass') GG.HomeArt.shipCompassLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.422.1: its card swings now and then, and settles on north
       if (e.id === 'modelflyer') GG.HomeArt.modelFlyerLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.429.1: its propellers now and then spin up, turning opposite ways
+      if (e.id === 'moonlander') GG.HomeArt.moonLanderLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.431.1: its astronaut now and then climbs down and walks out
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

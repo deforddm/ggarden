@@ -5976,6 +5976,80 @@
       c.restore();
     }
   };
+  /* v1.431.1: after the famous astronauts board, a model of the Moon
+     landing on a little wooden plinth: a patch of grey Moon ground, the
+     lunar module Eagle on its four legs, and a tiny astronaut. Every
+     MLA.every seconds the astronaut climbs down the Eagle's ladder, walks
+     out across the dust leaving footprints, stands a while, walks back and
+     climbs up inside again; still for less motion, standing out on the
+     Moon (Wikipedia, Neil Armstrong: the first person to walk on the
+     Moon, on 20 July 1969, with Buzz Aldrin; the two spent two and a half
+     hours outside the Lunar Module Eagle). The plinth, the Moon ground and
+     the Eagle are painted once (ITEM.moonlander); the astronaut and the
+     footprints are drawn live (A.moonLanderLive). */
+  var MLA = { wood: '#8a5a34', woodD: '#5e3c22', woodL: '#a8744a', moon: '#b4b4ba', moonD: '#8a8a92', foil: '#d8a83a', foilD: '#a87a24', grey: '#c8c8cc', greyD: '#9a9aa2', leg: '#b8b8be',
+    suit: '#f2f2ee', suitD: '#c8c8c4', visor: '#e0b84a', every: 24, lx: -9, gy: -10 };
+  A.MOONLANDER = MLA;
+  /* where the astronaut is at time t: sx and sy, how far from the model's
+     middle and above the floor its feet are; walk, how far its legs swing;
+     shown, false while it is inside the Eagle; and steps, how many of the
+     three footprints are there, with fade, how strong they are */
+  A.moonLanderAt = function (t, still) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    var top = [MLA.lx + 9, MLA.gy - 18], foot = [MLA.lx + 15, MLA.gy], out = [MLA.lx + 30, MLA.gy];
+    if (still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return { sx: out[0], sy: out[1], walk: 0, shown: true, steps: 3, fade: 1 };
+    var p = ((u % MLA.every) + MLA.every) % MLA.every, k, sx, sy, walk = 0, shown = true, steps = 0, fade = 1;
+    if (p < 3) { k = p / 3; sx = top[0] + (foot[0] - top[0]) * k; sy = top[1] + (foot[1] - top[1]) * k; }
+    else if (p < 7) { k = (p - 3) / 4; sx = foot[0] + (out[0] - foot[0]) * k; sy = foot[1]; walk = Math.sin(k * Math.PI * 6); steps = Math.min(3, Math.floor(k * 3 + 0.34)); }
+    else if (p < 11) { sx = out[0]; sy = out[1]; steps = 3; }
+    else if (p < 15) { k = (p - 11) / 4; sx = out[0] + (foot[0] - out[0]) * k; sy = foot[1]; walk = Math.sin(k * Math.PI * 6); steps = 3; }
+    else if (p < 18) { k = (p - 15) / 3; sx = foot[0] + (top[0] - foot[0]) * k; sy = foot[1] + (top[1] - foot[1]) * k; steps = 3; }
+    else { sx = top[0]; sy = top[1]; shown = false; steps = 3; fade = Math.max(0, 1 - (p - 20) / 4); }
+    return { sx: sx, sy: sy, walk: walk, shown: shown, steps: steps, fade: Math.min(1, fade) };
+  };
+  ITEM.moonlander = function (c, x, y) {
+    var M = MLA, lx = x + M.lx, gy = y + M.gy;
+    shadow(c, x, y, 28, 4);
+    /* the wooden plinth, and the grey Moon ground on top of it */
+    c.fillStyle = M.woodD; c.fillRect(x - 27, y - 7, 54, 7);
+    c.fillStyle = M.wood; c.fillRect(x - 26, y - 6, 52, 5);
+    c.fillStyle = M.moonD; ell(c, x, y - 8, 27, 5);
+    c.fillStyle = M.moon; ell(c, x, y - 9, 26, 4.2);
+    c.fillStyle = 'rgba(90,90,98,0.35)'; ell(c, x + 23, y - 7.8, 2.6, 0.7); ell(c, x - 18, y - 8.4, 2.4, 0.7);
+    /* the Eagle: its legs and feet, its gold-wrapped lower part and its grey top */
+    c.strokeStyle = M.leg; c.lineWidth = 1.2; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(lx - 7, gy - 11); c.lineTo(lx - 14, gy); c.moveTo(lx + 7, gy - 11); c.lineTo(lx + 14, gy); c.moveTo(lx - 4, gy - 10); c.lineTo(lx - 6, gy); c.moveTo(lx + 4, gy - 10); c.lineTo(lx + 6, gy); c.stroke();
+    c.fillStyle = M.leg; ell(c, lx - 14, gy, 2.4, 0.8); ell(c, lx + 14, gy, 2.4, 0.8);
+    /* the ladder down the front leg */
+    c.strokeStyle = '#d8d8de'; c.lineWidth = 0.6;
+    c.beginPath(); c.moveTo(lx + 8, gy - 17); c.lineTo(lx + 13.5, gy - 1); c.moveTo(lx + 10.5, gy - 17); c.lineTo(lx + 16, gy - 1);
+    for (var r = 0; r < 4; r++) { var ry = gy - 14 + r * 3.4, rx = lx + 9 + r * 1.2; c.moveTo(rx, ry); c.lineTo(rx + 2.5, ry); }
+    c.stroke();
+    c.fillStyle = M.foil; pen(c, lx - 9, gy - 18); c.lineTo(lx + 9, gy - 18); c.lineTo(lx + 10.5, gy - 14); c.lineTo(lx + 9, gy - 9); c.lineTo(lx - 9, gy - 9); c.lineTo(lx - 10.5, gy - 14); shut(c);
+    c.fillStyle = M.foilD; c.fillRect(lx - 9, gy - 14, 18, 1); c.fillRect(lx - 3, gy - 18, 0.9, 9);
+    c.fillStyle = M.grey; pen(c, lx - 7, gy - 18); c.lineTo(lx - 7.6, gy - 25); c.lineTo(lx - 3.5, gy - 29); c.lineTo(lx + 5, gy - 29); c.lineTo(lx + 7.6, gy - 25); c.lineTo(lx + 7, gy - 18); shut(c);
+    c.fillStyle = M.greyD; pen(c, lx - 7.6, gy - 25); c.lineTo(lx - 3.5, gy - 29); c.lineTo(lx - 2, gy - 29); c.lineTo(lx - 5.6, gy - 25); shut(c);
+    c.fillStyle = '#5a5a62'; c.fillRect(lx - 1.4, gy - 31.5, 1, 3);
+  };
+  A.moonLanderLive = function (c, x, y, t, still) {
+    var M = MLA, P = A.moonLanderAt(t, still), gy = y + M.gy, i;
+    c.save();
+    /* its footprints in the dust, strongest where it has just walked */
+    for (i = 0; i < P.steps; i++) {
+      var fx = x + M.lx + 18 + i * 4.4, fy = gy + (i % 2 ? 0.9 : -0.3);
+      c.fillStyle = 'rgba(70,70,78,' + (0.5 * P.fade).toFixed(3) + ')'; ell(c, fx, fy, 1.5, 0.55);
+    }
+    if (P.shown) {
+      var ax = x + P.sx, ay = y + P.sy, k = P.walk;
+      c.fillStyle = M.suitD; c.fillRect(ax - 3, ay - 12, 1.8, 6.5);
+      c.fillStyle = M.suit; c.fillRect(ax - 2, ay - 13, 5, 7);
+      c.fillStyle = M.suit; pen(c, ax - 1.8, ay - 6.4); c.lineTo(ax - 0.4, ay - 6.4); c.lineTo(ax - 0.4 + k * 1.3, ay); c.lineTo(ax - 2.2 + k * 1.3, ay); shut(c);
+      c.fillStyle = M.suitD; pen(c, ax + 0.4, ay - 6.4); c.lineTo(ax + 2.2, ay - 6.4); c.lineTo(ax + 1.8 - k * 1.3, ay); c.lineTo(ax - k * 1.3, ay); shut(c);
+      c.fillStyle = M.suit; circ(c, ax + 0.5, ay - 15, 2.8);
+      c.fillStyle = M.visor; ell(c, ax + 1.1, ay - 15, 1.9, 1.5);
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6076,6 +6150,7 @@
     if (id === 'dotpic') A.dotPicLive(c, x, y, t || 0, still);   // in Things, all its dots painted
     if (id === 'namelights') A.nameLightsLive(c, x, y, t || 0, still);   // in Things, still, on her name's first letter
     if (id === 'shipbell') A.shipBellLive(c, x, y, t || 0, still);   // in Things, still
+    if (id === 'moonlander') A.moonLanderLive(c, x, y, t || 0, still);   // in Things, standing out on the Moon
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

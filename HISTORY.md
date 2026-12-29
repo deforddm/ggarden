@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.429 brought, as the game's What's new card said it at the time. From 1.429 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.430 brought, as the game's What's new card said it at the time. From 1.430 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.429.1: A model Wright Flyer for your home
+
+- In Things, for 25 sparkles, there is now a model of the Wright Flyer on a little wooden stand, with its two cotton wings, its pilot lying on the lower wing and its elevator out in front.
+- Now and then its two propellers spin up and slow down again. Watch closely: they turn opposite ways.
+- On the real Wright Flyer, bicycle chains turned the propellers, and one chain was crossed over so that they went round in opposite directions.
+
+## 1.429.0: Wright Flyer, Concorde, A380 or Solar Impulse?
+
+- A new table, the famous aircraft board, stands west of the house, in the badlands.
+- Each day three cards come up about four famous aeroplanes: the Wright Flyer, Concorde, the Airbus A380 and Solar Impulse 2. Say which aircraft each card is about.
+- On the board, the one you are looking for comes to life: the Wright Flyer lifts up off the sand, Concorde lowers its nose to land, the A380’s windows light up deck by deck, and Solar Impulse flies on through the day and the night.
+- After the three cards, there is a question a day about famous aircraft, and twelve facts for your notebook, under Forces and magnets.
 
 ## 1.428.1: Geese over the garden
 

@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A model Moon landing for your home (v1.431.1)** - after the famous
+  astronauts board, a model of the Moon landing on a little wooden plinth,
+  in Things for 25 sparkles (`moonlander` in `src/data/homedecor.js`): a
+  patch of grey Moon ground, the lunar module Eagle on its four legs with a
+  ladder down its front leg, and a tiny astronaut. Every 24 seconds
+  (`GG.HomeArt.moonLanderAt(t)`) the astronaut climbs down the ladder, walks
+  out across the dust leaving three footprints, stands a while, walks back
+  and climbs up inside again, and the footprints fade; still for less
+  motion, standing out on the Moon. The plinth, the ground and the Eagle are
+  painted once (`ITEM.moonlander`) and the astronaut and footprints drawn
+  live (`GG.HomeArt.moonLanderLive`, `src/render/homeart.js`), in her
+  cottage (`src/game/house.js`) and in Things. From Wikipedia on Neil
+  Armstrong: the first person to walk on the Moon, on 20 July 1969, with
+  Buzz Aldrin, two and a half hours outside the Lunar Module Eagle. What's
+  new now keeps only the names of 1.429.0 and 1.429.1 (their words are in
+  `HISTORY.md`). Test: `tests28820/moonlander.js` (outside the repo).
+
 * **Gagarin, Tereshkova, Armstrong or Ride? (v1.431)** - a famous astronauts
   board, four people who flew into space, `src/game/astronauts.js`
   (`GG.Astronauts`, on `GG.pickTable` with its usual answers and buttons,

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.431.0';
+  GG.VERSION = '1.431.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.431.1', title: 'A model Moon landing for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a model of the Moon landing on a little wooden plinth: a patch of grey Moon ground, the lunar module Eagle on its four legs, and a tiny astronaut.',
+        'Now and then the astronaut climbs down the Eagle’s ladder, walks out across the dust leaving footprints, stands a while, and goes back up inside.',
+        'On 20 July 1969, Neil Armstrong became the first person to walk on the Moon, and he and Buzz Aldrin spent two and a half hours outside the Eagle.'
+      ]
+    },
     {
       v: '1.431.0', title: 'Gagarin, Tereshkova, Armstrong or Ride?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: the Cutty Sark’s sails fill as it races through the waves, the ice closes in round Fram and lifts it up, the Kon-Tiki drifts across the Pacific, and the SS Great Britain’s screw propeller turns under the water.',
         'After the three cards, there is a question a day about famous ships, and twelve facts for your notebook, under Rivers and oceans.'
       ]
-    },
-    {
-      v: '1.429.1', title: 'A model Wright Flyer for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a model of the Wright Flyer on a little wooden stand, with its two cotton wings, its pilot lying on the lower wing and its elevator out in front.',
-        'Now and then its two propellers spin up and slow down again. Watch closely: they turn opposite ways.',
-        'On the real Wright Flyer, bicycle chains turned the propellers, and one chain was crossed over so that they went round in opposite directions.'
-      ]
-    },
-    {
-      v: '1.429.0', title: 'Wright Flyer, Concorde, A380 or Solar Impulse?',
-      lines: [
-        'A new table, the famous aircraft board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four famous aeroplanes: the Wright Flyer, Concorde, the Airbus A380 and Solar Impulse 2. Say which aircraft each card is about.',
-        'On the board, the one you are looking for comes to life: the Wright Flyer lifts up off the sand, Concorde lowers its nose to land, the A380’s windows light up deck by deck, and Solar Impulse flies on through the day and the night.',
-        'After the three cards, there is a question a day about famous aircraft, and twelve facts for your notebook, under Forces and magnets.'
-      ]
     }
   ].concat([
+    '1.429.1 A model Wright Flyer for your home',
+    '1.429.0 Wright Flyer, Concorde, A380 or Solar Impulse?',
     '1.428.1 Geese over the garden',
     '1.428.0 Swan, goose, mallard or eider?',
     '1.427.1 Your name in lights',
