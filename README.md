@@ -4921,6 +4921,39 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Knot, mph, km/h or Mach? (v1.409)** - a speed units board, four ways
+  of saying how fast something goes, `src/game/speedunits.js`
+  (`GG.SpeedUnits`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `speedunits`, ids `vs-`), at the 336th table
+  slot, on the rules of all 14, west of the house at -3760,440 in the
+  badlands, about 3,790 px away. Three cards for each of four: the knot
+  (one nautical mile an hour, exactly 1.852 km an hour; the unit for speed
+  at sea and in the air, and for wind; named after the ties along the rope
+  of a chip log, which sailors let run out behind the ship and counted
+  while a little sand-glass ran), miles per hour (the unit on speed limit
+  signs in the United Kingdom and the United States, on the railways of
+  the United States, Canada and Ireland, and for how fast a ball is
+  bowled, served or pitched in some countries), kilometres per hour (the
+  unit on speed limit signs in Sweden, Finland, Norway, Mexico and many
+  more; 3.6 of them make one metre per second; a European rule of 1975
+  says speedometers must show km/h, written the same way in every
+  language) and the Mach number (how many times faster than sound
+  something goes; named in 1929 after the Austrian scientist Ernst Mach;
+  sound goes faster in warmer air). The pictures share a ship under sail,
+  a rope with its ties and its little board, a sand-glass, a passenger
+  plane, round and tall speed limit signs, a speedometer, a road, a car, a
+  train, a cricket ball, pine trees, a thermometer and the sun (`ship`,
+  `rope`, `glass`, `plane`, `limitSign`, `usSign`, `dial`, `road`, `car`,
+  `train`, `ball`, `pine`, `thermo`, `sun`). The board is four little
+  windows, and the card's one lights up in gold and comes to life
+  (`GG.SpeedUnits.beat(t)`): ties in a rope run out behind a ship while a
+  little sand-glass empties; a car drives past a 30 sign; a speedometer's
+  needle climbs, holds and drops back (`GG.SpeedUnits.needle(f)`); and a
+  plane flies faster than the rings of its sound can spread, so they fall
+  behind it (`GG.SpeedUnits.planeAt(f)`). Eight questions, one a day, and
+  twelve facts in the notebook under Shapes and measures. Facts from
+  Wikipedia on the knot, miles per hour, kilometres per hour and the Mach
+  number. Test: `tests27900/speedunits.js` (outside the repo).
 * **A thaumatrope for your home (v1.408.1)** - after the spinning things
   board, a thaumatrope in Things (`thaumatrope`, for the floor): a little
   card disc on two strings, strung between two wooden posts, with a bare

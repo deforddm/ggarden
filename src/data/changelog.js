@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.408.1';
+  GG.VERSION = '1.409.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.409.0', title: 'Knot, mph, km/h or Mach?',
+      lines: [
+        'A new table, the speed units board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like a 30-second sand-glass, fast balls or warmer air. Say which speed unit it is about: the knot, miles per hour, kilometres per hour or the Mach number.',
+        'On the board, the one you are looking for comes to life: ties in a rope run out behind a ship while a little sand-glass empties, a car drives past a 30 sign, a speedometer’s needle climbs, and a plane flies so fast that the rings of its sound fall behind it.',
+        'After the three cards, there is a question a day about speed units, and twelve facts for your notebook, under Shapes and measures.'
+      ]
+    },
     {
       v: '1.408.1', title: 'A thaumatrope for your home',
       lines: [
