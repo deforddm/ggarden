@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.412 brought, as the game's What's new card said it at the time. From 1.412 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.413 brought, as the game's What's new card said it at the time. From 1.413 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.412.1: A redwood sapling for your home
+
+- A little coast redwood in a pot is new in Things, for 25 sparkles. From the day you get it, it grows a little taller every day for ten days, a new tier of needles at a time.
+- Coast redwoods have grown the tallest trees on Earth. The tallest of all, Hyperion, is 116 metres tall, and their leaves can even take in water straight from fog.
+
+## 1.412.0: Hyperion, General Sherman, Methuselah or Pando?
+
+- A new table, the record trees board, stands west of the house, in the badlands.
+- Each day three cards come up, like water from fog, 4,789 rings or 47,000 trunks. Say which record tree it is about: Hyperion, General Sherman, Methuselah or Pando.
+- On the board, the one you are looking for comes to life: fog drifts past Hyperion while an arrow climbs to its top, friends walk round General Sherman’s huge trunk, Methuselah’s rings appear one by one, and Pando’s shared roots light up under its trunks while its leaves quake.
+- After the three cards, there is a question a day about record trees, and twelve facts for your notebook, under Plants and fungi.
 
 ## 1.411.1: A kingfisher at the Lily Pond
 

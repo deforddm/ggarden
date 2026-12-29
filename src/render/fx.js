@@ -145,6 +145,32 @@
      shaped like a kingfisher's beak). Its branches and the bird are drawn
      on the water, under everything that stands up (drawSea). */
   var KF_PERIOD = 24, KF_SIT = 9.8, KF_FLY = 2.2, KF_TELL = 2, KF_UP = 15;
+  /* v1.414.1: after the flying machines board, a striped hot-air balloon
+     drifting across the sky over the garden, twice a day in dry weather
+     (from ten in the morning and from three in the afternoon, for an hour
+     and a half of the garden's clock, 45 seconds), high above her, with
+     its shadow far below on the ground. The first time she sees it, for
+     SB_TELL seconds, a note says how it floats (Wikipedia, Hot air balloon:
+     the heated air in its envelope has a lower density than the colder air
+     outside, which makes it rise; controlled steering is not possible,
+     though a pilot can go up or down to catch winds going other ways). It
+     is drawn over everything, before the light of the hour (draw). */
+  var SB_FROM = [600, 900], SB_CROSS = 90, SB_TELL = 3;
+  GG.SkyBalloon = {
+    /* how far across it is, 0 to 1, or null when it is not up */
+    at: function () {
+      var T = GG.Time;
+      if (!T || T.rain || T.snow || T.isDark()) return null;
+      var m = +T.minutes || 0;
+      for (var i = 0; i < SB_FROM.length; i++) { var k = m - SB_FROM[i]; if (k >= 0 && k < SB_CROSS) return k / SB_CROSS; }
+      return null;
+    },
+    /* where it is on the screen, p of the way across, and its shadow */
+    spot: function (p, vw, vh) {
+      var x = -70 + (vw + 140) * p;
+      return { x: x, y: vh * 0.2 + Math.sin(p * 7) * 6, sx: x + 90, sy: vh * 0.74 };
+    }
+  };
   GG.Kingfisher = {
     PERIOD: KF_PERIOD, SIT: KF_SIT, FLY: KF_FLY, UP: KF_UP,
     /* its two branches: where each reaches out from the bank, and the tip
@@ -288,6 +314,7 @@
     anemoT: 0,         // and how long she has stood by it, by day
     kfT: 0,            // v1.411.1: how far through its round the kingfisher is, in seconds
     kfSeen: 0,         // and how long she has been looking at it, by day
+    sbSeen: 0,         // v1.414.1: how long she has watched the balloon in the sky
     pdT: 0,            // and how long she has stood by them, by day
     _turbineClock: 0,
     raftSeen: 0,       // and how long she has been looking at it, by day
@@ -373,6 +400,36 @@
         S.data.seenKingfisher = true; S.save();
         GG.UI.toast('A kingfisher! Blue on top and orange underneath, with a long beak, it flies fast and low over the water, calling a sharp chee, chee. One Shinkansen\u2019s nose is shaped like its beak.', 6800);
       }
+    },
+    sbUpdate: function (dt) {
+      var S = GG.Save, p = GG.SkyBalloon.at();
+      if (p == null || p < 0.08 || p > 0.92 || !S || !S.data || S.data.seenSkyBalloon) { this.sbSeen = 0; return; }
+      this.sbSeen += dt;
+      if (this.sbSeen >= SB_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenSkyBalloon = true; S.save();
+        GG.UI.toast('A hot-air balloon! The air in its big bag is warmed, so it is lighter than the cooler air around it, and up it goes. It cannot really be steered, so it drifts wherever the wind takes it.', 7000);
+      }
+    },
+    /* the balloon high in the sky: a round envelope in green and white
+       stripes, its ropes and a wicker basket, and its soft shadow far below */
+    drawSkyBalloon: function (c, vw, vh) {
+      var p = GG.SkyBalloon.at();
+      if (p == null) return;
+      var P = GG.SkyBalloon.spot(p, vw, vh), x = P.x, y = P.y, k = 1.7, r = 17 * k, i;
+      c.save();
+      c.fillStyle = 'rgba(30,40,30,0.12)'; c.beginPath(); c.ellipse(P.sx, P.sy, 24, 10, 0, 0, TAU); c.fill();
+      c.beginPath(); c.arc(x, y, r, Math.PI * 0.82, Math.PI * 2.18); c.lineTo(x + 5 * k, y + r + 9 * k); c.lineTo(x - 5 * k, y + r + 9 * k); c.closePath();
+      c.save(); c.clip();
+      for (i = -3; i <= 3; i++) { c.fillStyle = (i & 1) ? '#f4f4ec' : '#3aa860'; c.fillRect(x + (i * 6 - 3) * k, y - r - 2, 6 * k, 2 * r + 14 * k); }
+      c.fillStyle = 'rgba(255,255,255,0.25)'; c.beginPath(); c.ellipse(x - r * 0.35, y - r * 0.4, r * 0.25, r * 0.4, -0.4, 0, TAU); c.fill();
+      c.restore();
+      nib(c, 'rgba(0,0,0,0.25)', 1.2);
+      c.beginPath(); c.arc(x, y, r, Math.PI * 0.82, Math.PI * 2.18); c.lineTo(x + 5 * k, y + r + 9 * k); c.lineTo(x - 5 * k, y + r + 9 * k); c.closePath(); c.stroke();
+      nib(c, '#6a5032', 1.2);
+      pen(c, x - 5 * k, y + r + 9 * k); c.lineTo(x - 4 * k, y + r + 14 * k); c.moveTo(x + 5 * k, y + r + 9 * k); c.lineTo(x + 4 * k, y + r + 14 * k); c.stroke();
+      c.fillStyle = '#b4874a'; c.fillRect(x - 5 * k, y + r + 14 * k, 10 * k, 7 * k);
+      c.fillStyle = '#8a6232'; c.fillRect(x - 5 * k, y + r + 17 * k, 10 * k, 1.2);
+      c.restore();
     },
     /* the kingfisher's two bare branches, and the bird, by day: sitting
        on one, or darting low across the water, its wings a blur */
@@ -765,6 +822,7 @@
       this.turbineUpdate(dt, night, rain || snowy);   // v1.353.1
       this.anemoUpdate(dt, night, rain || snowy);   // v1.409.1
       this.kfUpdate(dt, cam, vw, vh, night);   // v1.411.1
+      this.sbUpdate(dt);   // v1.414.1
       this.pdUpdate(dt, night);   // v1.375.1
       if (rain && splashes < 14) {
         var want = dt * 22;
@@ -942,6 +1000,7 @@
         }
       }
       c.globalAlpha = 1;
+      this.drawSkyBalloon(c, vw, vh);   // v1.414.1
     },
 
     /* After the light of the hour has been laid over the world: the
@@ -994,7 +1053,7 @@
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0;
+      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0;
     }
   };
 })(window.GG = window.GG || {});

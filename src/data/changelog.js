@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.414.0';
+  GG.VERSION = '1.414.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.414.1', title: 'A hot-air balloon over the garden',
+      lines: [
+        'On a dry day, look up now and then: in the late morning and again in the afternoon, a striped hot-air balloon drifts slowly across the sky over the garden, with its shadow far below.',
+        'The air in its big bag is warmed, so it is lighter than the cooler air around it. It cannot really be steered, so it goes wherever the wind takes it. The first time you see it, a note tells you how it floats.'
+      ]
+    },
     {
       v: '1.414.0', title: 'Balloon, airship, glider or helicopter?',
       lines: [
@@ -58,24 +65,10 @@
         'On the board, the one you are looking for comes to life: Sputnik 1 goes round the Earth sending out its beeps, Voyager 1 drifts away past Saturn, Hubble turns to a galaxy and its picture fills in, and the Space Station goes by as the Sun comes up over the Earth.',
         'After the three cards, there is a question a day about famous spacecraft, and twelve facts for your notebook, under Space.'
       ]
-    },
-    {
-      v: '1.412.1', title: 'A redwood sapling for your home',
-      lines: [
-        'A little coast redwood in a pot is new in Things, for 25 sparkles. From the day you get it, it grows a little taller every day for ten days, a new tier of needles at a time.',
-        'Coast redwoods have grown the tallest trees on Earth. The tallest of all, Hyperion, is 116 metres tall, and their leaves can even take in water straight from fog.'
-      ]
-    },
-    {
-      v: '1.412.0', title: 'Hyperion, General Sherman, Methuselah or Pando?',
-      lines: [
-        'A new table, the record trees board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like water from fog, 4,789 rings or 47,000 trunks. Say which record tree it is about: Hyperion, General Sherman, Methuselah or Pando.',
-        'On the board, the one you are looking for comes to life: fog drifts past Hyperion while an arrow climbs to its top, friends walk round General Sherman’s huge trunk, Methuselah’s rings appear one by one, and Pando’s shared roots light up under its trunks while its leaves quake.',
-        'After the three cards, there is a question a day about record trees, and twelve facts for your notebook, under Plants and fungi.'
-      ]
     }
   ].concat([
+    '1.412.1 A redwood sapling for your home',
+    '1.412.0 Hyperion, General Sherman, Methuselah or Pando?',
     '1.411.1 A kingfisher at the Lily Pond',
     '1.411.0 Rocket, Flying Scotsman, Mallard or Shinkansen?',
     '1.410.1 A model junk for your home',

@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A hot-air balloon over the garden (v1.414.1)** - after the flying
+  machines board, a striped hot-air balloon drifts slowly across the sky
+  over the garden, from left to right, twice a day in dry weather (from
+  ten in the morning and from three in the afternoon, for an hour and a
+  half of the garden's clock, 45 seconds), with its soft shadow far below
+  (`GG.SkyBalloon.at()` and `spot(p, vw, vh)`, drawn by
+  `GG.FX.drawSkyBalloon` at the end of `GG.FX.draw`, over everything and
+  before the light of the hour). Not at night, nor in rain or snow. The
+  first time she watches it for three seconds while it is well across the
+  sky, a note says how it floats and that it cannot really be steered
+  (`GG.FX.sbUpdate`, `Save.data.seenSkyBalloon`). From Wikipedia on the
+  hot air balloon (the heated air in its envelope is less dense than the
+  colder air outside; controlled steering is not possible, though a pilot
+  can go up or down to catch winds going other ways). What's new now keeps
+  only the names of 1.412.0 and 1.412.1 (their words are in `HISTORY.md`).
+  Test: `tests28120/skyballoon.js` (outside the repo).
 * **Balloon, airship, glider or helicopter? (v1.414)** - a flying machines
   board, four ways people fly, `src/game/flyingmachines.js`
   (`GG.FlyingMachines`, on `GG.pickTable` with its usual answers and
