@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.386.1';
+  GG.VERSION = '1.387.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.387.0', title: 'Lungs, voice box, tongue or lips?',
+      lines: [
+        'A new table, the voice board, stands west of the house, in the desert.',
+        'Each day three cards come up, like a buzz you can feel in your neck, a k sound made at the back of your mouth or the round shape for the oo in too. Say which of the four parts that make your voice it is about.',
+        'Then that one comes to life in one of four windows, from lungs pushing air up to lips saying p. And there is a question about your voice, each day.'
+      ]
+    },
     {
       v: '1.386.1', title: 'A sensor night lamp for your home',
       lines: [

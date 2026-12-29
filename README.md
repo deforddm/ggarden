@@ -4921,6 +4921,37 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Lungs, voice box, tongue or lips? (v1.387)** - a voice board, the
+  four parts that make your voice and shape it into words,
+  `src/game/voiceparts.js` (`GG.VoiceParts`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `voiceparts`, ids
+  `ur-`), at the 314th table slot, on the rules of all 14, west of the
+  house at -3080,-1120 in the desert, about 3,280 px away. Most cards are
+  drawn on a head cut through down the middle, so the inside of the
+  mouth, nose and throat show. Three cards for each of four: lungs (every
+  word is powered by air pushed up from them; a very long sentence runs
+  them out of air; in a whisper they still carry the words, though
+  nothing buzzes), voice box (say aaah and touch your neck to feel it
+  buzz; inside it are the vocal folds, two bands of smooth muscle tissue;
+  a long zzz makes it vibrate and a long sss does not), tongue (its back
+  rises to the soft roof of the mouth for k and g; its tip lifts for the l
+  in leaf, the air flowing out past its sides; its back lifts for the ng in
+  ring, the air going out through the nose) and lips (they press
+  together for p, b and m; they make a small round opening for the oo in
+  too; they stay shut for mmm, the air going out through the nose). The
+  board is four little windows, and the card's one lights up in gold and
+  comes to life: the lungs fill and empty as the air goes up
+  (`GG.VoiceParts.breath(t)`), the vocal folds buzz
+  (`GG.VoiceParts.hum(t)`), the back of the tongue rises for a k
+  (`GG.VoiceParts.kay(t)`) and the lips pop open for a p
+  (`GG.VoiceParts.pop(t)`). Eight questions, one a day, and thirteen facts
+  in the notebook under Your body. Facts from the NIDCD (US National
+  Institutes of Health) on how the body makes voice and speech and on
+  taking care of your voice, and Wikipedia on whispering, phonation,
+  bilabial and velar sounds, the l sound, rounded vowels and voice
+  confrontation (why your recorded voice sounds different). Test:
+  `tests27020/voiceparts.js` (outside the repo).
+
 * **A sensor night lamp for your home (v1.386.1)** - after the sensors
   board, a lamp for the cottage floor, in Decorate my home under Things
   (`sensorlamp`, 25 sparkles, with a New label): a little round lamp on a
