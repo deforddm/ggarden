@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Bit, byte, kilobyte or megabyte? (v1.427)** - a bits and bytes board,
+  four units for how much information a computer keeps,
+  `src/game/dataunits.js` (`GG.DataUnits`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `dataunits`, ids `xd-`), at
+  the 354th table slot, on the rules of all 14, north-west of the house at
+  -3600,-2080 in the tundra, about 4,160 px away. Three cards for each of
+  four: the bit (only ever one of two things, 0 or 1, on or off; John
+  Tukey's note of 9 January 1947 and Claude Shannon's paper of 1948; the
+  punched card of 1732, a hole or no hole at each spot), the byte (almost
+  always eight bits; 256 ways, so any whole number from 0 to 255; first the
+  bits for one letter of text, and a plain letter like A still takes one),
+  the kilobyte (1,000 bytes, as kilo means a thousand; often 1,024 for a
+  computer's memory; the kibibyte of December 1998, exactly 1,024) and the
+  megabyte (about a minute of squeezed music; the words of Great
+  Expectations; the 1.44 of the 3.5-inch floppy disk). The number bases
+  board already says that bit is short for binary digit, so that is left
+  out. The pictures share a light bulb, a light switch, a row of little
+  lights, a grid of little squares, a floppy disk, a punched card, a music
+  note and a book (`bulb`, `switchAt`, `lights`, `grid`, `floppy`,
+  `punchCard`, `note`, `bookAt`). The board is four little windows, and the
+  card's one lights up in gold and comes to life: a lamp goes off, then on
+  (`GG.DataUnits.flicking(f)`), eight little lights fill a row and make the
+  letter A (`filling`), a thousand little squares fill up (`counting`), and
+  a floppy disk fills as a million bytes are saved (`saving`). Eight
+  questions, one a day, and twelve facts in the notebook under Numbers and
+  data. Facts from Wikipedia on the bit, Basile Bouchon, the byte, Werner
+  Buchholz, the kilobyte, the megabyte and the orders of magnitude of data.
+  Test: `tests28640/dataunits.js` (outside the repo).
+
 * **A kite of your own (v1.426.1)** - after the kites board, a red and
   yellow diamond kite of her own, flying on a long line from a little post
   with a reel outside the fence, down from the gate and to the left of the

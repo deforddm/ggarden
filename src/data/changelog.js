@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.426.1';
+  GG.VERSION = '1.427.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.427.0', title: 'Bit, byte, kilobyte or megabyte?',
+      lines: [
+        'A new table, the bits and bytes board, stands north-west of the house, in the tundra.',
+        'Each day three cards come up about four units for how much information a computer keeps: the bit, the byte, the kilobyte and the megabyte. Say which unit each card is about.',
+        'On the board, the one you are looking for comes to life: a lamp goes off, then on, eight little lights fill a row and make the letter A, a thousand little squares fill up, and a floppy disk fills as a million bytes are saved.',
+        'After the three cards, there is a question a day about bits and bytes, and twelve facts for your notebook, under Numbers and data.'
+      ]
+    },
     {
       v: '1.426.1', title: 'A kite of your own',
       lines: [
