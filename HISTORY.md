@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.384 brought, as the game's What's new card said it at the time. From 1.384 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.385 brought, as the game's What's new card said it at the time. From 1.385 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.384.1: A crow family mobile for your home
+
+- In Decorate my home, under Things, there is a crow family mobile for your wall: a wooden bar on a nail, with a little painted crow, raven, magpie and jay hanging from it on threads.
+- Each bird swings gently on its thread and slowly turns round. The birds on longer threads swing more slowly, just as a longer pendulum does. And every 10 seconds the raven rolls right over.
+- Real ravens do rolls and somersaults in the air, and crows, ravens, magpies and jays all belong to the crow family.
+
+## 1.384.0: Crow, raven, magpie or jay?
+
+- A new table, the crow family board, stands north-east of the house, in the taiga.
+- Each day three cards come up, like a bird that can tell one person’s face from another, a bird that flies upside down or one that buries thousands of acorns. Say which bird of the crow family it is about.
+- Then that one comes to life in one of four windows, from a crow cawing to a jay burying an acorn. And there is a question about the crow family, each day.
 
 ## 1.383.1: A seahorse tank for your home
 

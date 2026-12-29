@@ -299,7 +299,11 @@
          whose pencil goes round on a string tied to two pins and draws an
          ellipse, rounder each time the pins move closer, and a circle when
          they meet (drawn live: GG.HomeArt.ellipseBoardLive) */
-      { id: 'ellipseboard', name: 'Ellipse board', price: 25, wall: 1, fw: 58, ht: 52, fresh: 1 }
+      { id: 'ellipseboard', name: 'Ellipse board', price: 25, wall: 1, fw: 58, ht: 52, fresh: 1 },
+      /* v1.386.1: after the sensors board, a night lamp that lights up at
+         night when she walks near it, and stays off in the daytime (drawn
+         live: GG.HomeArt.sensorLampLive, by GG.HomeArt.sensorLampStep) */
+      { id: 'sensorlamp', name: 'Sensor night lamp', price: 25, fw: 20, fd: 10, ht: 30, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

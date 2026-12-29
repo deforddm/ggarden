@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A sensor night lamp for your home (v1.386.1)** - after the sensors
+  board, a lamp for the cottage floor, in Decorate my home under Things
+  (`sensorlamp`, 25 sparkles, with a New label): a little round lamp on a
+  stand, with a small round sensor window on the front of its foot. At night it lights up
+  when she walks within 70 px of it (it rises to full in 0.4 seconds),
+  stays on for 5 seconds after she walks away, then dims and goes out over
+  1.2 seconds; in the daytime it stays off (`GG.HomeArt.sensorLampStep`,
+  with one state for each place in the room, `sensorLampState`). From
+  Wikipedia on motion detectors (passive infrared sensors notice a
+  person's warmth; a twilight switch turns a lamp on when it gets dark;
+  smart lighting saves energy by staying on only for a timer). The stand
+  and the dome are painted once (`ITEM.sensorlamp`); the lit dome is drawn
+  live in the room's frame (`GG.HomeArt.sensorLampLive`, from the room's
+  `drawEntry`), and its glow over the night tint only while it is lit
+  (`GG.HomeArt.sensorLampGlow`, from `drawGlows`). What's new keeps only
+  the names of 1.384.0 and 1.384.1 (their lines are in `HISTORY.md`).
+  Test: `tests27000/sensorlamp.js` (outside the repo).
+
 * **Light, temperature, motion or sound sensor? (v1.386)** - a sensors
   board, four kinds of sensor that let machines notice the world,
   `src/game/sensors.js` (`GG.Sensors`, on `GG.pickTable` with its usual

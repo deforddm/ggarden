@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.386.0';
+  GG.VERSION = '1.386.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.386.1', title: 'A sensor night lamp for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a sensor night lamp for your cottage: a little round lamp on a stand, with a small round sensor window on the front of its foot.',
+        'At night it lights up when you walk near it, and stays on for a few seconds after you walk away. Then it dims and goes out. In the daytime it stays off.',
+        'Its motion sensor notices the warmth of someone moving nearby, and its light sensor tells it when it is dark. A lamp like this saves electricity, because it is only on for a little while each time.'
+      ]
+    },
     {
       v: '1.386.0', title: 'Light, temperature, motion or sound sensor?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like the path of a thrown ball, the path a planet takes round the Sun or a curve that comes in two separate pieces. Say which of the four curves you get by slicing a cone it is about.',
         'Then that one comes to life in one of four windows, from a dot going round a circle to a comet swinging past the Sun. And there is a question about cone slices, each day.'
       ]
-    },
-    {
-      v: '1.384.1', title: 'A crow family mobile for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a crow family mobile for your wall: a wooden bar on a nail, with a little painted crow, raven, magpie and jay hanging from it on threads.',
-        'Each bird swings gently on its thread and slowly turns round. The birds on longer threads swing more slowly, just as a longer pendulum does. And every 10 seconds the raven rolls right over.',
-        'Real ravens do rolls and somersaults in the air, and crows, ravens, magpies and jays all belong to the crow family.'
-      ]
-    },
-    {
-      v: '1.384.0', title: 'Crow, raven, magpie or jay?',
-      lines: [
-        'A new table, the crow family board, stands north-east of the house, in the taiga.',
-        'Each day three cards come up, like a bird that can tell one person’s face from another, a bird that flies upside down or one that buries thousands of acorns. Say which bird of the crow family it is about.',
-        'Then that one comes to life in one of four windows, from a crow cawing to a jay burying an acorn. And there is a question about the crow family, each day.'
-      ]
     }
   ].concat([
+    '1.384.1 A crow family mobile for your home',
+    '1.384.0 Crow, raven, magpie or jay?',
     '1.383.1 A seahorse tank for your home',
     '1.383.0 Balance, swim, signal or grip?',
     '1.382.1 A model canal lock for your home',

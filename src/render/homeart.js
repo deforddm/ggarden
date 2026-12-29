@@ -3263,6 +3263,62 @@
     c.fillStyle = '#3a3a44'; circ(c, px, py, 0.5);
     c.lineCap = 'butt';
   };
+  /* v1.386.1: after the sensors board, a sensor night lamp for her
+     cottage: a little round lamp on a stand, with a small round sensor
+     window on the front of its foot. At night it lights up when she walks near it, stays on for
+     a few seconds after she walks away, then dims and goes out; in the
+     daytime it stays off, as its light sensor can tell it is light
+     (Wikipedia, Motion detector: passive infrared sensors notice a
+     person's warmth; a twilight switch turns a lamp on when it gets dark;
+     smart lighting saves energy by staying on only for a timer). Its stand
+     and dome are painted once (ITEM.sensorlamp); how bright it is goes by
+     where she is (A.sensorLampStep), and the lit dome and its glow are
+     drawn live (A.sensorLampLive, A.sensorLampGlow). */
+  var SNL = { reach: 70, hold: 5, rise: 0.4, fade: 1.2, dome: '#f2eee4', lit: '#ffe27a', stem: '#8a6a48', foot: '#6b4a2e', lens: '#3a3e4a' };
+  A.SENSOR_LAMP = SNL;
+  /* one step of the lamp, dt seconds long: st holds how long since someone
+     was in reach (away) and how bright it is (level, 0 to 1). dark says
+     whether it is night, near whether she is in reach now */
+  A.sensorLampStep = function (st, dark, near, dt) {
+    var S = SNL, d = +dt; if (!isFinite(d) || d < 0) d = 0; d = Math.min(d, 1);
+    if (typeof st.away !== 'number' || !isFinite(st.away)) st.away = 1e9;
+    if (typeof st.level !== 'number' || !isFinite(st.level)) st.level = 0;
+    st.away = near ? 0 : st.away + d;
+    var want = dark && st.away <= S.hold ? 1 : 0;
+    if (want > st.level) st.level = Math.min(1, st.level + d / S.rise);
+    else if (want < st.level) st.level = Math.max(0, st.level - d / S.fade);
+    return st;
+  };
+  /* where the lamp's state is kept, one for each place in the room */
+  A._sensorLamps = {};
+  A.sensorLampState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._sensorLamps[k] || (A._sensorLamps[k] = { away: 1e9, level: 0, t: null }); };
+  ITEM.sensorlamp = function (c, x, y) {
+    var S = SNL;
+    shadow(c, x, y, 9, 3);
+    c.fillStyle = S.foot; rr(c, x - 7, y - 5, 14, 5, 2);
+    rect(c, S.stem, x - 1.2, y - 11, 2.4, 6);
+    c.fillStyle = S.dome; circ(c, x, y - 19, 9);
+    c.fillStyle = 'rgba(255,255,255,0.6)'; ell(c, x - 3.5, y - 23, 2.6, 1.4);
+    /* the little round sensor window on the front of its foot */
+    c.fillStyle = S.lens; circ(c, x, y - 2.6, 1.7);
+    c.fillStyle = 'rgba(255,255,255,0.55)'; circ(c, x - 0.5, y - 3.1, 0.5);
+  };
+  /* the lit dome, as bright as the lamp is now; in the decorating panel
+     and away from the house it is simply off */
+  A.sensorLampLive = function (c, x, y, t, level) {
+    var S = SNL, l = +level || 0;
+    if (l <= 0.01) return;
+    c.save(); c.globalAlpha = Math.min(1, l);
+    c.fillStyle = S.lit; circ(c, x, y - 19, 9);
+    c.fillStyle = 'rgba(255,255,255,0.7)'; ell(c, x - 3.5, y - 23, 2.6, 1.4);
+    c.restore();
+  };
+  /* its glow over the night tint */
+  A.sensorLampGlow = function (c, x, y, level) {
+    var l = +level || 0; if (l <= 0.01) return;
+    var g = A.glowSprite(), r = 46;
+    c.save(); c.globalAlpha = Math.min(1, l); c.drawImage(g, x - r, y - 19 - r, r * 2, r * 2); c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';

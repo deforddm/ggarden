@@ -797,12 +797,18 @@
       if (e.id === 'galileothermo') GG.HomeArt.galileoThermoLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.379.1: its bulbs sink as the room warms and float up as it cools
       if (e.id === 'canallock') GG.HomeArt.canalLockLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.382.1: its boat goes up and down through the lock
       if (e.id === 'seahorsetank') GG.HomeArt.seahorseTankLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.383.1: its seahorses swim from blade to blade
+      if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
+        var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;
+        GG.HomeArt.sensorLampStep(SL, GG.Time.isDark(), near, SL.t === null ? 0 : t - SL.t); SL.t = t;
+        GG.HomeArt.sensorLampLive(c, e.x - cam.x, e.y - cam.y, t, SL.level);
+      }
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {
       var g = null;
       for (var i = 0; i < this._entries.length; i++) {
         var e = this._entries[i];
+        if (e.id === 'sensorlamp') { GG.HomeArt.sensorLampGlow(c, e.x - cam.x, e.y - cam.y, GG.HomeArt.sensorLampState(e.x, e.y).level); continue; }   // v1.386.1: only while it is lit
         if (!e.def || !e.def.glow) continue;
         g = g || GG.HomeArt.glowSprite();
         var r = e.id === 'lamp' ? 70 : 46, hy = e.id === 'lamp' ? e.y - 50 : e.y - 20;
