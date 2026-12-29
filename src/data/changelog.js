@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.390.1';
+  GG.VERSION = '1.391.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.391.0', title: 'Plate, column, capped column or dendrite?',
+      lines: [
+        'A new table, the snow crystals board, stands north-west of the house, in the taiga.',
+        'Each day three cards come up, like a crystal shaped like a short pencil, one that looks like two wheels on an axle or one with six branching arms. Say which of four shapes of snow crystal it is about.',
+        'Then that one grows in one of four windows, from a thin, flat hexagon to arms branching out. And there is a question about snow, each day.'
+      ]
+    },
     {
       v: '1.390.1', title: 'A planisphere for your home',
       lines: [

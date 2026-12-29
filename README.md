@@ -4921,6 +4921,32 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Plate, column, capped column or dendrite? (v1.391)** - a snow
+  crystals board, four shapes a single snow crystal can grow into,
+  `src/game/snowcrystals.js` (`GG.SnowCrystals`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen
+  `snowcrystals`, ids `uv-`), at the 318th table slot, on the rules of all
+  14, north-west of the house at -3000,-1640 in the taiga, about 3,420 px
+  away. Three cards for each of four: plate (thin, flat and six-sided, like
+  a tiny glass tile; grows just below freezing, down to about minus 3
+  degrees; at about minus 15 degrees in fairly dry air too), column
+  (shaped like a short six-sided pencil; many with a cone-shaped hollow at
+  each end; grows best at about minus 6 degrees and looks like little bits
+  of white hair on a sleeve, very long ones being called needles), capped
+  column (a six-sided rod with a flat cap on each end, like two wheels on
+  an axle or an empty spool; the rod grows at about minus 6, then the caps
+  at about minus 15, as the temperature changes) and dendrite (six arms
+  with side branches; the best grow at about minus 15 degrees in damp air;
+  big and common, easy to spot on a sleeve, the shape most people draw).
+  The board is four little windows of winter sky, and the card's one
+  lights up in gold and grows (`GG.SnowCrystals.grown(t)`, and for the
+  capped column `GG.SnowCrystals.rod(t)` then `GG.SnowCrystals.caps(t)`).
+  Eight questions, one a day, and eleven facts in the notebook under
+  Weather and ice. Facts from Wikipedia on snowflakes and Ukichiro Nakaya,
+  and Kenneth Libbrecht's guide to snowflakes and snow crystal science
+  (SnowCrystals.com, Caltech). Test: `tests27180/snowcrystals.js` (outside
+  the repo).
+
 * **A planisphere for your home (v1.390.1)** - after the star patterns
   board, a round star map for the cottage wall, in Decorate my home under
   Things (`planisphere`, 25 sparkles, for the wall, with a New label):
