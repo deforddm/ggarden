@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.407.0';
+  GG.VERSION = '1.407.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.407.1', title: 'A music box for your home',
+      lines: [
+        'Decorate my home has a music box in Things, for 25 sparkles. As its brass cylinder turns, little pins on it pluck the teeth of a steel comb, one after another, and a tune plays over and over.',
+        'Each tooth of the comb is tuned to its own note, so where the pins sit on the cylinder decides the tune. A wound-up spring turns the cylinder.',
+        'In 1796 a clockmaker from Geneva, Antoine Favre-Salomon, made one with a comb of tuned metal notes in place of a stack of little bells.'
+      ]
+    },
     {
       v: '1.407.0', title: 'Sitar, didgeridoo, bagpipes or steelpan?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a cork drops into water and bobs up to float, a rubber rubs out a pencil line, a wire mesh lifts out of a tub of water with a new sheet of paper on it, and a bamboo shoot grows tall while the sun crosses the sky.',
         'After the three cards, there is a question a day about useful materials that come from plants, and twelve facts for your notebook, under Materials.'
       ]
-    },
-    {
-      v: '1.405.1', title: 'Ice spikes in the bird bath',
-      lines: [
-        'On some frozen winter mornings, an ice spike now stands up out of the ice in the bird bath in Bird Town, like an icicle upside down.',
-        'As the water in the bath freezes, it pushes water up through a little hole left in the ice. The water freezes round the hole’s edge, and layer by layer a tube of ice grows upwards.',
-        'Ice spikes are rare. Go and look the next time the bird bath freezes, before you give the birds fresh water!'
-      ]
-    },
-    {
-      v: '1.405.0', title: 'Needle ice, hair ice, ice spike or frost flower?',
-      lines: [
-        'A new table, the ice shapes board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like rabbit ice, a fungus that helps or a bird bath. Say which shape of ice it is about: needle ice, hair ice, an ice spike or a frost flower.',
-        'On the board, the one you are looking for comes to life: columns of ice grow out of the ground and lift the soil on top of them, fine hairs of ice grow out of a damp log, a spike of ice grows up out of a frozen bird bath, and ribbons of ice curl out of a plant’s stem.',
-        'After the three cards, there is a question a day about the shapes ice can grow into, and twelve facts for your notebook, under Weather and ice.'
-      ]
     }
   ].concat([
+    '1.405.1 Ice spikes in the bird bath',
+    '1.405.0 Needle ice, hair ice, ice spike or frost flower?',
     '1.404.1 A magnetic field tray for your home',
     '1.404.0 Magnetite, fluorite, ulexite or tourmaline?',
     '1.403.1 An amethyst geode for your home',

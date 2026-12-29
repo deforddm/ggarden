@@ -814,6 +814,7 @@
       if (e.id === 'geode') GG.HomeArt.geodeLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.403.1: it turns slowly, showing its rough outside and its crystals
       if (e.id === 'magnettray') GG.HomeArt.magnetTrayLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.404.1: its little compass goes round the magnet
       if (e.id === 'bamboofount') GG.HomeArt.bambooFountLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.406.1: its tube fills, tips, pours and clacks
+      if (e.id === 'musicbox') GG.HomeArt.musicBoxLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.407.1: its cylinder turns and its pins pluck the comb
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;
         GG.HomeArt.sensorLampStep(SL, GG.Time.isDark(), near, SL.t === null ? 0 : t - SL.t); SL.t = t;

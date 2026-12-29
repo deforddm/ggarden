@@ -339,7 +339,9 @@
       /* v1.404.1: after the mineral powers board, a magnetic field tray, where iron filings show the field round a bar magnet and a little compass goes round it */
       { id: 'magnettray', name: 'Magnetic field tray', price: 25, fw: 46, fd: 20, ht: 32, fresh: 1 },
       /* v1.406.1: after the plant materials board, a bamboo water fountain, whose tube fills from a trickle, tips, pours into a stone basin and swings back with a clack */
-      { id: 'bamboofount', name: 'Bamboo water fountain', price: 25, fw: 52, fd: 18, ht: 40, fresh: 1 }
+      { id: 'bamboofount', name: 'Bamboo water fountain', price: 25, fw: 52, fd: 18, ht: 40, fresh: 1 },
+      /* v1.407.1: after the world instruments board, a music box whose turning cylinder's pins pluck the teeth of a steel comb */
+      { id: 'musicbox', name: 'Music box', price: 25, fw: 44, fd: 16, ht: 44, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

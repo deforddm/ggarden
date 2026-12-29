@@ -4916,6 +4916,71 @@
       [-2.4, -1.6, -0.8].forEach(function (an) { c.beginPath(); c.moveTo(bx + Math.cos(an) * r0, by + Math.sin(an) * r0); c.lineTo(bx + Math.cos(an) * (r0 + 2.4), by + Math.sin(an) * (r0 + 2.4)); c.stroke(); });
     }
   };
+  /* v1.407.1: after the world instruments board, a music box for her
+     cottage: a little wooden box with its lid open, where a brass cylinder
+     turns and the little pins on it pluck the teeth of a steel comb, one
+     after another, so a tune plays over and over; each tooth quivers as it
+     is plucked, and a little note floats up from it (Wikipedia, Music box:
+     an automatic musical instrument in a box that makes its notes with a
+     set of pins on a revolving cylinder or disc, which pluck the tuned
+     teeth of a steel comb; spring-wound and driven; in 1796 Antoine
+     Favre-Salomon, a clockmaker from Geneva, replaced a stack of bells with
+     a comb of pre-tuned metal notes). The box, its lid and the comb's base
+     are painted once (ITEM.musicbox); the cylinder's pins, the teeth and
+     the notes are drawn live (A.musicBoxLive), as A.musicBoxAt says. */
+  var MBX = { period: 8, tune: [0, 2, 4, 5, 7, 5, 4, 2, 0, 4, 7, 9, 7, 4, 2, 4], teeth: 10, x0: -15, gap: 3.2, cy: -21, cyl: 3.6,
+    wood: '#9a5a32', woodD: '#6a3a1e', woodL: '#c07a48', lid: '#7a2a3a', lidL: '#a84a5a', brass: '#d8b048', brassD: '#a88428', steel: '#d8dce4', steelD: '#9aa0aa', pin: '#5a4a2a', note: '#4a3a8a' };
+  A.MUSICBOX = MBX;
+  /* how far the cylinder has turned at time t (0 to 1), which tooth was plucked last, and how long ago */
+  A.musicBoxAt = function (t) {
+    var S = MBX, tt = +t || 0; if (!isFinite(tt)) tt = 0;
+    var n = S.tune.length, rot = ((tt / S.period) % 1 + 1) % 1, f = rot * n, step = Math.floor(f) % n;
+    return { rot: rot, step: step, tooth: S.tune[step], since: (f - Math.floor(f)) * S.period / n };
+  };
+  /* where tooth i stands, across the comb */
+  A.musicBoxTooth = function (i) { return MBX.x0 + i * MBX.gap; };
+  ITEM.musicbox = function (c, x, y) {
+    var S = MBX;
+    shadow(c, x, y, 22, 4);
+    /* the open lid, standing up at the back */
+    rect(c, S.lid, x - 20, y - 38, 40, 12); rect(c, S.lidL, x - 18, y - 36, 36, 8);
+    c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, x - 7, y - 33, 7, 1.8);
+    /* the open top, seen from above: its walls round a dark inside */
+    rect(c, S.woodL, x - 20, y - 27, 40, 15);
+    rect(c, '#4a2c1a', x - 18, y - 25.5, 36, 12);
+    /* the front of the box, with its keyhole */
+    rect(c, S.woodD, x - 20, y - 12, 40, 12); rect(c, S.wood, x - 20, y - 12, 40, 9);
+    rect(c, S.woodL, x - 20, y - 12, 40, 1.2);
+    c.fillStyle = S.brass; circ(c, x, y - 6.5, 1.3); rect(c, '#3a2418', x - 0.4, y - 6.4, 0.8, 2);
+    /* the comb's base, along the front of the inside */
+    rect(c, S.steelD, x - 17, y - 14.6, 34, 1.8);
+  };
+  A.musicBoxLive = function (c, x, y, t) {
+    var S = MBX, W = A.musicBoxAt(t), cy = y + S.cy, n = S.tune.length, i;
+    /* the brass cylinder, lying across the box, with its pins going round */
+    rect(c, S.brassD, x - 17, cy - S.cyl, 34, S.cyl * 2);
+    rect(c, S.brass, x - 17, cy - S.cyl, 34, S.cyl * 1.1);
+    c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x - 17, cy - S.cyl + 0.6, 34, 0.7);
+    for (i = 0; i < n; i++) {
+      /* each pin sits where its tooth is, round the cylinder at its own place in the tune */
+      var a = ((i / n - W.rot) % 1 + 1) % 1 * TAU, front = Math.cos(a);
+      if (front <= 0) continue;
+      var px = x + A.musicBoxTooth(S.tune[i]) + 0.2, py = cy + Math.sin(a) * S.cyl * 0.9;
+      c.fillStyle = S.pin; circ(c, px, py, 0.55 + 0.25 * front);
+    }
+    /* the comb's teeth, reaching back to the cylinder; the one just plucked quivers */
+    for (i = 0; i < S.teeth; i++) {
+      var tx = x + A.musicBoxTooth(i), q = (i === W.tooth && W.since < 0.4) ? Math.sin(W.since * 80) * (0.4 - W.since) * 1.6 : 0;
+      rect(c, S.steel, tx - 0.8 + q, cy + S.cyl - 0.4, 1.6, (y - 14) - (cy + S.cyl - 0.4));
+    }
+    /* little notes floating up from the teeth just plucked */
+    for (var k = 0; k < 3; k++) {
+      var st = ((W.step - k) % n + n) % n, age = W.since + k * S.period / n;
+      if (age > 1.4) continue;
+      var nx = x + A.musicBoxTooth(S.tune[st]) + Math.sin(age * 4 + st) * 1.5, ny = cy - 10 - age * 5, al = Math.max(0, 1 - age / 1.4);
+      c.fillStyle = 'rgba(74,58,138,' + al.toFixed(2) + ')'; ell(c, nx, ny, 1.4, 1.05, -0.4); c.fillRect(nx + 0.9, ny - 4.6, 0.55, 4.6);
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5003,6 +5068,7 @@
     if (id === 'geode') A.geodeLive(c, x, y, t || 0);
     if (id === 'magnettray') A.magnetTrayLive(c, x, y, t || 0);
     if (id === 'bamboofount') A.bambooFountLive(c, x, y, t || 0);
+    if (id === 'musicbox') A.musicBoxLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };

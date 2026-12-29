@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A music box for your home (v1.407.1)** - after the world instruments
+  board, a music box in Things (`musicbox`, for the floor): a little
+  wooden box with its lid open, where a brass cylinder turns once every 8
+  seconds and the little pins on it pluck the teeth of a steel comb, one
+  after another, so a 16-note tune plays over and over; each tooth quivers
+  as it is plucked, and a little note floats up from it. The box, its lid
+  and the comb's base are painted once (`ITEM.musicbox`); the pins, the
+  teeth and the notes are drawn live (`GG.HomeArt.musicBoxLive`), as
+  `GG.HomeArt.musicBoxAt(t)` says, with each tooth where
+  `GG.HomeArt.musicBoxTooth(i)` puts it. From Wikipedia on the music box
+  (an automatic musical instrument in a box that makes its notes with pins
+  on a revolving cylinder or disc, which pluck the tuned teeth of a steel
+  comb; spring-wound and driven; in 1796 Antoine Favre-Salomon, a
+  clockmaker from Geneva, replaced a stack of bells with a comb of
+  pre-tuned metal notes). What's new keeps only the names of 1.405.0 and
+  1.405.1 (their lines are in `HISTORY.md`). Test:
+  `tests27840/musicbox.js` (outside the repo).
 * **Sitar, didgeridoo, bagpipes or steelpan? (v1.407)** - a world
   instruments board, four instruments from around the world,
   `src/game/worldinstruments.js` (`GG.WorldInstruments`, on `GG.pickTable`
