@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.396.1';
+  GG.VERSION = '1.397.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.397.0', title: 'Magic square, sudoku, tangram or jigsaw?',
+      lines: [
+        'A new table, the puzzles board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like a pattern on a turtle’s shell, a puzzle first printed as Number Place or maps cut up country by country. Say which of four kinds of puzzle it is about.',
+        'Then that one comes to life in one of four windows, from the lines of a magic square adding up to 15 to the last piece of a jigsaw dropping in. And there is a question about puzzles, each day.'
+      ]
+    },
     {
       v: '1.396.1', title: 'A toy carousel for your home',
       lines: [

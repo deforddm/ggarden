@@ -4921,6 +4921,33 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Magic square, sudoku, tangram or jigsaw? (v1.397)** - a puzzles board,
+  four famous kinds of puzzle, `src/game/puzzlekinds.js`
+  (`GG.PuzzleKinds`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `puzzlekinds`, ids `vb-`), at the 324th table
+  slot, on the rules of all 14, west of the house at -3280,1120 in the
+  badlands, about 3,470 px away. Three cards for each of four: magic
+  square (in the 3 by 3 Lo Shu square every row, column and diagonal adds
+  up to 15; a story says its pattern was first seen on a turtle's shell,
+  from the Lo River; an artist hid the year 1514 in the bottom row of the
+  4 by 4 one in his picture), sudoku (first printed in 1979, in an
+  American puzzle magazine, as Number Place; its Japanese name is short
+  for the digits must be single; it needs at least 17 clues to have one
+  answer), tangram (five of its seven pieces are triangles; its pieces can
+  make only 13 convex shapes; probably invented in China in the late 1700s
+  and carried to America and Europe by ship) and jigsaw (the first, made
+  in London around 1760, were maps glued to wood and cut up country by
+  country; the knobs are tabs and the gaps blanks; many have 500 or 1,000
+  pieces). The numbers in its pictures are true ones: the Lo Shu square,
+  the 4 by 4 square from 1514 (every line 34) and a solved sudoku. The
+  board is four little windows, and the card's one lights up in gold and
+  comes to life (`GG.PuzzleKinds.beat(t)`, `GG.PuzzleKinds.swell(t)`): the
+  eight lines of the Lo Shu square light up in turn, a box of a sudoku
+  fills with 1 to 9, the seven tans slide together into a square, and the
+  last piece of a jigsaw drops into place. Eight questions, one a day, and
+  twelve facts in the notebook under Numbers and data. Facts from
+  Wikipedia on magic squares, sudoku, tangrams and jigsaw puzzles. Test:
+  `tests27420/puzzlekinds.js` (outside the repo).
 * **A toy carousel for your home (v1.396.1)** - after the horse family
   board, a toy carousel for the cottage floor, in Decorate my home under
   Things (`carousel`, 25 sparkles, with a New label). Its four horses go
