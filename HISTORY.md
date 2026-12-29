@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.402 brought, as the game's What's new card said it at the time. From 1.402 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.403 brought, as the game's What's new card said it at the time. From 1.403 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.402.1: Glow-in-the-dark stars for your home
+
+- Decorate my home has glow-in-the-dark stars in Things, for 25 sparkles: six stars and a crescent moon for your wall. By day they look pale yellow-green, but at night they glow green, brightest at dusk and fading slowly till morning.
+- They are phosphorescent: they take in light by day, and give it out again slowly, over a long time. Glow-in-the-dark toys, stickers, paint and clock dials work the same way.
+- The brightest kind are made with strontium aluminate, which glows much longer than the older zinc sulfide. The word phosphorescence comes from the Greek word for light.
+
+## 1.402.0: Copernicus, Kepler, Herschel or Leavitt?
+
+- A new table, the astronomers board, stands west of the house, in the badlands.
+- Each day three cards come up, like a book from 1543, a story about a trip to the Moon or a photograph of the sky covered in stars. Say which astronomer it is about: Nicolaus Copernicus, Johannes Kepler, William Herschel or Henrietta Leavitt.
+- On the board, the one you are looking for comes to life: the planets go round the Sun in the middle, a planet goes round an ellipse and speeds up near the Sun, a telescope finds a new blue-green planet among the stars, and a star brightens and fades while its brightness is drawn as a wave.
+- After the three cards, there is a question a day about astronomers, and twelve facts for your notebook, under Space.
 
 ## 1.401.1: A drawing pantograph for your home
 

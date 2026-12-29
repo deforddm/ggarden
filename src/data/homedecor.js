@@ -335,7 +335,9 @@
       /* v1.402.1: after the astronomers board, glow-in-the-dark stars for the wall, which glow green at night and fade slowly till morning */
       { id: 'glowstars', name: 'Glow-in-the-dark stars', price: 25, wall: 1, fw: 48, ht: 42, fresh: 1 },
       /* v1.403.1: after the famous caves board, an amethyst geode on a little stand, which turns to show its rough outside and its crystal-lined hollow */
-      { id: 'geode', name: 'Amethyst geode', price: 25, fw: 36, fd: 14, ht: 40, fresh: 1 }
+      { id: 'geode', name: 'Amethyst geode', price: 25, fw: 36, fd: 14, ht: 40, fresh: 1 },
+      /* v1.404.1: after the mineral powers board, a magnetic field tray, where iron filings show the field round a bar magnet and a little compass goes round it */
+      { id: 'magnettray', name: 'Magnetic field tray', price: 25, fw: 46, fd: 20, ht: 32, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

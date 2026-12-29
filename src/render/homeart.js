@@ -4755,6 +4755,80 @@
     /* the front lip of the stand's cradle, in front of the rock */
     c.fillStyle = S.wood; c.beginPath(); c.ellipse(cx, cy + R - 2, 7, 3, 0, 0, Math.PI); c.fill();
   };
+  /* v1.404.1: after the mineral powers board, a magnetic field tray for
+     her cottage: a little wooden table with a tray on it, where iron
+     filings lie in curving lines round a bar magnet (its north end red,
+     its south end grey-blue), and a little compass goes slowly round the
+     magnet, its needle turning to point along the lines as it goes
+     (Wikipedia, Iron filings: very small pieces of iron, often used in
+     science demonstrations to show the direction of a magnetic field; the
+     field makes each one a tiny bar magnet, so they form chains parallel
+     to it. Field line: iron filings placed in a magnetic field form lines
+     that match its field lines, and compass needles point in the
+     direction of the local magnetic field, towards a magnet's south pole
+     and away from its north pole). The table, the tray, its filings and
+     the magnet are painted once (ITEM.magnettray); the compass is drawn
+     live (A.magnetTrayLive), where A.magnetTrayAt puts it. The field is
+     worked out as from two poles at the magnet's ends (A.magnetField),
+     on the tray's own flat grid (u across, v from back to front), which
+     is drawn squashed to MTR.squash of its depth, as seen from above. */
+  var MTR = { cy: -21, pole: 6.5, round: 20, pathU: 15, pathV: 9, squash: 0.55, wood: '#a8784a', woodD: '#7a5432', woodL: '#c89a68', paper: '#f4efe2',
+    filing: '58,58,66', north: '#d8403a', northD: '#a82a24', south: '#5a78a8', southD: '#3a5480', brass: '#c8a040', brassD: '#8a6a20', face: '#fbf8ee' };
+  A.MAGTRAY = MTR;
+  /* the magnetic field at (u,v) on the tray, from the north pole at +pole and the south pole at -pole */
+  A.magnetField = function (u, v) {
+    var p = MTR.pole, du = u - p, dn = du * du + v * v, ds, eu = u + p;
+    dn = Math.max(1, dn); ds = Math.max(1, eu * eu + v * v);
+    var kn = 1 / (dn * Math.sqrt(dn)), ks = 1 / (ds * Math.sqrt(ds));
+    return [du * kn - eu * ks, v * kn - v * ks];
+  };
+  /* where the compass is at time t, on the tray's grid, and which way its needle points */
+  A.magnetTrayAt = function (t) {
+    var S = MTR, tt = +t || 0; if (!isFinite(tt)) tt = 0;
+    var a = (((tt / S.round) % 1) + 1) % 1 * TAU, u = S.pathU * Math.cos(a), v = S.pathV * Math.sin(a), B = A.magnetField(u, v);
+    return { a: a, u: u, v: v, B: B, needle: Math.atan2(B[1], B[0]) + 0.06 * Math.sin(tt * 4) };
+  };
+  ITEM.magnettray = function (c, x, y) {
+    var S = MTR, cy = y + S.cy, i, j;
+    shadow(c, x, y, 22, 4);
+    /* the little table */
+    rect(c, S.woodD, x - 18, y - 12, 3, 12); rect(c, S.woodD, x + 15, y - 12, 3, 12);
+    rect(c, S.wood, x - 21, y - 14, 42, 3);
+    /* the tray: a wooden rim round a sheet of pale card */
+    rect(c, S.woodD, x - 21, cy - 9, 42, 18); rect(c, S.woodL, x - 21, cy - 9, 42, 2);
+    rect(c, S.paper, x - 19, cy - 7, 38, 14);
+    /* the iron filings, in short dashes along the field */
+    c.lineCap = 'round';
+    for (i = -17; i <= 17; i += 2.6) {
+      for (j = -11.4; j <= 11.4; j += 2.85) {
+        var u = i + ((j * 7) % 2.6 - 1.3) * 0.4, v = j;
+        if (Math.abs(u) < 9.6 && Math.abs(v) < 4) continue;
+        var B = A.magnetField(u, v), m = Math.hypot(B[0], B[1]), al = Math.min(0.8, 0.16 + m * 55);
+        if (al < 0.22) continue;
+        var cs = B[0] / m, sn = B[1] / m, h = 0.95;
+        c.strokeStyle = 'rgba(' + S.filing + ',' + al.toFixed(2) + ')'; c.lineWidth = 0.7;
+        c.beginPath(); c.moveTo(x + u - cs * h, cy + (v - sn * h) * S.squash); c.lineTo(x + u + cs * h, cy + (v + sn * h) * S.squash); c.stroke();
+      }
+    }
+    /* the bar magnet: its north end red, its south end grey-blue */
+    var hh = 2.6 * S.squash * 1.6;
+    rect(c, S.southD, x - 8, cy - hh + 1, 8, hh * 2); rect(c, S.northD, x, cy - hh + 1, 8, hh * 2);
+    rect(c, S.south, x - 8, cy - hh, 8, hh * 2 - 0.6); rect(c, S.north, x, cy - hh, 8, hh * 2 - 0.6);
+    rect(c, 'rgba(255,255,255,0.35)', x - 8, cy - hh, 16, 0.8);
+  };
+  A.magnetTrayLive = function (c, x, y, t) {
+    var S = MTR, W = A.magnetTrayAt(t), cx = x + W.u, cy = y + S.cy + W.v * S.squash;
+    /* a little brass compass, its needle red at the end that points along the field */
+    c.fillStyle = 'rgba(40,30,20,0.25)'; ell(c, cx + 0.4, cy + 0.9, 3.4, 2.2);
+    c.fillStyle = S.brassD; ell(c, cx, cy, 3.4, 2.3);
+    c.fillStyle = S.brass; ell(c, cx, cy - 0.3, 3.1, 2.0);
+    c.fillStyle = S.face; ell(c, cx, cy - 0.3, 2.5, 1.6);
+    var nu = Math.cos(W.needle) * 2.3, nv = Math.sin(W.needle) * 2.3 * S.squash;
+    c.lineCap = 'round'; c.lineWidth = 0.9;
+    c.strokeStyle = '#5a5a66'; c.beginPath(); c.moveTo(cx, cy - 0.3); c.lineTo(cx - nu, cy - 0.3 - nv); c.stroke();
+    c.strokeStyle = S.north; c.beginPath(); c.moveTo(cx, cy - 0.3); c.lineTo(cx + nu, cy - 0.3 + nv); c.stroke();
+    c.fillStyle = '#3a3a44'; circ(c, cx, cy - 0.3, 0.45);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4840,6 +4914,7 @@
     if (id === 'recordplayer') A.recordPlayerLive(c, x, y, t || 0);
     if (id === 'wavebottle') A.waveBottleLive(c, x, y, t || 0);
     if (id === 'geode') A.geodeLive(c, x, y, t || 0);
+    if (id === 'magnettray') A.magnetTrayLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.404.0';
+  GG.VERSION = '1.404.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.404.1', title: 'A magnetic field tray for your home',
+      lines: [
+        'Decorate my home has a magnetic field tray in Things, for 25 sparkles. Iron filings lie in curving lines round a bar magnet, and a little compass goes slowly round it, its needle turning to point along the lines.',
+        'Iron filings are tiny pieces of iron. Near a magnet, each one becomes a tiny magnet itself, so they line up in chains that show the shape of the magnetic field.',
+        'A compass needle points the way the magnetic field goes where it is: away from a magnet’s north pole and towards its south pole.'
+      ]
+    },
     {
       v: '1.404.0', title: 'Magnetite, fluorite, ulexite or tourmaline?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a lamp maps a long winding passage, trees grow in a sunbeam that falls through a hole in a cave’s roof, a horse is painted on a cave wall, and icicles grow as cold wind blows into an ice cave.',
         'After the three cards, there is a question a day about famous caves, and twelve facts for your notebook, under Landscapes.'
       ]
-    },
-    {
-      v: '1.402.1', title: 'Glow-in-the-dark stars for your home',
-      lines: [
-        'Decorate my home has glow-in-the-dark stars in Things, for 25 sparkles: six stars and a crescent moon for your wall. By day they look pale yellow-green, but at night they glow green, brightest at dusk and fading slowly till morning.',
-        'They are phosphorescent: they take in light by day, and give it out again slowly, over a long time. Glow-in-the-dark toys, stickers, paint and clock dials work the same way.',
-        'The brightest kind are made with strontium aluminate, which glows much longer than the older zinc sulfide. The word phosphorescence comes from the Greek word for light.'
-      ]
-    },
-    {
-      v: '1.402.0', title: 'Copernicus, Kepler, Herschel or Leavitt?',
-      lines: [
-        'A new table, the astronomers board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like a book from 1543, a story about a trip to the Moon or a photograph of the sky covered in stars. Say which astronomer it is about: Nicolaus Copernicus, Johannes Kepler, William Herschel or Henrietta Leavitt.',
-        'On the board, the one you are looking for comes to life: the planets go round the Sun in the middle, a planet goes round an ellipse and speeds up near the Sun, a telescope finds a new blue-green planet among the stars, and a star brightens and fades while its brightness is drawn as a wave.',
-        'After the three cards, there is a question a day about astronomers, and twelve facts for your notebook, under Space.'
-      ]
     }
   ].concat([
+    '1.402.1 Glow-in-the-dark stars for your home',
+    '1.402.0 Copernicus, Kepler, Herschel or Leavitt?',
     '1.401.1 A drawing pantograph for your home',
     '1.401.0 Ruler, protractor, compasses or set square?',
     '1.400.1 A wave bottle for your home',

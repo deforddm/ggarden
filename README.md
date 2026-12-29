@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A magnetic field tray for your home (v1.404.1)** - after the mineral
+  powers board, a magnetic field tray in Things (`magnettray`, for the
+  floor): a little wooden table with a tray on it, where iron filings lie
+  in curving lines round a bar magnet, its north end red and its south end
+  grey-blue, and a little brass compass goes slowly round the magnet, once
+  every 20 seconds, its needle turning to point along the lines. The field
+  is worked out as from two poles at the magnet's ends
+  (`GG.HomeArt.magnetField(u, v)`), on the tray's own flat grid, drawn
+  squashed as seen from above; the filings are short dashes along it, and
+  the compass's needle points along it where the compass is
+  (`GG.HomeArt.magnetTrayAt(t)`). The table, tray, filings and magnet are
+  painted once (`ITEM.magnettray` in `src/render/homeart.js`); the compass
+  is drawn live (`GG.HomeArt.magnetTrayLive`). From Wikipedia on iron
+  filings (very small pieces of iron, often used to show the direction of
+  a magnetic field, as the field makes each one a tiny bar magnet, so they
+  form chains along it) and on field lines (iron filings in a magnetic
+  field form lines that match its field lines; compass needles point in
+  the direction of the local magnetic field, towards a magnet's south pole
+  and away from its north pole). What's new keeps only the names of
+  1.402.0 and 1.402.1 (their lines are in `HISTORY.md`). Test:
+  `tests27720/magnettray.js` (outside the repo).
 * **Magnetite, fluorite, ulexite or tourmaline? (v1.404)** - a mineral
   powers board, four minerals that do surprising things,
   `src/game/mineralpowers.js` (`GG.MineralPowers`, on `GG.pickTable` with
