@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A planisphere for your home (v1.390.1)** - after the star patterns
+  board, a round star map for the cottage wall, in Decorate my home under
+  Things (`planisphere`, 25 sparkles, for the wall, with a New label):
+  a star disc with a cream rim of month ticks, and over it a blue cover
+  whose oval window shows part of the sky, hung from a nail by a cord. The
+  disc turns anticlockwise with the garden clock, once round each garden
+  day (`GG.HomeArt.planisphereAngle(minutes)`), carrying the Plough and
+  Cassiopeia, near the North Star at the pivot, which stay in the window,
+  and Orion, near the rim, which comes and goes
+  (`GG.HomeArt.planisphereStar`, `GG.HomeArt.planisphereInWindow`). From
+  Wikipedia on the planisphere (two adjustable discs on a common pivot;
+  line up the time on the cover with the date on the star disc and the
+  window shows the stars that can be seen; stars below the horizon are
+  masked; each is made for a particular latitude; the first star chart
+  named a planisphere was made in 1624 by Jacob Bartsch). Painted once at
+  the garden's time (`ITEM.planisphere`), with the disc and cover drawn
+  again live (`GG.HomeArt.planisphereLive`, from the room's
+  `drawWallLive`). What's new keeps only the names of 1.388.0 and 1.388.1
+  (their lines are in `HISTORY.md`). Test: `tests27160/planisphere.js`
+  (outside the repo).
+
 * **Orion, Plough, Cassiopeia or Southern Cross? (v1.390)** - a star
   patterns board, four of the easiest star patterns to know in the night
   sky, `src/game/starpatterns.js` (`GG.StarPatterns`, on `GG.pickTable`

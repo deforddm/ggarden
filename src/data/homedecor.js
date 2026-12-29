@@ -309,7 +309,9 @@
       /* v1.388.1: after the codes board, four ships' signal flags on a cord that spell G, U, I and N */
       { id: 'signalflags', name: 'Signal flags', price: 25, wall: 1, fw: 70, ht: 36, fresh: 1 },
       /* v1.389.1: after the hill shapes board, a layered hill model whose peg walker hops up to the top */
-      { id: 'hillmodel', name: 'Layered hill model', price: 25, fw: 46, fd: 16, ht: 34, fresh: 1 }
+      { id: 'hillmodel', name: 'Layered hill model', price: 25, fw: 46, fd: 16, ht: 34, fresh: 1 },
+      /* v1.390.1: after the star patterns board, a planisphere whose star disc turns with the garden clock */
+      { id: 'planisphere', name: 'Planisphere', price: 25, wall: 1, fw: 40, ht: 44, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.388 brought, as the game's What's new card said it at the time. From 1.388 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.389 brought, as the game's What's new card said it at the time. From 1.389 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.388.1: Signal flags for your home
+
+- In Decorate my home, under Things, there is a string of signal flags for your cottage wall. Its four flags are the ones ships use for G, U, I and N, so they spell your name.
+- The flags sway gently, one after another, as if a breeze were blowing along the string.
+- At sea, each flag stands for a letter, so a row of flags can spell out a message, and each one on its own has a meaning too: G means “I require a pilot”. On special days, ships string their flags in a line from front to back, as decoration.
+
+## 1.388.0: Barcode, QR code, braille or semaphore?
+
+- A new table, the codes board, stands west of the house, in the badlands.
+- Each day three cards come up, like a barcode idea drawn in the sand, three big squares in the corners of a code or flags held out by a signaller. Say which of four codes it is about.
+- Then that one comes to life in one of four windows, from a barcode being read to flags held out to signal. And there is a question about codes, each day.
 
 ## 1.387.1: A singing bird box for your home
 

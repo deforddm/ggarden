@@ -3608,6 +3608,94 @@
     var aa = 1.25 - W.arm * 2.95;
     sline(c, px + 1.1, fy - 3.8, px + 1.1 + Math.cos(aa) * 2.6, fy - 3.8 + Math.sin(aa) * 2.6);
   };
+  /* v1.390.1: after the star patterns board, a planisphere for her wall:
+     a round star map on a disc, with a cover on top whose oval window
+     shows part of the sky. The star disc turns once round each garden day,
+     as the stars seem to wheel round the North Star; the Plough and
+     Cassiopeia, near the pole, always stay in the window, but Orion, out
+     near the edge, comes and goes (Wikipedia, Planisphere: a star chart in
+     the form of two adjustable disks that rotate on a common pivot; when
+     the local time on the overlay lines up with the date on the star disc,
+     the window shows the part of the sky that can be seen; stars below the
+     horizon are masked; each is designed for a particular latitude; the
+     first star chart to have the name planisphere was made in 1624 by
+     Jacob Bartsch). Everything is painted once at the garden's time
+     (ITEM.planisphere); the disc and the cover are drawn again live, turned
+     to the garden's time (A.planisphereLive), at the angle
+     A.planisphereAngle gives; the sky shows only through the window. */
+  var PLN = { cy: -21, disc: 19, coverR: 16.5, win: [0, 3, 15, 13], seed: 5,
+    /* the patterns on the disc, each [angle from the top, distance from the pole, scale, stars, lines] */
+    plough: [0, 5.6, 0.055], cas: [Math.PI, 5.6, 0.06], orion: [Math.PI * 0.62, 13.6, 0.07],
+    sky: '#16204a', rim: '#efe6cc', tick: '#8a7a58', cover: '#3a4a8a', coverD: '#2a3870', gold: '#e8bf4a', star: '#fffbe8', nail: '#7a6a58' };
+  A.PLANISPHERE = PLN;
+  PLN.ploughStars = [[-72, -34], [-46, -26], [-20, -14], [6, -2], [10, 34], [58, 38], [60, -6]];
+  PLN.casStars = [[-64, -18], [-32, 22], [0, -10], [32, 26], [64, -22]];
+  PLN.orionStars = [[-30, -62], [32, -56], [-12, 4], [0, -2], [12, -8], [-26, 66], [36, 60]];
+  /* how far the star disc has turned at the garden's minutes (0 to 1440): once round each garden day, anticlockwise */
+  A.planisphereAngle = function (mins) { var m = +mins; if (!isFinite(m)) m = 600; m = ((m % 1440) + 1440) % 1440; return -m / 1440 * TAU; };
+  /* where a star of the disc is, from the pivot, once the disc has turned by ang */
+  A.planisphereStar = function (pat, i, ang) {
+    var S = PLN, P = S[pat], st = S[pat + 'Stars'][i], a = P[0] + ang;
+    var cx = Math.sin(a) * P[1], cy = -Math.cos(a) * P[1];
+    /* each pattern turns with the disc too, so it keeps its place round the pole */
+    var sx = st[0] * P[2], sy = st[1] * P[2], ca = Math.cos(a), sa = Math.sin(a);
+    return [cx + sx * ca - sy * sa, cy + sx * sa + sy * ca];
+  };
+  /* whether a point (from the pivot) shows through the cover's window */
+  A.planisphereInWindow = function (px, py) { var W = PLN.win, dx = (px - W[0]) / W[2], dy = (py - W[1]) / W[3]; return dx * dx + dy * dy <= 1; };
+  function plnDisc(c, x, y, ang) {
+    var S = PLN, cx = x, cy = y + S.cy, i;
+    /* the disc: its rim with a tick for each month, and the sky inside */
+    c.fillStyle = S.rim; circ(c, cx, cy, S.disc);
+    nib(c, S.tick, 0.6);
+    for (i = 0; i < 48; i++) { var a = ang + i * TAU / 48, r0 = S.disc - (i % 4 ? 1.2 : 2.2); sline(c, cx + Math.sin(a) * r0, cy - Math.cos(a) * r0, cx + Math.sin(a) * (S.disc - 0.3), cy - Math.cos(a) * (S.disc - 0.3)); }
+    /* the cover, a round card, and the sky on the disc seen through its oval window */
+    var W = S.win;
+    c.fillStyle = S.cover; circ(c, cx, cy, S.coverR);
+    c.save(); c.beginPath(); c.ellipse(cx + W[0], cy + W[1], W[2], W[3], 0, 0, TAU); c.clip();
+    c.fillStyle = S.sky; circ(c, cx, cy, S.disc - 2.6);
+    /* faint stars scattered over it, turning with it */
+    var sd = S.seed; c.fillStyle = 'rgba(255,255,255,0.55)';
+    for (i = 0; i < 40; i++) {
+      sd = (sd * 16807) % 2147483647; var ra = sd / 2147483647 * TAU; sd = (sd * 16807) % 2147483647; var rd = Math.sqrt(sd / 2147483647) * (S.disc - 3.4);
+      circ(c, cx + Math.sin(ra + ang) * rd, cy - Math.cos(ra + ang) * rd, 0.35);
+    }
+    /* the three patterns, joined up */
+    ['plough', 'cas', 'orion'].forEach(function (pat) {
+      var n = S[pat + 'Stars'].length, pts = [];
+      for (var k = 0; k < n; k++) pts.push(A.planisphereStar(pat, k, ang));
+      var L = pat === 'plough' ? [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]] : pat === 'cas' ? [[0, 1], [1, 2], [2, 3], [3, 4]] : [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6], [0, 1]];
+      nib(c, 'rgba(170,200,255,0.6)', 0.35);
+      L.forEach(function (l) { sline(c, cx + pts[l[0]][0], cy + pts[l[0]][1], cx + pts[l[1]][0], cy + pts[l[1]][1]); });
+      c.fillStyle = S.star; pts.forEach(function (p) { circ(c, cx + p[0], cy + p[1], 0.6); });
+    });
+    /* the North Star, at the pivot */
+    c.fillStyle = S.star; circ(c, cx, cy, 0.9);
+    c.restore();
+  }
+  function plnCover(c, x, y) {
+    var S = PLN, cx = x, cy = y + S.cy, W = S.win;
+    /* the edges of the cover and of its window */
+    nib(c, S.gold, 0.6); c.beginPath(); c.ellipse(cx + W[0], cy + W[1], W[2], W[3], 0, 0, TAU); c.stroke();
+    nib(c, S.coverD, 0.6); c.beginPath(); c.arc(cx, cy, S.coverR, 0, TAU); c.stroke();
+    /* the pointer at the bottom, to the rim's ticks, and the pivot pin */
+    c.fillStyle = S.gold; pen(c, cx, cy + S.disc - 0.6); c.lineTo(cx - 1.3, cy + S.coverR - 0.4); c.lineTo(cx + 1.3, cy + S.coverR - 0.4); shut(c);
+    c.fillStyle = S.gold; circ(c, cx, cy, 0.7);
+  }
+  ITEM.planisphere = function (c, x, y) {
+    var S = PLN, mins = GG.Time && typeof GG.Time.minutes === 'number' ? GG.Time.minutes : 600;
+    /* hung from a nail by a cord, with a soft shadow behind */
+    c.fillStyle = 'rgba(0,0,0,0.12)'; circ(c, x + 1.5, y + S.cy + 1.5, S.disc);
+    nib(c, '#8a7a64', 0.6); sline(c, x, y + S.cy - S.disc - 2.4, x - 9, y + S.cy - S.disc + 3.2); sline(c, x, y + S.cy - S.disc - 2.4, x + 9, y + S.cy - S.disc + 3.2);
+    c.fillStyle = S.nail; circ(c, x, y + S.cy - S.disc - 2.4, 0.9);
+    plnDisc(c, x, y, A.planisphereAngle(mins));
+    plnCover(c, x, y);
+  };
+  A.planisphereLive = function (c, x, y, t) {
+    var mins = GG.Time && typeof GG.Time.minutes === 'number' ? GG.Time.minutes : 600;
+    plnDisc(c, x, y, A.planisphereAngle(mins));
+    plnCover(c, x, y);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3671,6 +3759,7 @@
     if (id === 'corvidmobile' && !still) A.corvidMobileLive(c, x, y, t || 0);
     if (id === 'ellipseboard' && !still) A.ellipseBoardLive(c, x, y, t || 0);
     if (id === 'signalflags' && !still) A.signalFlagsLive(c, x, y, t || 0);
+    if (id === 'planisphere' && !still) A.planisphereLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);

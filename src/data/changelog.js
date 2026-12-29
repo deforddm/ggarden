@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.390.0';
+  GG.VERSION = '1.390.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.390.1', title: 'A planisphere for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a planisphere for your cottage wall: a round star map on a disc, with a cover on top whose window shows part of the sky.',
+        'Its star disc turns slowly with the garden clock, once round each garden day, as the stars seem to wheel round the North Star. The Plough and Cassiopeia stay in the window all the time, but Orion comes and goes.',
+        'To use a real one, you turn the disc until the time on the cover lines up with the date on the disc, and the window shows the stars you can see. Each one is made for a particular latitude, how far north or south you are.',
+        'The first star chart called a planisphere was made in 1624, by Jacob Bartsch.'
+      ]
+    },
     {
       v: '1.390.0', title: 'Orion, Plough, Cassiopeia or Southern Cross?',
       lines: [
@@ -57,24 +66,10 @@
         'Each day three cards come up, like contour lines that make rings like a target, rain that runs off two ways or the low point where a road crosses the mountains. Say which of four shapes of hilly land it is about.',
         'Then that one comes to life in one of four windows, from a walker on the top to a road over the dip. And there is a question about hills and maps, each day.'
       ]
-    },
-    {
-      v: '1.388.1', title: 'Signal flags for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a string of signal flags for your cottage wall. Its four flags are the ones ships use for G, U, I and N, so they spell your name.',
-        'The flags sway gently, one after another, as if a breeze were blowing along the string.',
-        'At sea, each flag stands for a letter, so a row of flags can spell out a message, and each one on its own has a meaning too: G means “I require a pilot”. On special days, ships string their flags in a line from front to back, as decoration.'
-      ]
-    },
-    {
-      v: '1.388.0', title: 'Barcode, QR code, braille or semaphore?',
-      lines: [
-        'A new table, the codes board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like a barcode idea drawn in the sand, three big squares in the corners of a code or flags held out by a signaller. Say which of four codes it is about.',
-        'Then that one comes to life in one of four windows, from a barcode being read to flags held out to signal. And there is a question about codes, each day.'
-      ]
     }
   ].concat([
+    '1.388.1 Signal flags for your home',
+    '1.388.0 Barcode, QR code, braille or semaphore?',
     '1.387.1 A singing bird box for your home',
     '1.387.0 Lungs, voice box, tongue or lips?',
     '1.386.1 A sensor night lamp for your home',
