@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.382 brought, as the game's What's new card said it at the time. From 1.382 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.383 brought, as the game's What's new card said it at the time. From 1.383 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.382.1: A model canal lock for your home
+
+- In Decorate my home, under Things, there is a model canal lock for your cottage: a long glass tank on a wooden stand, with low water on one side, high water on the other and a lock between them with a gate at each end.
+- A little boat sails into the lock and the gate closes behind it. Water flows in from the high side and lifts the boat until it is level with the high water, then the gate ahead opens and out it sails. Then it comes back down the same way.
+- A real lock needs no pump to fill it: the water flows in from the higher side all by itself, and out to the lower side to bring a boat back down.
+
+## 1.382.0: Panama, Suez, Grand Canal or Corinth?
+
+- A new table, the famous canals board, stands west of the house, in the badlands.
+- Each day three cards come up, like a canal whose Pacific end is further east than its Atlantic end, a canal with no locks at all or one with rock walls about 90 metres high. Say which of four famous canals it is about.
+- Then that one comes to life in one of four windows, from a ship rising in a lock to a tug pulling a ship between cliffs. And there is a question about famous canals, each day.
 
 ## 1.381.1: A cyanometer for your home
 

@@ -3107,6 +3107,84 @@
     /* a shine on the front of the glass */
     nib(c, 'rgba(255,255,255,0.35)', 1.2); sline(c, x + W - 5, y + S.top + 7, x + W - 9, y + S.bed - 4);
   };
+  /* v1.384.1: after the crow family board, a crow family mobile for her
+     wall: a wooden bar hung from a nail, and on four threads of different
+     lengths four little painted birds of the crow family, a crow, a raven,
+     a magpie and a jay. Each swings gently on its thread, the ones on longer
+     threads more slowly, as a pendulum does, and each slowly turns round
+     on its thread; and every 10 seconds the raven rolls right over, as real
+     ravens do in the air (All About Birds, Common Raven: an acrobatic flier,
+     often doing rolls and somersaults; RSPB: the jay is a member of the
+     crow family). The nail, the cords and the bar are painted once
+     (ITEM.corvidmobile); the threads and the birds are drawn live
+     (A.corvidMobileLive). */
+  var CMB = { bar: -40, nail: -50, half: 20, every: 10, rollFor: 1.4,
+    birds: [
+      { k: 'crw', dx: -17, len: 16, col: '#24242c', wing: '#3a3a48', tail: 'square' },
+      { k: 'rav', dx: -6, len: 27, col: '#1c1c24', wing: '#30303e', tail: 'diamond' },
+      { k: 'mag', dx: 6, len: 20, col: '#18181e', wing: '#2a4a8a', tail: 'long' },
+      { k: 'jay', dx: 17, len: 31, col: '#d4a088', wing: '#22222a', tail: 'square' }
+    ], wood: '#a8784a', woodD: '#7a5430' };
+  A.CORVID_MOBILE = CMB;
+  /* at time t, for each bird: where it hangs (x, y from the item's foot),
+     how far its thread has swung (ang), how far round it has turned (spin,
+     -1 to 1, its width), and how far it has rolled over (roll, radians) */
+  A.corvidMobileAt = function (t) {
+    var S = CMB, tt = +t || 0, out = [], i;
+    for (i = 0; i < S.birds.length; i++) {
+      var B = S.birds[i], w = 1.7 * Math.sqrt(14 / B.len);
+      var ang = 0.14 * Math.sin(tt * w + i * 1.9);
+      var spin = Math.cos(tt * (0.45 + i * 0.07) + i * 2.1);
+      var roll = 0;
+      if (B.k === 'rav') {
+        var ph = ((tt % S.every) + S.every) % S.every;
+        if (ph < S.rollFor) { var u = ph / S.rollFor; roll = u * u * (3 - 2 * u) * TAU; }
+      }
+      out.push({ k: B.k, ax: B.dx, ay: S.bar, x: B.dx + Math.sin(ang) * B.len, y: S.bar + Math.cos(ang) * B.len, ang: ang, spin: spin, roll: roll, w: w });
+    }
+    return out;
+  };
+  ITEM.corvidmobile = function (c, x, y) {
+    var S = CMB, by = y + S.bar;
+    /* the nail and the two cords the bar hangs by */
+    nib(c, '#7a6a58', 0.8);
+    pen(c, x - S.half + 3, by); c.lineTo(x, y + S.nail); c.lineTo(x + S.half - 3, by); c.stroke();
+    c.fillStyle = '#8a8a90'; circ(c, x, y + S.nail, 1.3);
+    /* the wooden bar, with a knob at each end */
+    c.fillStyle = 'rgba(0,0,0,0.12)'; rr(c, x - S.half, by + 1, 2 * S.half, 3, 1.5);
+    c.fillStyle = S.wood; rr(c, x - S.half, by - 1.5, 2 * S.half, 3, 1.5);
+    c.fillStyle = S.woodD; circ(c, x - S.half, by, 2); circ(c, x + S.half, by, 2);
+  };
+  /* one little painted bird, facing right, its middle at (0,0), about 10 long */
+  function mobileBird(c, B) {
+    var C = B.col;
+    c.fillStyle = C;
+    if (B.tail === 'diamond') { pen(c, -3, -1); c.lineTo(-7, -2.4); c.lineTo(-10.5, 0); c.lineTo(-7, 2.4); c.lineTo(-3, 1); shut(c); }
+    else if (B.tail === 'long') { c.fillStyle = '#2a6a4a'; pen(c, -3, -0.8); c.lineTo(-12, -1.6); c.lineTo(-12, 1.6); c.lineTo(-3, 0.8); shut(c); c.fillStyle = C; }
+    else { pen(c, -3, -1); c.lineTo(-8, -1.8); c.lineTo(-8, 1.8); c.lineTo(-3, 1); shut(c); }
+    ell(c, 0, 0, 5, 2.8);
+    circ(c, 4.2, -1.4, B.k === 'rav' ? 2.4 : 2.1);
+    c.fillStyle = B.k === 'jay' ? '#2a2a30' : '#141418';
+    pen(c, 5.8, -2.2); c.lineTo(B.k === 'rav' ? 9.8 : 8.6, -1.2); c.lineTo(5.8, -0.4); shut(c);
+    if (B.k === 'mag') { c.fillStyle = '#f6f6f2'; ell(c, 0.8, 1, 3, 1.5); }
+    if (B.k === 'jay') { c.fillStyle = '#ece4dc'; circ(c, 4.2, -1.4, 1.2); }
+    c.fillStyle = B.wing; pen(c, -2.6, -0.6); c.lineTo(2, -0.8); c.lineTo(-0.4, -4.6); shut(c);
+    if (B.k === 'jay') { c.fillStyle = '#4a8ae8'; c.fillRect(-1, -2.2, 1.6, 1.3); }
+    c.fillStyle = B.k === 'jay' ? '#101014' : '#ffffff'; circ(c, 4.9, -1.8, 0.45);
+  }
+  A.corvidMobileLive = function (c, x, y, t) {
+    var S = CMB, M = A.corvidMobileAt(t), i;
+    for (i = 0; i < M.length; i++) {
+      var m = M[i], B = S.birds[i], bx = x + m.x, by = y + m.y;
+      nib(c, 'rgba(90,80,70,0.7)', 0.45); pen(c, x + m.ax, y + m.ay); c.lineTo(bx, by - 2.6); c.stroke();
+      c.save(); c.translate(bx, by + 0.6); c.rotate(m.ang * 0.6);
+      var sx = m.spin >= 0 ? Math.max(0.12, m.spin) : Math.min(-0.12, m.spin);
+      c.scale(sx, 1);
+      if (m.roll) c.rotate(m.roll);
+      mobileBird(c, B);
+      c.restore();
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3167,6 +3245,7 @@
     if (id === 'tideclock' && !still) A.tideClockLive(c, x, y);
     if (id === 'rainradar' && !still) A.rainRadarLive(c, x, y, t || 0);
     if (id === 'cyanometer' && !still) A.cyanometerLive(c, x, y, t || 0);
+    if (id === 'corvidmobile' && !still) A.corvidMobileLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);

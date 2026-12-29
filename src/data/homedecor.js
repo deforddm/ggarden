@@ -289,7 +289,12 @@
       /* v1.383.1: after the animal tails board, a seahorse tank whose two
          seahorses hold on to the seagrass with their tails and take turns to
          swim across to another blade (drawn live: GG.HomeArt.seahorseTankLive) */
-      { id: 'seahorsetank', name: 'Seahorse tank', price: 25, fw: 52, fd: 16, ht: 50, fresh: 1 }
+      { id: 'seahorsetank', name: 'Seahorse tank', price: 25, fw: 52, fd: 16, ht: 50, fresh: 1 },
+      /* v1.384.1: after the crow family board, a mobile for the wall with a
+         crow, a raven, a magpie and a jay that swing and turn on their
+         threads, the raven rolling over now and then (drawn live:
+         GG.HomeArt.corvidMobileLive) */
+      { id: 'corvidmobile', name: 'Crow family mobile', price: 25, wall: 1, fw: 60, ht: 52, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

@@ -4921,6 +4921,26 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A crow family mobile for your home (v1.384.1)** - after the crow
+  family board, a mobile for the cottage wall, in Decorate my home under
+  Things (`corvidmobile`, 25 sparkles, for the wall, with a New label): a
+  wooden bar hung from a nail by two cords, and on four threads of
+  different lengths four little painted birds of the crow family, a crow,
+  a raven (with its tapering tail), a magpie (with its long green tail)
+  and a jay (pinkish, with its blue wing patch). Each swings gently on its
+  thread, those on longer threads more slowly, as a pendulum does (its
+  swing's speed goes as one over the square root of the thread's length),
+  and each slowly turns round on its thread; every 10 seconds the raven
+  rolls right over, in 1.4 seconds (`GG.HomeArt.corvidMobileAt(t)`). From
+  All About Birds on the common raven (an acrobatic flier, often doing
+  rolls and somersaults) and the RSPB on the jay (a member of the crow
+  family). The nail, the cords and the bar are painted once
+  (`ITEM.corvidmobile`); the threads and the birds are drawn live
+  (`GG.HomeArt.corvidMobileLive`, from `A.drawItem` and the room's
+  `drawWallLive`). What's new keeps only the names of 1.382.0 and 1.382.1
+  (their lines are in `HISTORY.md`). Test: `tests26920/corvidmobile.js`
+  (outside the repo).
+
 * **Crow, raven, magpie or jay? (v1.384)** - a crow family board, four
   birds of the crow family, `src/game/corvids.js` (`GG.Corvids`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

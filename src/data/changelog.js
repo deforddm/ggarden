@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.384.0';
+  GG.VERSION = '1.384.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.384.1', title: 'A crow family mobile for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a crow family mobile for your wall: a wooden bar on a nail, with a little painted crow, raven, magpie and jay hanging from it on threads.',
+        'Each bird swings gently on its thread and slowly turns round. The birds on longer threads swing more slowly, just as a longer pendulum does. And every 10 seconds the raven rolls right over.',
+        'Real ravens do rolls and somersaults in the air, and crows, ravens, magpies and jays all belong to the crow family.'
+      ]
+    },
     {
       v: '1.384.0', title: 'Crow, raven, magpie or jay?',
       lines: [
@@ -57,24 +65,10 @@
         'Each day three cards come up, like a kangaroo leaning on its tail like a fifth leg, a dolphin moving its tail up and down or a seahorse curling its tail round seagrass. Say which of four things animals do with their tails it is about.',
         'Then that one comes to life in one of four windows, from a woodpecker hopping up a tree to a seahorse holding on. And there is a question about animal tails, each day.'
       ]
-    },
-    {
-      v: '1.382.1', title: 'A model canal lock for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a model canal lock for your cottage: a long glass tank on a wooden stand, with low water on one side, high water on the other and a lock between them with a gate at each end.',
-        'A little boat sails into the lock and the gate closes behind it. Water flows in from the high side and lifts the boat until it is level with the high water, then the gate ahead opens and out it sails. Then it comes back down the same way.',
-        'A real lock needs no pump to fill it: the water flows in from the higher side all by itself, and out to the lower side to bring a boat back down.'
-      ]
-    },
-    {
-      v: '1.382.0', title: 'Panama, Suez, Grand Canal or Corinth?',
-      lines: [
-        'A new table, the famous canals board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like a canal whose Pacific end is further east than its Atlantic end, a canal with no locks at all or one with rock walls about 90 metres high. Say which of four famous canals it is about.',
-        'Then that one comes to life in one of four windows, from a ship rising in a lock to a tug pulling a ship between cliffs. And there is a question about famous canals, each day.'
-      ]
     }
   ].concat([
+    '1.382.1 A model canal lock for your home',
+    '1.382.0 Panama, Suez, Grand Canal or Corinth?',
     '1.381.1 A cyanometer for your home',
     '1.381.0 Blue sky, sunset, white cloud or grey cloud?',
     '1.380.1 A rain radar screen for your home',
