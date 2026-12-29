@@ -294,7 +294,12 @@
          crow, a raven, a magpie and a jay that swing and turn on their
          threads, the raven rolling over now and then (drawn live:
          GG.HomeArt.corvidMobileLive) */
-      { id: 'corvidmobile', name: 'Crow family mobile', price: 25, wall: 1, fw: 60, ht: 52, fresh: 1 }
+      { id: 'corvidmobile', name: 'Crow family mobile', price: 25, wall: 1, fw: 60, ht: 52, fresh: 1 },
+      /* v1.385.1: after the cone slices board, an ellipse board for the wall,
+         whose pencil goes round on a string tied to two pins and draws an
+         ellipse, rounder each time the pins move closer, and a circle when
+         they meet (drawn live: GG.HomeArt.ellipseBoardLive) */
+      { id: 'ellipseboard', name: 'Ellipse board', price: 25, wall: 1, fw: 58, ht: 52, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

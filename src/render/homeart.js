@@ -3185,6 +3185,84 @@
       c.restore();
     }
   };
+  /* v1.385.1: after the cone slices board, an ellipse board for her wall:
+     a cork board in a wooden frame, with white paper, two drawing pins, a
+     string tied to both pins and a pencil. The pencil goes round keeping
+     the string tight, and draws an ellipse; then the pins move closer
+     together and each new ellipse is rounder, until the two pins meet and
+     the pencil draws a circle. The string is the same length all the way
+     round, as the distances from a point of an ellipse to its two foci
+     always add up to the same (Wikipedia, Ellipse: two drawing pins, a
+     length of string and a pencil draw one, the pins being its foci;
+     gardeners mark out an oval flower bed the same way with two pegs and a
+     rope, so it is called the gardener's ellipse; a circle is an ellipse
+     whose two foci are the same point). The frame, the cork and the paper
+     are painted once (ITEM.ellipseboard); the pins, the string, the pencil
+     and its line are drawn live (A.ellipseBoardLive). */
+  var ELB = { half: 27, top: -48, foot: -6, px: 20, ptop: -42, pfoot: -12, cy: -27, a: 14,
+    gaps: [11, 8, 5, 0], stage: 8, draw: 5.5, hold: 1,
+    frame: '#8a5f36', cork: '#c8955a', corkD: '#a87440', paper: '#fbfaf4', lead: '#4a4a58',
+    string: '#e07a5a', pin1: '#e8504a', pin2: '#4a7ae8', pencil: '#f2c230' };
+  A.ELLIPSE_BOARD = ELB;
+  /* at time t: which ellipse (stage 0 to 3), how far apart the pins are
+     from the middle (gap: the pins stand at -gap and +gap), the ellipse's
+     half-width a and half-height b, how far round the pencil has drawn
+     (th, 0 to a whole turn), where the pencil's point is (x, y, from the
+     item's foot) and how strongly the line shows (ink, 0 to 1) */
+  A.ellipseBoardAt = function (t) {
+    var S = ELB, n = S.gaps.length, round = n * S.stage, tt = +t || 0;
+    var ph = ((tt % round) + round) % round, st = Math.min(n - 1, Math.floor(ph / S.stage)), u = ph - st * S.stage;
+    var gap = S.gaps[st], th = TAU, ink = 1;
+    if (u < S.draw) { var k = u / S.draw; th = TAU * k * k * (3 - 2 * k); }
+    else if (u >= S.draw + S.hold) {
+      var v = (u - S.draw - S.hold) / (S.stage - S.draw - S.hold), sm = v * v * (3 - 2 * v);
+      ink = 1 - sm; gap = S.gaps[st] + (S.gaps[(st + 1) % n] - S.gaps[st]) * sm;
+    }
+    var b = Math.sqrt(S.a * S.a - gap * gap);
+    return { stage: st, gap: gap, a: S.a, b: b, th: th, ink: ink, x: S.a * Math.cos(th), y: S.cy + b * Math.sin(th) };
+  };
+  ITEM.ellipseboard = function (c, x, y) {
+    var S = ELB;
+    c.fillStyle = 'rgba(0,0,0,0.12)'; rr(c, x - S.half + 1, y + S.top + 2, 2 * S.half, S.foot - S.top, 3);
+    c.fillStyle = S.frame; rr(c, x - S.half, y + S.top, 2 * S.half, S.foot - S.top, 3);
+    c.fillStyle = S.cork; c.fillRect(x - S.half + 3, y + S.top + 3, 2 * S.half - 6, S.foot - S.top - 6);
+    /* the cork's little dark flecks, round the paper's edge */
+    c.fillStyle = S.corkD;
+    for (var i = 0; i < 26; i++) {
+      var fx = ((i * 37) % 48) - 24, fy = S.top + 4 + ((i * 23) % 36);
+      if (Math.abs(fx) > S.px - 1 || fy < S.ptop + 1 || fy > S.pfoot - 1) c.fillRect(x + fx, y + fy, 1, 1);
+    }
+    c.fillStyle = S.paper; c.fillRect(x - S.px, y + S.ptop, 2 * S.px, S.pfoot - S.ptop);
+    /* tape at the paper's corners */
+    c.fillStyle = 'rgba(240,226,160,0.85)';
+    var cs = [[-S.px, S.ptop], [S.px, S.ptop], [-S.px, S.pfoot], [S.px, S.pfoot]];
+    for (var j = 0; j < 4; j++) {
+      c.save(); c.translate(x + cs[j][0], y + cs[j][1]); c.rotate(j === 0 || j === 3 ? -0.7 : 0.7);
+      c.fillRect(-3, -1.2, 6, 2.4); c.restore();
+    }
+  };
+  A.ellipseBoardLive = function (c, x, y, t) {
+    var S = ELB, m = A.ellipseBoardAt(t), cy = y + S.cy, px = x + m.x, py = y + m.y;
+    /* the pencil's line, drawn so far */
+    if (m.ink > 0.01) {
+      c.save(); c.globalAlpha = m.ink; nib(c, S.lead, 0.8);
+      c.beginPath(); c.ellipse(x, cy, m.a, m.b, 0, 0, m.th); c.stroke(); c.restore();
+    }
+    /* the string, tied to both pins and pulled tight by the pencil */
+    nib(c, S.string, 0.5);
+    pen(c, x - m.gap, cy); c.lineTo(px, py); c.lineTo(x + m.gap, cy); c.stroke();
+    /* the two pins */
+    c.fillStyle = 'rgba(0,0,0,0.18)'; circ(c, x - m.gap + 0.5, cy + 0.6, 1.7); circ(c, x + m.gap + 0.5, cy + 0.6, 1.7);
+    c.fillStyle = S.pin1; circ(c, x - m.gap, cy, 1.7);
+    c.fillStyle = S.pin2; circ(c, x + m.gap, cy, 1.7);
+    /* the pencil, leaning up and to the right, its point on the line */
+    c.lineCap = 'round';
+    nib(c, '#d8b48a', 1.4); sline(c, px, py, px + 1.6, py - 1.9);
+    nib(c, S.pencil, 1.7); sline(c, px + 1.6, py - 1.9, px + 4.6, py - 5.5);
+    nib(c, '#f08a9a', 1.7); sline(c, px + 4.6, py - 5.5, px + 5.3, py - 6.3);
+    c.fillStyle = '#3a3a44'; circ(c, px, py, 0.5);
+    c.lineCap = 'butt';
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3246,6 +3324,7 @@
     if (id === 'rainradar' && !still) A.rainRadarLive(c, x, y, t || 0);
     if (id === 'cyanometer' && !still) A.cyanometerLive(c, x, y, t || 0);
     if (id === 'corvidmobile' && !still) A.corvidMobileLive(c, x, y, t || 0);
+    if (id === 'ellipseboard' && !still) A.ellipseBoardLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);

@@ -4921,6 +4921,28 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **An ellipse board for your home (v1.385.1)** - after the cone slices
+  board, a board for the cottage wall, in Decorate my home under Things
+  (`ellipseboard`, 25 sparkles, for the wall, with a New label): a cork
+  board in a wooden frame with taped-on paper, two drawing pins (red and
+  blue), a string tied to both pins and a pencil. On a 32-second round the
+  pencil goes round once in 5.5 seconds, keeping the string tight, and
+  draws an ellipse 28 px wide; the line stays a second, then fades as the
+  pins slide closer together, over 1.5 seconds (11, 8, 5 and then 0 px from the middle),
+  so each ellipse is rounder, and when the two pins meet the pencil draws
+  a circle (`GG.HomeArt.ellipseBoardAt(t)`). The string is the same length
+  all the way round, as the distances from a point of an ellipse to its
+  two foci always add up to the same. From Wikipedia on the ellipse (two
+  drawing pins, a length of string and a pencil draw one, the pins being
+  its foci; gardeners outline an elliptical flower bed with two pegs and a
+  rope, so it is called the gardener's ellipse; a circle is an ellipse
+  whose two foci are the same point). The frame, the cork and the paper
+  are painted once (`ITEM.ellipseboard`); the pins, the string, the pencil
+  and its line are drawn live (`GG.HomeArt.ellipseBoardLive`, from
+  `A.drawItem` and the room's `drawWallLive`). What's new keeps only the
+  names of 1.383.0 and 1.383.1 (their lines are in `HISTORY.md`). Test:
+  `tests26960/ellipseboard.js` (outside the repo).
+
 * **Circle, ellipse, parabola or hyperbola? (v1.385)** - a cone slices
   board, the four curves you get by slicing a cone, the conic sections,
   `src/game/coneslices.js` (`GG.ConeSlices`, on `GG.pickTable` with its

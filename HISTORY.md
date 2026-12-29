@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.383 brought, as the game's What's new card said it at the time. From 1.383 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.384 brought, as the game's What's new card said it at the time. From 1.384 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.383.1: A seahorse tank for your home
+
+- In Decorate my home, under Things, there is a seahorse tank for your cottage: a glass tank on a wooden stand, with sand, a shell, four blades of seagrass and two seahorses.
+- Each seahorse holds on to the seagrass with its tail. Every few seconds one lets go and swims slowly across to a free blade, upright, with the little fin on its back fluttering so fast that it is a blur. Then it curls its tail round that one.
+- A seahorse is a fish. Its tail is square, not round, and it can curl it round seagrass or coral to keep from drifting away. Each of its eyes can look a different way at the same time.
+- And it is the seahorse dad who carries the eggs, in a pouch, until they hatch.
+
+## 1.383.0: Balance, swim, signal or grip?
+
+- A new table, the animal tails board, stands north-west of the house, in the tundra.
+- Each day three cards come up, like a kangaroo leaning on its tail like a fifth leg, a dolphin moving its tail up and down or a seahorse curling its tail round seagrass. Say which of four things animals do with their tails it is about.
+- Then that one comes to life in one of four windows, from a woodpecker hopping up a tree to a seahorse holding on. And there is a question about animal tails, each day.
 
 ## 1.382.1: A model canal lock for your home
 

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.385.0';
+  GG.VERSION = '1.385.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.385.1', title: 'An ellipse board for your home',
+      lines: [
+        'In Decorate my home, under Things, there is an ellipse board for your wall: a cork board with paper on it, two drawing pins, a string tied to both pins and a pencil.',
+        'The pencil goes round, keeping the string tight, and draws an ellipse. Then the pins move closer together, and each new ellipse is rounder. When the two pins meet, it draws a circle.',
+        'The two pins are the ellipse’s foci, and a circle is an ellipse whose two foci are in the same place. Gardeners mark out oval flower beds the same way, with two pegs and a rope, so it is called the gardener’s ellipse.'
+      ]
+    },
     {
       v: '1.385.0', title: 'Circle, ellipse, parabola or hyperbola?',
       lines: [
@@ -56,25 +64,10 @@
         'Each day three cards come up, like a bird that can tell one person’s face from another, a bird that flies upside down or one that buries thousands of acorns. Say which bird of the crow family it is about.',
         'Then that one comes to life in one of four windows, from a crow cawing to a jay burying an acorn. And there is a question about the crow family, each day.'
       ]
-    },
-    {
-      v: '1.383.1', title: 'A seahorse tank for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a seahorse tank for your cottage: a glass tank on a wooden stand, with sand, a shell, four blades of seagrass and two seahorses.',
-        'Each seahorse holds on to the seagrass with its tail. Every few seconds one lets go and swims slowly across to a free blade, upright, with the little fin on its back fluttering so fast that it is a blur. Then it curls its tail round that one.',
-        'A seahorse is a fish. Its tail is square, not round, and it can curl it round seagrass or coral to keep from drifting away. Each of its eyes can look a different way at the same time.',
-        'And it is the seahorse dad who carries the eggs, in a pouch, until they hatch.'
-      ]
-    },
-    {
-      v: '1.383.0', title: 'Balance, swim, signal or grip?',
-      lines: [
-        'A new table, the animal tails board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up, like a kangaroo leaning on its tail like a fifth leg, a dolphin moving its tail up and down or a seahorse curling its tail round seagrass. Say which of four things animals do with their tails it is about.',
-        'Then that one comes to life in one of four windows, from a woodpecker hopping up a tree to a seahorse holding on. And there is a question about animal tails, each day.'
-      ]
     }
   ].concat([
+    '1.383.1 A seahorse tank for your home',
+    '1.383.0 Balance, swim, signal or grip?',
     '1.382.1 A model canal lock for your home',
     '1.382.0 Panama, Suez, Grand Canal or Corinth?',
     '1.381.1 A cyanometer for your home',
