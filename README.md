@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Sputnik 1, Voyager 1, Hubble or the ISS? (v1.413)** - a famous
+  spacecraft board, four spacecraft that made history,
+  `src/game/famouscraft.js` (`GG.FamousCraft`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `famouscraft`, ids
+  `vl-`), at the 340th table slot, on the rules of all 14, west of the
+  house at -3840,280 in the badlands, about 3,850 px away. Three cards for
+  each of four: Sputnik 1 (launched by the Soviet Union on 4 October 1957,
+  the first artificial satellite of the Earth; a polished metal ball 58 cm
+  across with four long radio aerials, whose beep, beep radio fans round
+  the world could hear; about 96 minutes round the Earth), Voyager 1
+  (launched by NASA in 1977, now the farthest human-made object from the
+  Earth; on 14 February 1990 it took the first family portrait of the
+  Solar System, with the Earth as a pale blue dot; on 25 August 2012 it
+  crossed the heliopause into interstellar space), the Hubble Space
+  Telescope (carried up by the Space Shuttle Discovery on 24 April 1990; a
+  main mirror 2.4 metres across; repaired and upgraded on five Space
+  Shuttle missions) and the International Space Station (lived in all the
+  time since 2 November 2000; round the Earth about 15.5 times a day at
+  28,200 km/h; run by five space agencies, NASA, Roscosmos, ESA, JAXA and
+  CSA). The pictures share Sputnik 1, Voyager 1, Hubble, the Space
+  Station, a starry sky, the edge of the Earth seen from orbit, a ringed
+  planet, a spiral galaxy and a floating astronaut (`sputnik`, `voyager`,
+  `hubble`, `station`, `space`, `limb`, `ringed`, `galaxy`, `astronaut`).
+  The board is four little windows, and the card's one lights up in gold
+  and comes to life (`GG.FamousCraft.beat(t)`): Sputnik 1 goes round the
+  Earth sending out its beeps (`GG.FamousCraft.orbit(t)`); Voyager 1
+  drifts away past Saturn; Hubble turns to a galaxy and its picture fills
+  in (`GG.FamousCraft.look(f)`); and the Space Station goes by as the Sun
+  comes up over the edge of the Earth. Eight questions, one a day, and
+  twelve facts in the notebook under Space. Facts from Wikipedia on
+  Sputnik 1, Voyager 1, the Hubble Space Telescope and the International
+  Space Station. Test: `tests28060/famouscraft.js` (outside the repo).
 * **A redwood sapling for your home (v1.412.1)** - after the record trees
   board, a coast redwood sapling in a terracotta pot, in Things for 25
   sparkles, for the floor and marked new (`sapling`, after the model

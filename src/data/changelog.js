@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.412.1';
+  GG.VERSION = '1.413.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.413.0', title: 'Sputnik 1, Voyager 1, Hubble or the ISS?',
+      lines: [
+        'A new table, the famous spacecraft board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like beep, beep, a pale blue dot or 15 and a half laps. Say which famous spacecraft it is about: Sputnik 1, Voyager 1, the Hubble Space Telescope or the International Space Station.',
+        'On the board, the one you are looking for comes to life: Sputnik 1 goes round the Earth sending out its beeps, Voyager 1 drifts away past Saturn, Hubble turns to a galaxy and its picture fills in, and the Space Station goes by as the Sun comes up over the Earth.',
+        'After the three cards, there is a question a day about famous spacecraft, and twelve facts for your notebook, under Space.'
+      ]
+    },
     {
       v: '1.412.1', title: 'A redwood sapling for your home',
       lines: [
