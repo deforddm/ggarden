@@ -820,6 +820,9 @@
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {
       var g = null;
+      /* v1.402.1: glow-in-the-dark stars on the wall glow green, brightest at dusk */
+      var wall = this.items();
+      for (var w = 0; w < wall.length; w++) if (wall[w].id === 'glowstars') GG.HomeArt.glowStarsGlow(c, wall[w].x - cam.x, wall[w].y - cam.y, GG.Time.minutes);
       for (var i = 0; i < this._entries.length; i++) {
         var e = this._entries[i];
         if (e.id === 'sensorlamp') { GG.HomeArt.sensorLampGlow(c, e.x - cam.x, e.y - cam.y, GG.HomeArt.sensorLampState(e.x, e.y).level); continue; }   // v1.386.1: only while it is lit

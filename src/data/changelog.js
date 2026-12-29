@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.402.0';
+  GG.VERSION = '1.402.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.402.1', title: 'Glow-in-the-dark stars for your home',
+      lines: [
+        'Decorate my home has glow-in-the-dark stars in Things, for 25 sparkles: six stars and a crescent moon for your wall. By day they look pale yellow-green, but at night they glow green, brightest at dusk and fading slowly till morning.',
+        'They are phosphorescent: they take in light by day, and give it out again slowly, over a long time. Glow-in-the-dark toys, stickers, paint and clock dials work the same way.',
+        'The brightest kind are made with strontium aluminate, which glows much longer than the older zinc sulfide. The word phosphorescence comes from the Greek word for light.'
+      ]
+    },
     {
       v: '1.402.0', title: 'Copernicus, Kepler, Herschel or Leavitt?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a pencil draws a straight line along a ruler, a protractor measures an angle, a pair of compasses draws a circle, and a pencil draws a line straight up along a set square.',
         'After the three cards, there is a question a day about drawing tools, and twelve facts for your notebook, under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.400.1', title: 'A wave bottle for your home',
-      lines: [
-        'Decorate my home has a wave bottle in Things, for 25 sparkles. It rocks gently on its little wooden stand, and the blue water inside rolls from end to end under the clear oil, like a wave.',
-        'Oil does not dissolve in water, so the two never mix into one: they are immiscible.',
-        'Left to stand, oil and water settle into two layers, with the oil floating on top of the water. That is why the oil always stays above the water in the bottle, however much it rocks.'
-      ]
-    },
-    {
-      v: '1.400.0', title: 'Gulf Stream, Kuroshio, Humboldt or Circumpolar?',
-      lines: [
-        'A new table, the ocean currents board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up, like a chart from 1769, a current named for its deep blue water or one that keeps a desert dry. Say which great current it is about: the Gulf Stream, the Kuroshio, the Humboldt Current or the Antarctic Circumpolar Current.',
-        'On the board, the one you are looking for flows across its little map: round Florida and north, past Japan, north up the coast of South America, or right round Antarctica.',
-        'After the three cards, there is a question a day about ocean currents, and twelve facts for your notebook, under Rivers and oceans.'
-      ]
     }
   ].concat([
+    '1.400.1 A wave bottle for your home',
+    '1.400.0 Gulf Stream, Kuroshio, Humboldt or Circumpolar?',
     '1.399.1 A record player for your home',
     '1.399.0 Guitar, theremin, synthesiser or organ?',
     '1.398.1 A top bun for your character',

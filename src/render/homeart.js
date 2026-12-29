@@ -4629,6 +4629,57 @@
     c.fillStyle = S.ink; circ(c, pq[0], pq[1], 0.35);
     c.restore();
   };
+  /* v1.402.1: after the astronomers board, glow-in-the-dark stars for her
+     wall: six stars and a crescent moon, stuck straight on to the wall. By
+     day they look pale yellow-green; at night, by the garden's clock, they
+     glow green in the dark room, brightest at dusk after a day of light,
+     and fading slowly through the night (Wikipedia, Phosphorescence: a
+     phosphorescent material does not immediately give out the light it
+     takes in, but gives it out over a much longer time; everyday ones
+     include glow-in-the-dark toys, stickers, paint and clock dials; they
+     glow after being charged with a bright light, such as room light;
+     common pigments are zinc sulfide and strontium aluminate, which is far
+     brighter and glows much longer; the glow can last a few minutes or up
+     to a few hours; the word comes from the Greek phos, light). The
+     stickers are painted once (ITEM.glowstars); their glow is drawn over
+     the night tint (A.glowStarsGlow), as bright as A.glowStarsLevel says
+     for the garden's time. */
+  var GST = { stars: [[-15, -30, 5.5, 0.2], [3, -36, 4, -0.15], [17, -27, 6, 0.35], [-10, -11, 4.5, -0.3], [14, -9, 3.6, 0.1], [-20, -3, 3, 0]], moon: [3, -19, 7, -0.5],
+    dusk: 1170, dawn: 330, tau: 200, base: 0.3, day: '#e8eec8', edge: '#c0c894', glow: '150,255,120', core: '205,255,180' };
+  A.GLOWSTARS = GST;
+  /* how brightly they glow at a garden time, in minutes after midnight: 0 by day, and at night brightest at dusk, fading through the night */
+  A.glowStarsLevel = function (mins) {
+    var S = GST, m = ((+mins || 0) % 1440 + 1440) % 1440;
+    if (m >= S.dawn && m <= S.dusk) return 0;
+    var gone = (m - S.dusk + 1440) % 1440;
+    return S.base + (1 - S.base) * Math.exp(-gone / S.tau);
+  };
+  /* a crescent moon, r across, its open side turned by a */
+  function gstMoon(c, x, y, r, a) {
+    c.save(); c.translate(x, y); c.rotate(a);
+    c.beginPath(); c.arc(0, 0, r, 1.318, TAU - 1.318); c.arc(r * 0.5, 0, r, 4.46, 1.823, true); c.closePath();
+    c.restore();
+  }
+  function gstShapes(c, x, y, fill) {
+    var S = GST;
+    S.stars.forEach(function (st) { starPath(c, x + st[0], y + st[1], st[2], st[2] * 0.45, 5, -Math.PI / 2 + st[3]); fill(st[2]); });
+    gstMoon(c, x + S.moon[0], y + S.moon[1], S.moon[2], S.moon[3]); fill(S.moon[2]);
+  }
+  ITEM.glowstars = function (c, x, y) {
+    var S = GST;
+    gstShapes(c, x, y, function () { c.fillStyle = S.day; c.fill(); nib(c, S.edge, 0.7); c.stroke(); });
+  };
+  A.glowStarsGlow = function (c, x, y, mins) {
+    var S = GST, L = A.glowStarsLevel(mins);
+    if (L <= 0) return;
+    var all = S.stars.map(function (st) { return [st[0], st[1], st[2]]; }).concat([[S.moon[0], S.moon[1], S.moon[2]]]);
+    all.forEach(function (p) {
+      var gx = x + p[0], gy = y + p[1], R = p[2] * 2.2, g = c.createRadialGradient(gx, gy, 0, gx, gy, R);
+      g.addColorStop(0, 'rgba(' + S.glow + ',' + (0.5 * L).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + S.glow + ',0)');
+      c.fillStyle = g; circ(c, gx, gy, R);
+    });
+    gstShapes(c, x, y, function () { c.fillStyle = 'rgba(' + S.core + ',' + (0.3 + 0.7 * L).toFixed(3) + ')'; c.fill(); });
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4714,6 +4765,7 @@
     if (id === 'recordplayer') A.recordPlayerLive(c, x, y, t || 0);
     if (id === 'wavebottle') A.waveBottleLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
+    if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

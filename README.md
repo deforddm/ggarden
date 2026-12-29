@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Glow-in-the-dark stars for your home (v1.402.1)** - after the
+  astronomers board, glow-in-the-dark stars in Things (`glowstars`, for
+  the wall): six stars and a crescent moon stuck straight on to the wall.
+  By day they look pale yellow-green; at night, whenever the garden is
+  dark (`GG.Time.isDark`), they glow green, brightest at dusk after a day
+  of light and fading slowly through the night, still glowing a little by
+  morning (`A.glowStarsLevel(mins)`). The stickers are painted once
+  (`ITEM.glowstars` in `src/render/homeart.js`); their glow is drawn over
+  the room's night tint (`GG.HomeArt.glowStarsGlow`, from
+  `GG.House.drawGlows`). From Wikipedia on phosphorescence (a
+  phosphorescent material does not give out straight away the light it
+  takes in, but over a much longer time; everyday ones include
+  glow-in-the-dark toys, stickers, paint and clock dials; they glow after
+  being charged by a bright light; strontium aluminate is far brighter and
+  glows much longer than zinc sulfide; the word comes from the Greek for
+  light). What's new keeps only the names of 1.400.0 and 1.400.1 (their
+  lines are in `HISTORY.md`). Test: `tests27640/glowstars.js` (outside the
+  repo).
 * **Copernicus, Kepler, Herschel or Leavitt? (v1.402)** - an astronomers
   board, four people who worked out how the sky works,
   `src/game/astronomers.js` (`GG.Astronomers`, on `GG.pickTable` with its

@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.400 brought, as the game's What's new card said it at the time. From 1.400 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.401 brought, as the game's What's new card said it at the time. From 1.401 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.400.1: A wave bottle for your home
+
+- Decorate my home has a wave bottle in Things, for 25 sparkles. It rocks gently on its little wooden stand, and the blue water inside rolls from end to end under the clear oil, like a wave.
+- Oil does not dissolve in water, so the two never mix into one: they are immiscible.
+- Left to stand, oil and water settle into two layers, with the oil floating on top of the water. That is why the oil always stays above the water in the bottle, however much it rocks.
+
+## 1.400.0: Gulf Stream, Kuroshio, Humboldt or Circumpolar?
+
+- A new table, the ocean currents board, stands north-west of the house, in the tundra.
+- Each day three cards come up, like a chart from 1769, a current named for its deep blue water or one that keeps a desert dry. Say which great current it is about: the Gulf Stream, the Kuroshio, the Humboldt Current or the Antarctic Circumpolar Current.
+- On the board, the one you are looking for flows across its little map: round Florida and north, past Japan, north up the coast of South America, or right round Antarctica.
+- After the three cards, there is a question a day about ocean currents, and twelve facts for your notebook, under Rivers and oceans.
 
 ## 1.399.1: A record player for your home
 
