@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.393 brought, as the game's What's new card said it at the time. From 1.393 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.394 brought, as the game's What's new card said it at the time. From 1.394 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.393.1: A pinhole camera box for your home
+
+- In Decorate my home, under Things, there is a pinhole camera box for your cottage. It has a tiny hole in its far side and a frosted screen on its near side.
+- On the screen the garden outside shows upside down: grass along the top, a tree hanging down and the sky at the bottom, with clouds drifting by. The sky follows the garden clock, from blue by day to dark blue with stars and the moon at night.
+- Light comes in through the tiny hole and makes an upside-down picture on the far side of the box, in all its colours. Boxes like this, small enough to carry about, became available in the 1700s.
+
+## 1.393.0: Periscope, kaleidoscope, pinhole or binoculars?
+
+- A new table, the looking tools board, stands west of the house, in the badlands.
+- Each day three cards come up, like two mirrors in a tube that let you see over a wall, a box with a tiny hole or a pair of telescopes side by side. Say which of four looking tools it is about.
+- Then that one comes to life in one of four windows, from a kaleidoscope pattern turning to a bird brought closer. And there is a question about looking, each day.
 
 ## 1.392.1: A little weaving loom for your home
 

@@ -4921,6 +4921,20 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A wind-up hedgehog for your home (v1.395.1)** - after the spiny animals
+  board, a wind-up hedgehog toy on a little green mat for the cottage
+  floor, in Decorate my home under Things (`windhog`, 25 sparkles, with a
+  New label). Its brass key turns as it walks across the mat; then it
+  rolls into a tight spiny ball, rolls back across the mat, uncurls, and
+  its key is wound up again (`GG.HomeArt.windHogAt(t)`, a round of
+  `GG.HomeArt.windHogRound()` seconds). From Wikipedia on the hedgehog (it
+  rolls into a tight spiny ball, tucking in its furry face, feet and belly)
+  and the wind-up toy (powered by a clockwork motor with a spring drive;
+  European toy makers made the first wind-up tin toys in the late 1880s).
+  The mat is painted once (`ITEM.windhog`), and the hedgehog is drawn live
+  (`GG.HomeArt.windHogLive`, from the room's `drawEntry`). What's new keeps
+  only the names of 1.393.0 and 1.393.1 (their lines are in `HISTORY.md`).
+  Test: `tests27360/windhog.js` (outside the repo).
 * **Hedgehog, porcupine, echidna or sea urchin? (v1.395)** - a spiny
   animals board, four animals of four different kinds that are all covered
   in spines, `src/game/spinyanimals.js` (`GG.SpinyAnimals`, on

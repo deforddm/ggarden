@@ -4021,6 +4021,86 @@
     c.restore();
   };
 
+  /* v1.395.1: after the spiny animals board, a wind-up hedgehog toy for her
+     cottage, on a little green mat: its key turns as it walks across the
+     mat; then it rolls into a tight spiny ball and rolls back across,
+     uncurls, and its key is wound up again, ready to go (Wikipedia,
+     Hedgehog: hedgehogs roll into a tight spiny ball, tucking in the furry
+     face, feet and belly; Wind-up toy: a toy powered by a clockwork motor,
+     with a spring drive; European toy makers made the first wind-up tin
+     toys in the late 1880s). The mat is painted once (ITEM.windhog); the
+     hedgehog is drawn live (A.windHogLive), from where it is at each moment
+     (A.windHogAt). */
+  var WHG = { walk: 3, curl: 0.6, roll: 2, uncurl: 0.6, wind: 1.4, left: -14, right: 14, s: 20,
+    mat: '#5aa04a', matD: '#3e7a34', matL: '#78bc64', body: '#8a6a4a', spine: '#4e3a28', tip: '#ece0c8', face: '#e6cfa4', key: '#d8a838', keyD: '#a87a20' };
+  A.WINDHOG = WHG;
+  A.windHogRound = function () { var S = WHG; return S.walk + S.curl + S.roll + S.uncurl + S.wind; };
+  /* where the hedgehog is at time t: x (from the mat's middle), ball (0 walking, 1 rolled up), roll (how far round it has rolled, in turns),
+     key (how far round its key has turned, in turns: forward as it walks, back as it is wound), step (its legs, 0 to 1), part (which part of the round) */
+  A.windHogAt = function (t) {
+    var S = WHG, R = A.windHogRound(), w = (+t || 0) % R, r;
+    if (!isFinite(w)) w = 0;
+    if (w < 0) w += R;
+    var run = S.right - S.left, rad = S.s * 0.24;
+    if (w < S.walk) { var u = w / S.walk; return { x: S.left + run * u, ball: 0, roll: 0, key: u * 3, step: (w * 2.5) % 1, part: 'walk' }; }
+    w -= S.walk;
+    if (w < S.curl) { var c1 = w / S.curl; return { x: S.right, ball: c1 * c1 * (3 - 2 * c1), roll: 0, key: 3, step: 0, part: 'curl' }; }
+    w -= S.curl;
+    if (w < S.roll) { var v = w / S.roll, e = v * v * (3 - 2 * v), d = run * e; return { x: S.right - d, ball: 1, roll: -d / (2 * Math.PI * rad), key: 3, step: 0, part: 'roll' }; }
+    w -= S.roll;
+    var full = -run / (2 * Math.PI * rad);
+    if (w < S.uncurl) { var c2 = w / S.uncurl; return { x: S.left, ball: 1 - c2 * c2 * (3 - 2 * c2), roll: full, key: 3, step: 0, part: 'uncurl' }; }
+    w -= S.uncurl;
+    var k = w / S.wind;
+    return { x: S.left, ball: 0, roll: 0, key: 3 * (1 - k), step: 0, part: 'wind' };
+  };
+  ITEM.windhog = function (c, x, y) {
+    var S = WHG;
+    shadow(c, x, y + 0.5, 28, 3);
+    c.fillStyle = S.matD; rr(c, x - 27, y - 5, 54, 5, 2);
+    c.fillStyle = S.mat; rr(c, x - 27, y - 7, 54, 4.5, 2);
+    nib(c, S.matL, 0.5); sline(c, x - 24, y - 6.3, x + 24, y - 6.3);
+  };
+  A.windHogLive = function (c, x, y, t) {
+    var S = WHG, W = A.windHogAt(t), s = S.s, hx = x + W.x, fy = y - 6;
+    c.save(); c.lineCap = 'round';
+    /* walking (or uncurled): legs, face, body, spines and its key */
+    if (W.ball < 1) {
+      c.save(); c.globalAlpha *= 1 - W.ball;
+      var lift = W.part === 'walk' ? Math.abs(Math.sin(W.step * Math.PI * 2)) * 0.8 : 0;
+      c.fillStyle = '#4a3a2a'; ell(c, hx - s * 0.2, fy - s * 0.04 - (W.step < 0.5 ? lift : 0), s * 0.06, s * 0.05); ell(c, hx + s * 0.18, fy - s * 0.04 - (W.step >= 0.5 ? lift : 0), s * 0.06, s * 0.05);
+      c.fillStyle = S.face; ell(c, hx + s * 0.32, fy - s * 0.16, s * 0.18, s * 0.12, 0.15);
+      c.beginPath(); c.moveTo(hx + s * 0.42, fy - s * 0.21); c.lineTo(hx + s * 0.6, fy - s * 0.13); c.lineTo(hx + s * 0.42, fy - s * 0.08); c.fill();
+      c.fillStyle = '#1e1a18'; circ(c, hx + s * 0.6, fy - s * 0.13, s * 0.035); circ(c, hx + s * 0.38, fy - s * 0.19, s * 0.03);
+      c.fillStyle = S.body; ell(c, hx - s * 0.06, fy - s * 0.2, s * 0.38, s * 0.19);
+      for (var i = 0; i < 16; i++) {
+        var a = -Math.PI * 0.97 + Math.PI * 0.82 * i / 15, bx = hx - s * 0.06 + Math.cos(a) * s * 0.36, by = fy - s * 0.2 + Math.sin(a) * s * 0.19, b = a - 0.5;
+        nib(c, S.spine, 0.9); sline(c, bx, by, bx + Math.cos(b) * s * 0.1, by + Math.sin(b) * s * 0.1);
+        nib(c, S.tip, 0.7); sline(c, bx + Math.cos(b) * s * 0.1, by + Math.sin(b) * s * 0.1, bx + Math.cos(b) * s * 0.16, by + Math.sin(b) * s * 0.16);
+      }
+      /* the brass key on its back, turning: seen from the side, its bow looks wider and narrower as it goes round */
+      var kx = hx - s * 0.12, ky = fy - s * 0.43, kw = Math.abs(Math.cos(W.key * Math.PI * 2)) * s * 0.16 + s * 0.02;
+      nib(c, S.keyD, 1); sline(c, kx, fy - s * 0.36, kx, ky);
+      c.fillStyle = S.key; ell(c, kx, ky - s * 0.07, kw, s * 0.07);
+      c.fillStyle = S.keyD; ell(c, kx, ky - s * 0.07, kw * 0.35, s * 0.025);
+      c.restore();
+    }
+    /* rolled up: a spiny ball, rolling */
+    if (W.ball > 0) {
+      c.save(); c.globalAlpha *= W.ball;
+      var r = s * 0.24, cy = fy - r - s * 0.12, ang = W.roll * Math.PI * 2;
+      c.fillStyle = S.body; circ(c, hx, cy, r);
+      for (var j = 0; j < 20; j++) {
+        var q = ang + j * Math.PI * 2 / 20, ex = hx + Math.cos(q) * r, ey = cy + Math.sin(q) * r, d2 = q - 0.4;
+        nib(c, S.spine, 0.9); sline(c, ex, ey, ex + Math.cos(d2) * s * 0.09, ey + Math.sin(d2) * s * 0.09);
+        nib(c, S.tip, 0.7); sline(c, ex + Math.cos(d2) * s * 0.09, ey + Math.sin(d2) * s * 0.09, ex + Math.cos(d2) * s * 0.14, ey + Math.sin(d2) * s * 0.14);
+      }
+      c.fillStyle = S.face; ell(c, hx + Math.cos(ang + 0.9) * r * 0.35, cy + Math.sin(ang + 0.9) * r * 0.35, r * 0.4, r * 0.3, ang);
+      c.restore();
+    }
+    c.restore();
+  };
+
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4100,6 +4180,7 @@
     if (id === 'hillmodel') A.hillModelLive(c, x, y, t || 0);
     if (id === 'pinbox') A.pinboxLive(c, x, y, t || 0);
     if (id === 'walkspring') A.walkSpringLive(c, x, y, t || 0);
+    if (id === 'windhog') A.windHogLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;
