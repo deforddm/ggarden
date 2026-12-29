@@ -4921,6 +4921,30 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Horse, donkey, zebra or mule? (v1.396)** - a horse family board, four
+  animals of the horse family, `src/game/horsefamily.js`
+  (`GG.HorseFamily`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `horsefamily`, ids `va-`), at the 323rd table
+  slot, on the rules of all 14, north-west of the house at -2760,-2080 on
+  the tundra, about 3,460 px away. Three cards for each of four: horse (it
+  moves in four natural ways, walk, trot, canter and gallop; its hooves
+  are made of the same stuff as fingernails, and keep growing; its eyes
+  are among the largest of any land animal), donkey (its bray can last
+  about 20 seconds and be heard more than 3 km away; most have dark
+  stripes on the back and shoulders that make a cross; it was first tamed
+  in Africa some 5,000 to 7,000 years ago), zebra (its skin is black under
+  its stripes; its foal is born brown and white; the plains zebra barks
+  a-ha, a-ha) and mule (it has 63 chromosomes, 32 from its horse mother
+  and 31 from its donkey father; with the parents the other way round the
+  foal is a hinny; it is patient, hardy and sure-footed, and carries
+  packs). All four are drawn by one function, with their own coats, ears,
+  manes and tails. The board is four little windows, and the card's one
+  lights up in gold and comes to life (`GG.HorseFamily.beat(t)`,
+  `GG.HorseFamily.swell(t)`): a horse gallops, a donkey lifts its head and
+  brays, a zebra runs with its foal, and a mule walks by with a pack.
+  Eight questions, one a day, and twelve facts in the notebook under Kinds
+  of animal. Facts from Wikipedia on horses, donkeys, zebras and mules.
+  Test: `tests27380/horsefamily.js` (outside the repo).
 * **A wind-up hedgehog for your home (v1.395.1)** - after the spiny animals
   board, a wind-up hedgehog toy on a little green mat for the cottage
   floor, in Decorate my home under Things (`windhog`, 25 sparkles, with a

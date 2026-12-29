@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.395.1';
+  GG.VERSION = '1.396.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.396.0', title: 'Horse, donkey, zebra or mule?',
+      lines: [
+        'A new table, the horse family board, stands north-west of the house, on the tundra.',
+        'Each day three cards come up, like hooves made of the same stuff as your fingernails, a cross on its back or a foal born brown and white. Say which of four animals of the horse family it is about.',
+        'Then that one comes to life in one of four windows, from a horse galloping along to a mule carrying a pack. And there is a question about the horse family, each day.'
+      ]
+    },
     {
       v: '1.395.1', title: 'A wind-up hedgehog for your home',
       lines: [
