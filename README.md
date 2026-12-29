@@ -4921,6 +4921,39 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Hyperion, General Sherman, Methuselah or Pando? (v1.412)** - a record
+  trees board, four trees that hold world records,
+  `src/game/recordtrees.js` (`GG.RecordTrees`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `recordtrees`, ids
+  `vy-`), at the 339th table slot, on the rules of all 14, west of the
+  house at -3560,-1400 in the badlands, about 3,820 px away. Three cards
+  for each of four: Hyperion (a coast redwood, at 116.22 metres the
+  tallest known living tree, found in Redwood National Park in 2006 by
+  Chris Atkins and Michael Taylor; trees of its kind take in water from
+  fog through their leaves and their bark), General Sherman (a giant
+  sequoia, by volume the largest known living single-stem tree on Earth,
+  31.3 metres round at the ground, its largest branch 2.1 metres across),
+  Methuselah (a Great Basin bristlecone pine, 4,789 years old by its rings
+  when it was sampled in 1957, thought to have sprouted around 2833 BC;
+  the Forest Service keeps its exact spot in the White Mountains of
+  California a secret) and Pando (a quaking aspen in Utah that looks like
+  a forest of about 47,000 trees but is one living thing on one root
+  system, which keeps sending up new stems; about 6,000 tonnes, thought
+  the heaviest living thing). The pictures share a coast redwood, a giant
+  sequoia, a gnarled bristlecone pine, quaking aspens whose leaves quiver,
+  little people for scale, wisps of fog and a strip of wood with its rings
+  (`redwood`, `sequoia`, `bristlecone`, `aspen`, `person`, `wisp`,
+  `core`). The board is four little windows, and the card's one lights up
+  in gold and comes to life (`GG.RecordTrees.beat(t)`): fog drifts past
+  Hyperion while an arrow climbs from its foot to its top; three friends
+  walk round General Sherman's huge trunk (`GG.RecordTrees.round(t, i)`);
+  Methuselah's rings appear one by one in a strip of its wood
+  (`GG.RecordTrees.ringsShown(f)`); and light runs along Pando's shared
+  roots under its trunks while its leaves quake
+  (`GG.RecordTrees.rootGlow(f)`). Eight questions, one a day, and twelve
+  facts in the notebook under Plants and fungi. Facts from Wikipedia on
+  the coast redwood, the General Sherman Tree, Methuselah and Pando. Test:
+  `tests28020/recordtrees.js` (outside the repo).
 * **A kingfisher at the Lily Pond (v1.411.1)** - after the famous trains
   board, a kingfisher at the Lily Pond, by day: it sits on a bare branch
   over the water at the west side of the pond, then darts fast and low

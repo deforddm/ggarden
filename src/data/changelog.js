@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.411.1';
+  GG.VERSION = '1.412.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.412.0', title: 'Hyperion, General Sherman, Methuselah or Pando?',
+      lines: [
+        'A new table, the record trees board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like water from fog, 4,789 rings or 47,000 trunks. Say which record tree it is about: Hyperion, General Sherman, Methuselah or Pando.',
+        'On the board, the one you are looking for comes to life: fog drifts past Hyperion while an arrow climbs to its top, friends walk round General Sherman’s huge trunk, Methuselah’s rings appear one by one, and Pando’s shared roots light up under its trunks while its leaves quake.',
+        'After the three cards, there is a question a day about record trees, and twelve facts for your notebook, under Plants and fungi.'
+      ]
+    },
     {
       v: '1.411.1', title: 'A kingfisher at the Lily Pond',
       lines: [
