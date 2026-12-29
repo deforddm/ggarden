@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.415.1';
+  GG.VERSION = '1.416.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.416.0', title: 'Darwin, Linnaeus, Mendel or Merian?',
+      lines: [
+        'A new table, the naturalists board, stands west of the house, in the savanna.',
+        'Each day three cards come up about four naturalists, people who studied living things: Charles Darwin, Carl Linnaeus, Gregor Mendel and Maria Sibylla Merian. Say who each card is about.',
+        'On the board, the one you are looking for comes to life: the Beagle sails across the sea, living things are sorted into their groups, a pea pod opens to show three yellow peas and one green, and a caterpillar turns into a pupa and then a butterfly.',
+        'After the three cards, there is a question a day about naturalists, and twelve facts for your notebook, under Animals.'
+      ]
+    },
     {
       v: '1.415.1', title: 'A bean machine for your home',
       lines: [

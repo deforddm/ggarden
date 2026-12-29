@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Darwin, Linnaeus, Mendel or Merian? (v1.416)** - a naturalists board,
+  four people who studied living things, `src/game/naturalists.js`
+  (`GG.Naturalists`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `naturalists`, ids `wn-`), at the 343rd table
+  slot, on the rules of all 14, west of the house at -3800,1000 in the
+  savanna, about 3,930 px away. Three cards for each of four: Charles
+  Darwin (five years at sea on HMS Beagle, from 1831 to 1836; the
+  mockingbirds of the Galapagos, different from island to island; On the
+  Origin of Species, on sale on 22 November 1859), Carl Linnaeus (two-part
+  names for living things, like Homo sapiens; more than 2,000 km through
+  Lapland in 1732; the first Systema Naturae, in 1735, only twelve pages),
+  Gregor Mendel (some 28,000 plants, most of them peas, from 1856 to 1863;
+  yellow-seeded crossed with green-seeded peas gave all yellow, and green
+  came back in the next lot, 1 in 4; his work hardly noticed until it was
+  found again in 1900) and Maria Sibylla Merian (her drawings of every
+  stage of an insect's life, when many thought insects came from mud; her
+  voyage to Suriname with her daughter in 1699; each caterpillar painted
+  on its plant). The pictures share a sailing ship, little grey birds,
+  books, pea plants and pods, caterpillars, pupae and butterflies (`ship`,
+  `bird`, `book`, `peaplant`, `pod`, `caterpillar`, `pupa`, `butterfly`).
+  The board is four little windows, and the card's one lights up in gold
+  and comes to life: the Beagle sails across the sea
+  (`GG.Naturalists.voyage(f)`), a leaf, a ladybird and a fish are sorted
+  into their boxes (`sorting`), a pea pod opens to show three yellow peas
+  and one green (`opening`), and a caterpillar turns into a pupa and then
+  a butterfly (`stage`). Eight questions, one a day, and twelve facts in
+  the notebook under Animals. Facts from Wikipedia on Charles Darwin, Carl
+  Linnaeus, Gregor Mendel and Maria Sibylla Merian. Test:
+  `tests28200/naturalists.js` (outside the repo).
 * **A bean machine for your home (v1.415.1)** - after the famous towers
   board, and to go with the chances board of 1.236, a bean machine in
   Things, for 25 sparkles, for the floor and marked new (`beanmachine`,
