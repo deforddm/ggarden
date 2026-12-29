@@ -4921,6 +4921,39 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Sitar, didgeridoo, bagpipes or steelpan? (v1.407)** - a world
+  instruments board, four instruments from around the world,
+  `src/game/worldinstruments.js` (`GG.WorldInstruments`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `worldinstruments`, ids `vp-`), at the 334th table slot, on the rules of
+  all 14, north-west of the house at -3080,-2080 in the tundra, about
+  3,720 px away. Three cards for each of four: the sitar (from the Indian
+  subcontinent, with 18 to 21 strings, only 6 or 7 of them plucked, the
+  rest ringing along in sympathy; its body is a calabash gourd; George
+  Harrison played it on Beatles songs, and Ravi Shankar made it known
+  round the world), the didgeridoo (a wooden tube 1 to 3 m long, like a
+  straight trumpet, made by Aboriginal peoples of northern Australia at
+  least 1,000 years ago; good players use circular breathing, breathing in
+  through the nose while pushing out air kept in their cheeks), bagpipes
+  (a bag keeps air flowing to the pipes; the chanter plays the tune and
+  the drones each sound one steady note; the Great Highland bagpipe of
+  Scotland is well known, but they are played across Europe, North Africa
+  and West Asia) and the steelpan (made from steel oil drums since about
+  1947 in Trinidad and Tobago, its national instrument since 1992; the
+  bigger a note's patch, the lower its note). The pictures share a sitar,
+  a didgeridoo, waves of sound, a set of bagpipes with a tartan bag and
+  its drones tied with a tasselled cord, a steelpan, a pan stick, an oil
+  drum, hills and a little musical note (`sitar`, `didge`, `rings`,
+  `bagpipes`, `steelpan`, `stick`, `drum`, `hills`, `note`). The board is
+  four little windows, and the card's one lights up in gold and comes to
+  life (`GG.WorldInstruments.beat(t)`, `GG.WorldInstruments.swell(t)`): a
+  pick plucks a sitar's string and the strings under it ring along; sound
+  rolls steadily out of a didgeridoo; a bagpipe's bag fills with air and
+  its drones sound; and sticks strike a steelpan's notes in turn
+  (`GG.WorldInstruments.panNote(f)`). Eight questions, one a day, and
+  twelve facts in the notebook under Light and sound. Facts from Wikipedia
+  on the sitar, the didgeridoo, circular breathing, bagpipes and the
+  steelpan. Test: `tests27820/worldinstruments.js` (outside the repo).
 * **A bamboo water fountain for your home (v1.406.1)** - after the plant
   materials board, a bamboo water fountain in Things (`bamboofount`, for
   the floor), of a kind used in Japanese gardens: a thin trickle of water

@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.406.1';
+  GG.VERSION = '1.407.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.407.0', title: 'Sitar, didgeridoo, bagpipes or steelpan?',
+      lines: [
+        'A new table, the world instruments board, stands north-west of the house, in the tundra.',
+        'Each day three cards come up, like circular breathing, steady drones or oil drums. Say which instrument it is about: the sitar, the didgeridoo, bagpipes or the steelpan.',
+        'On the board, the one you are looking for comes to life: a pick plucks a sitar’s string and the strings under it ring along, sound rolls steadily out of a didgeridoo, a bagpipe’s bag fills with air and its drones sound, and sticks strike a steelpan’s notes in turn.',
+        'After the three cards, there is a question a day about instruments from around the world, and twelve facts for your notebook, under Light and sound.'
+      ]
+    },
     {
       v: '1.406.1', title: 'A bamboo water fountain for your home',
       lines: [
