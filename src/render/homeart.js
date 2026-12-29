@@ -5849,6 +5849,73 @@
     var n = w.length, gap = Math.min(3.4, 40 / n);
     for (i = 0; i < n; i++) rect(c, i === at.i ? S.on : S.off, x - (n - 1) * gap / 2 + i * gap - 0.8, y - 7, 1.6, 1.6);
   };
+  /* v1.429.1: after the famous aircraft board, a model of the Wright
+     Flyer on a little wooden stand: its two wings of cotton on a frame of
+     wood, the pilot lying on the lower wing beside the engine, and the
+     little elevator out in front. Now and then, every MFL.every seconds,
+     its two propellers spin up for a few seconds and slow down again,
+     turning opposite ways like the real ones; still for less motion
+     (Wikipedia, Wright Flyer: spruce and ash for the frame, cotton muslin
+     on the wings; the pilot lay on his stomach on the lower wing; a
+     sprocket chain drive, borrowing from bicycle technology, powered the
+     twin propellers, and one chain was crossed over so that they turned
+     in opposite directions). The stand is painted once (ITEM.modelflyer);
+     the model is drawn live (A.modelFlyerLive). */
+  var MFL = { wood: '#8a5a34', woodD: '#5e3c22', woodL: '#a8744a', cloth: '#f2ead2', clothD: '#cfc2a0', frame: '#9a6e3e', every: 16, spin: 6, my: -27 };
+  A.MODELFLYER = MFL;
+  /* how far round its propellers are, in radians, at time t: the left one
+     turns one way and the right one the other way; on is how fast they go,
+     from 0 (still) to 1 */
+  A.modelFlyerSpin = function (t, still) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    if (still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return { on: 0, left: 0.6, right: -0.6 };
+    var p = ((u % MFL.every) + MFL.every) % MFL.every, S = MFL.spin, on = 0, a = 0;
+    if (p < S) {
+      /* speeding up for a second, then steady, then slowing for a second */
+      on = p < 1 ? p : p > S - 1 ? S - p : 1;
+      a = p < 1 ? p * p / 2 : p < S - 1 ? 0.5 + (p - 1) : 0.5 + (S - 2) + (0.5 - (S - p) * (S - p) / 2);
+      a *= 4 * Math.PI;
+    } else a = 4 * Math.PI * (S - 1);
+    return { on: on, left: 0.6 + a, right: -0.6 - a };
+  };
+  ITEM.modelflyer = function (c, x, y) {
+    var M = MFL;
+    shadow(c, x, y, 20, 3.5);
+    /* the stand: a little wooden plinth and its post */
+    c.fillStyle = M.woodD; c.fillRect(x - 17, y - 6, 34, 6);
+    c.fillStyle = M.wood; c.fillRect(x - 16, y - 5, 32, 4);
+    c.fillStyle = M.woodL; pen(c, x - 17, y - 6); c.lineTo(x + 17, y - 6); c.lineTo(x + 15, y - 9); c.lineTo(x - 15, y - 9); shut(c);
+    c.fillStyle = M.woodD; c.fillRect(x - 1, y + M.my + 3, 2, -M.my - 12);
+  };
+  A.modelFlyerLive = function (c, x, y, t, still) {
+    var M = MFL, my = y + M.my, P = A.modelFlyerSpin(t, still), i;
+    c.save(); c.lineCap = 'round';
+    function wing(dy) {
+      c.fillStyle = M.cloth; pen(c, x - 26, my + dy + 2); c.lineTo(x + 24, my + dy + 2); c.lineTo(x + 26, my + dy - 1); c.lineTo(x - 24, my + dy - 1); shut(c);
+      c.strokeStyle = M.clothD; c.lineWidth = 0.8; c.stroke();
+    }
+    /* the two propellers, behind the wings: a blur while they spin fast */
+    [[-9, P.left], [9, P.right]].forEach(function (Q) {
+      var px = x + Q[0], py = my - 3.5;
+      if (P.on > 0.4) { c.fillStyle = 'rgba(120,90,50,' + (0.25 * P.on).toFixed(3) + ')'; circ(c, px, py, 5.2); }
+      c.strokeStyle = M.frame; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(px - Math.cos(Q[1]) * 5, py - Math.sin(Q[1]) * 5); c.lineTo(px + Math.cos(Q[1]) * 5, py + Math.sin(Q[1]) * 5); c.stroke();
+      c.fillStyle = M.woodD; circ(c, px, py, 0.9);
+    });
+    wing(0);
+    /* the pilot, lying on the lower wing, and the engine beside him */
+    c.fillStyle = '#3a3e4a'; c.beginPath(); c.ellipse(x - 3, my - 0.4, 3.4, 1.3, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#e8b894'; circ(c, x - 3, my - 1.4, 1.3);
+    c.fillStyle = '#4a4e56'; c.fillRect(x + 2, my - 2.2, 3.4, 2.4);
+    /* the struts between the wings */
+    c.strokeStyle = M.frame; c.lineWidth = 0.9;
+    for (i = -1; i <= 1; i += 2) { c.beginPath(); c.moveTo(x + i * 23, my - 8); c.lineTo(x + i * 23, my); c.moveTo(x + i * 15, my - 8); c.lineTo(x + i * 15, my); c.stroke(); }
+    wing(-9);
+    /* the elevator, out in front, on its two booms */
+    c.strokeStyle = M.frame; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x - 4, my + 1); c.lineTo(x - 5, my + 6); c.moveTo(x + 4, my + 1); c.lineTo(x + 5, my + 6); c.stroke();
+    c.fillStyle = M.cloth; c.fillRect(x - 8, my + 4.4, 16, 1.6); c.fillRect(x - 8, my + 7, 16, 1.6);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5944,6 +6011,7 @@
     if (id === 'ptable' && !still) A.ptableLive(c, x, y, t || 0);
     if (id === 'antfarm') A.antFarmLive(c, x, y, t || 0, still);   // in Things, half dug
     if (id === 'shipcompass') A.shipCompassLive(c, x, y, t || 0, still);   // in Things, on north
+    if (id === 'modelflyer') A.modelFlyerLive(c, x, y, t || 0, still);   // in Things, its propellers still
     if (id === 'seasonspic') A.seasonsPicLive(c, x, y, t || 0, still);   // in Things, still, in the season it is now
     if (id === 'dotpic') A.dotPicLive(c, x, y, t || 0, still);   // in Things, all its dots painted
     if (id === 'namelights') A.nameLightsLive(c, x, y, t || 0, still);   // in Things, still, on her name's first letter

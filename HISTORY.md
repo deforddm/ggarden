@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.427 brought, as the game's What's new card said it at the time. From 1.427 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.428 brought, as the game's What's new card said it at the time. From 1.428 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.427.1: Your name in lights
+
+- In Things, for 25 sparkles, there is now a little sign for your wall that spells out your name in lights, one letter at a time.
+- For each letter, a row of eight little lights shows its byte, the eight bits a computer keeps it as, and then the letter itself lights up below them, made of tiny lights.
+- A plain letter of text takes one byte. In the ASCII code, first published in 1963, a capital A is 65, which in a byte is 01000001.
+
+## 1.427.0: Bit, byte, kilobyte or megabyte?
+
+- A new table, the bits and bytes board, stands north-west of the house, in the tundra.
+- Each day three cards come up about four units for how much information a computer keeps: the bit, the byte, the kilobyte and the megabyte. Say which unit each card is about.
+- On the board, the one you are looking for comes to life: a lamp goes off, then on, eight little lights fill a row and make the letter A, a thousand little squares fill up, and a floppy disk fills as a million bytes are saved.
+- After the three cards, there is a question a day about bits and bytes, and twelve facts for your notebook, under Numbers and data.
 
 ## 1.426.1: A kite of your own
 

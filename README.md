@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A model Wright Flyer for your home (v1.429.1)** - after the famous
+  aircraft board, a model of the Wright Flyer on a little wooden stand, in
+  Things for 25 sparkles (`modelflyer` in `src/data/homedecor.js`): its two
+  cotton wings on a wooden frame, the pilot lying on the lower wing beside
+  the engine and the elevator out in front. Every 16 seconds its two
+  propellers spin up for a few seconds and slow down again, the left one one
+  way and the right one the other way (`GG.HomeArt.modelFlyerSpin`), still
+  for less motion; the stand is painted once (`ITEM.modelflyer`) and the
+  model drawn live (`GG.HomeArt.modelFlyerLive`, `src/render/homeart.js`),
+  in her cottage (`src/game/house.js`) and in Things. From Wikipedia on the
+  Wright Flyer: a sprocket chain drive, borrowing from bicycle technology,
+  powered the twin propellers, and one chain was crossed over so that they
+  turned in opposite directions. What's new now keeps only the names of
+  1.427.0 and 1.427.1 (their words are in `HISTORY.md`). Test:
+  `tests28740/modelflyer.js` (outside the repo).
+
 * **Wright Flyer, Concorde, A380 or Solar Impulse? (v1.429)** - a famous
   aircraft board, four famous aeroplanes, `src/game/aircraft.js`
   (`GG.Aircraft`, on `GG.pickTable` with its usual answers and buttons, save

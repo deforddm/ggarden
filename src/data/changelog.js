@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.429.0';
+  GG.VERSION = '1.429.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.429.1', title: 'A model Wright Flyer for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a model of the Wright Flyer on a little wooden stand, with its two cotton wings, its pilot lying on the lower wing and its elevator out in front.',
+        'Now and then its two propellers spin up and slow down again. Watch closely: they turn opposite ways.',
+        'On the real Wright Flyer, bicycle chains turned the propellers, and one chain was crossed over so that they went round in opposite directions.'
+      ]
+    },
     {
       v: '1.429.0', title: 'Wright Flyer, Concorde, A380 or Solar Impulse?',
       lines: [
@@ -57,25 +65,10 @@
         'On the board, the one you are looking for comes to life: a tired cygnet climbs onto its parent’s back, Canada geese fly over in a V, a line of ducklings follows their mother across the pond, and eider ducklings bob along together with their mothers.',
         'After the three cards, there is a question a day about water birds, and twelve facts for your notebook, under Kinds of animal.'
       ]
-    },
-    {
-      v: '1.427.1', title: 'Your name in lights',
-      lines: [
-        'In Things, for 25 sparkles, there is now a little sign for your wall that spells out your name in lights, one letter at a time.',
-        'For each letter, a row of eight little lights shows its byte, the eight bits a computer keeps it as, and then the letter itself lights up below them, made of tiny lights.',
-        'A plain letter of text takes one byte. In the ASCII code, first published in 1963, a capital A is 65, which in a byte is 01000001.'
-      ]
-    },
-    {
-      v: '1.427.0', title: 'Bit, byte, kilobyte or megabyte?',
-      lines: [
-        'A new table, the bits and bytes board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up about four units for how much information a computer keeps: the bit, the byte, the kilobyte and the megabyte. Say which unit each card is about.',
-        'On the board, the one you are looking for comes to life: a lamp goes off, then on, eight little lights fill a row and make the letter A, a thousand little squares fill up, and a floppy disk fills as a million bytes are saved.',
-        'After the three cards, there is a question a day about bits and bytes, and twelve facts for your notebook, under Numbers and data.'
-      ]
     }
   ].concat([
+    '1.427.1 Your name in lights',
+    '1.427.0 Bit, byte, kilobyte or megabyte?',
     '1.426.1 A kite of your own',
     '1.426.0 Diamond, box, delta or tetrahedral kite?',
     '1.425.1 A dot painting for your home',
