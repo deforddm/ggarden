@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.405.1';
+  GG.VERSION = '1.406.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.406.0', title: 'Cork, rubber, paper or bamboo?',
+      lines: [
+        'A new table, the plant materials board, stands north-west of the house, in the badlands.',
+        'Each day three cards come up, like a shuttlecock, papyrus or 91 cm in a day. Say which material it is about: cork, rubber, paper or bamboo.',
+        'On the board, the one you are looking for comes to life: a cork drops into water and bobs up to float, a rubber rubs out a pencil line, a wire mesh lifts out of a tub of water with a new sheet of paper on it, and a bamboo shoot grows tall while the sun crosses the sky.',
+        'After the three cards, there is a question a day about useful materials that come from plants, and twelve facts for your notebook, under Materials.'
+      ]
+    },
     {
       v: '1.405.1', title: 'Ice spikes in the bird bath',
       lines: [

@@ -4921,6 +4921,40 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Cork, rubber, paper or bamboo? (v1.406)** - a plant materials board,
+  four useful materials that come from plants,
+  `src/game/plantmaterials.js` (`GG.PlantMaterials`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `plantmaterials`, ids `vm-`), at the 333rd table slot, on the rules of
+  all 14, north-west of the house at -3400,-1480 in the badlands, about
+  3,710 px away. Three cards for each of four: cork (the thick outer bark
+  of the cork oak, taken off every nine years or so once the tree is about
+  25 years old, without harming it, as the bark grows back; about half the
+  world's cork comes from Portugal; it is an essential part of a badminton
+  shuttlecock), rubber (natural rubber, mostly from the latex of the Para
+  rubber tree; people in Mesoamerica made balls of it as early as 1600 BC;
+  in 1770 Joseph Priestley wrote that it was excellent for wiping pencil
+  marks off paper; in 1858 Hymen Lipman got the first patent for fixing a
+  rubber to a pencil's end), paper (a thin sheet of matted fibres, drained
+  on a wire mesh, pressed and dried; in AD 105 Cai Lun made it from tree
+  bark, hemp, old rags and fishing nets; its name comes from papyrus) and
+  bamboo (in the grass family; some kinds grow 91 cm in a day; still used
+  as scaffolding for skyscrapers in Hong Kong; many kinds flower only
+  every 65 or 120 years). The pictures share a cork, a cork oak with its
+  lower bark taken off, curved pieces of cork bark, a shuttlecock, a
+  rubber, a pencil, a pencil line, a ball, a sheet, a wire mesh in its
+  frame, a papyrus plant, bamboo stems and leaves and a sun (`cork`,
+  `oak`, `slab`, `shuttle`, `eraser`, `pencil`, `scribble`, `ball`,
+  `sheet`, `mesh`, `papyrusPlant`, `culm`, `leaf`, `sun`). The board is
+  four little windows, and the card's one lights up in gold and comes to
+  life (`GG.PlantMaterials.beat(t)`, `GG.PlantMaterials.swell(t)`): a cork
+  drops into water and bobs up to float (`GG.PlantMaterials.corkY(f)`); a
+  rubber rubs out a pencil line; a wire mesh lifts out of a tub of water
+  with a new sheet of paper on it; and a bamboo shoot grows tall while the
+  sun crosses the sky. Eight questions, one a day, and twelve facts in the
+  notebook under Materials. Facts from Wikipedia on cork (material),
+  Quercus suber, natural rubber, the eraser, paper, Cai Lun, papyrus and
+  bamboo. Test: `tests27780/plantmaterials.js` (outside the repo).
 * **Ice spikes in the bird bath (v1.405.1)** - after the ice shapes board,
   on about one frozen winter morning in four an ice spike stands up out of
   the ice in the bird bath in Bird Town, like an icicle upside down, where
