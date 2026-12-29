@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A sticky note board for your home (v1.433.1)** - after the invented
+  materials board, a little cork board for her wall, in Things for 20
+  sparkles (`noteboard` in `src/data/homedecor.js`). For each thing to do in
+  the garden that she has finished that day, as Things to do today records
+  it (`Save.data.todo.done`, counted by `GG.HomeArt.noteBoardDone`), a
+  yellow sticky note slides down and sticks on, one at a time, up to twelve
+  (`GG.HomeArt.noteBoardStep`); each morning the board is clear again. For
+  less motion the notes appear at once. The board is painted once
+  (`ITEM.noteboard`) and the notes drawn live (`GG.HomeArt.noteBoardLive`,
+  `src/render/homeart.js`), in her cottage (`src/game/house.js`) and, with a
+  few notes, in Things. From Wikipedia on the Post-it note: a glue that
+  sticks only lightly and can be used again, from 1968, and its yellow
+  chosen by chance, from the scrap paper in the lab next door. What's new
+  now keeps only the names of 1.431.0 and 1.431.1 (their words are in
+  `HISTORY.md`). Test: `tests28900/noteboard.js` (outside the repo).
+
 * **Bubble wrap, Post-it, Bakelite or Silly Putty? (v1.433)** - an invented
   materials board, `src/game/invented.js` (`GG.Invented`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen `invented`,

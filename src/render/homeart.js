@@ -6115,6 +6115,74 @@
     });
     c.restore();
   };
+  /* v1.433.1: after the invented materials board, a sticky note board for
+     her wall: a little cork board, with a yellow sticky note stuck on it
+     for each thing she has done that day in the garden, up to twelve. A
+     new one comes and sticks on as soon as she finishes something; the
+     board is clear again each morning, ready for a new day. At once, with
+     no sliding, for less motion (Wikipedia, Post-it note: a glue that
+     sticks only lightly and can be used again, from 1968; its yellow chosen
+     by chance, from the scrap paper in the lab next door). The board is
+     painted once (ITEM.noteboard); the notes are drawn live
+     (A.noteBoardLive). */
+  var NBD = { max: 12, cols: 4, drop: 0.6, cork: '#c89a62', corkD: '#a87a46', frame: '#8a5a32', frameL: '#b07a4a',
+    yel: '#ffe066', yelD: '#e8c440', line: 'rgba(120,96,40,0.45)' };
+  A.NOTEBOARD = NBD;
+  /* how many things she has done today, from Things to do today's own record */
+  A.noteBoardDone = function () {
+    var S = GG.Save && GG.Save.data, L = S && S.todo, T = GG.Time, n = 0, k;
+    if (!L || !L.done || !T) return 0;
+    for (k in L.done) if (L.done[k] === T.day) n++;
+    return n;
+  };
+  /* how many notes are on the board, and how far the newest has come down
+     (0 at the start of its slide, 1 stuck on); st keeps count between frames */
+  A.noteBoardStep = function (st, done, t, still) {
+    var want = Math.max(0, Math.min(NBD.max, done | 0));
+    if (want < st.n || still) { st.n = want; st.at = null; return { n: st.n, f: 1 }; }
+    if (st.at === null && want > st.n) st.at = t;
+    if (st.at !== null) {
+      var f = (t - st.at) / NBD.drop;
+      if (!(f >= 0) || f >= 1) { st.n++; st.at = st.n < want ? t : null; return { n: st.n, f: 1 }; }
+      return { n: st.n + 1, f: f };
+    }
+    return { n: st.n, f: 1 };
+  };
+  A._noteBoard = { n: 0, at: null, d: 0, dt: -1 };
+  ITEM.noteboard = function (c, x, y) {
+    var S = NBD;
+    rect(c, 'rgba(0,0,0,0.12)', x - 30, y - 44, 62, 46);
+    rect(c, S.frame, x - 32, y - 46, 64, 46);
+    rect(c, S.frameL, x - 32, y - 46, 64, 1.6);
+    rect(c, S.cork, x - 29, y - 43, 58, 40);
+    c.fillStyle = S.corkD;
+    for (var i = 0; i < 40; i++) c.fillRect(x - 28 + (i * 37) % 56, y - 42 + (i * 23) % 38, 1.2, 1.2);
+  };
+  /* one note, its middle at (x, y), turned a little by a */
+  function stickyNote(c, x, y, a, alpha) {
+    var S = NBD;
+    c.save(); c.globalAlpha *= alpha; c.translate(x, y); c.rotate(a);
+    c.fillStyle = 'rgba(0,0,0,0.15)'; c.fillRect(-5, -4.4, 10.6, 10.6);
+    c.fillStyle = S.yel; c.fillRect(-5.3, -5.3, 10.6, 10.6);
+    c.fillStyle = S.yelD; c.fillRect(-5.3, -5.3, 10.6, 1.8);
+    c.fillStyle = S.line; c.fillRect(-3.6, -1.6, 7, 0.8); c.fillRect(-3.6, 0.9, 5.6, 0.8); c.fillRect(-3.6, 3.4, 6.2, 0.8);
+    c.restore();
+  }
+  /* the notes on the board: shown is how many to draw (for Things, a few);
+     otherwise as many as things she has done today */
+  A.noteBoardLive = function (c, x, y, t, shown) {
+    var S = NBD, st = A._noteBoard, u = +t || 0, still = !isFinite(u) || !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced()), at;
+    if (shown != null) at = { n: Math.max(0, Math.min(S.max, shown | 0)), f: 1 };
+    else {
+      if (st.dt < 0 || Math.abs(u - st.dt) > 1 || (GG.Time && GG.Time.day !== st.day)) { st.d = A.noteBoardDone(); st.dt = u; st.day = GG.Time && GG.Time.day; }
+      at = A.noteBoardStep(st, st.d, u, still);
+    }
+    for (var i = 0; i < at.n; i++) {
+      var col = i % S.cols, row = Math.floor(i / S.cols), nx = x - 20.25 + col * 13.5, ny = y - 35 + row * 12.5;
+      var a = (((i * 7) % 5) - 2) * 0.06, last = i === at.n - 1 && at.f < 1, f = last ? at.f : 1;
+      stickyNote(c, nx, ny - (1 - f) * (1 - f) * 10, a, last ? Math.min(1, f * 2) : 1);
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6217,6 +6285,7 @@
     if (id === 'shipbell') A.shipBellLive(c, x, y, t || 0, still);   // in Things, still
     if (id === 'moonlander') A.moonLanderLive(c, x, y, t || 0, still);   // in Things, standing out on the Moon
     if (id === 'mimosapot') A.mimosaPotLive(c, x, y, t || 0, 0);   // in Things, its leaves open
+    if (id === 'noteboard' && !still) A.noteBoardLive(c, x, y, t || 0, 5);   // in Things, with a few notes on it
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

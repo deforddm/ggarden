@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.433.0';
+  GG.VERSION = '1.433.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.433.1', title: 'A sticky note board for your home',
+      lines: [
+        'In Things, for 20 sparkles, there is now a little cork board for your wall.',
+        'Each time you finish one of the things to do in the garden, a yellow sticky note comes and sticks on, up to twelve. Each morning the board is clear again, ready for a new day.',
+        'The glue on a real sticky note holds on only lightly, so it can be peeled off and stuck down again. The first ones were yellow by chance: the scrap paper in the lab next door was yellow.'
+      ]
+    },
     {
       v: '1.433.0', title: 'Bubble wrap, Post-it, Bakelite or Silly Putty?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a Mimosa leaf folds up when a fingertip touches it, the prayer plant’s leaves rise as night falls, the telegraph plant’s little side leaflets go round and round, and a dry resurrection plant opens out green in the rain.',
         'After the three cards, there is a question a day about plants that move, and twelve facts for your notebook, under Plants and fungi.'
       ]
-    },
-    {
-      v: '1.431.1', title: 'A model Moon landing for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a model of the Moon landing on a little wooden plinth: a patch of grey Moon ground, the lunar module Eagle on its four legs, and a tiny astronaut.',
-        'Now and then the astronaut climbs down the Eagle’s ladder, walks out across the dust leaving footprints, stands a while, and goes back up inside.',
-        'On 20 July 1969, Neil Armstrong became the first person to walk on the Moon, and he and Buzz Aldrin spent two and a half hours outside the Eagle.'
-      ]
-    },
-    {
-      v: '1.431.0', title: 'Gagarin, Tereshkova, Armstrong or Ride?',
-      lines: [
-        'A new table, the famous astronauts board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four famous astronauts: Yuri Gagarin, Valentina Tereshkova, Neil Armstrong and Sally Ride. Say which astronaut each card is about.',
-        'On the board, the one you are looking for comes to life: Vostok 1 goes once round the Earth, a skydiver floats down to the aeroclub’s field, an astronaut climbs down the Eagle’s ladder onto the Moon, and the shuttle’s robot arm lifts a satellite out of its bay.',
-        'After the three cards, there is a question a day about famous astronauts, and twelve facts for your notebook, under Space.'
-      ]
     }
   ].concat([
+    '1.431.1 A model Moon landing for your home',
+    '1.431.0 Gagarin, Tereshkova, Armstrong or Ride?',
     '1.430.1 A ship’s bell for your home',
     '1.430.0 Cutty Sark, Fram, Kon-Tiki or SS Great Britain?',
     '1.429.1 A model Wright Flyer for your home',

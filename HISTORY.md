@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.431 brought, as the game's What's new card said it at the time. From 1.431 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.432 brought, as the game's What's new card said it at the time. From 1.432 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.431.1: A model Moon landing for your home
+
+- In Things, for 25 sparkles, there is now a model of the Moon landing on a little wooden plinth: a patch of grey Moon ground, the lunar module Eagle on its four legs, and a tiny astronaut.
+- Now and then the astronaut climbs down the Eagle’s ladder, walks out across the dust leaving footprints, stands a while, and goes back up inside.
+- On 20 July 1969, Neil Armstrong became the first person to walk on the Moon, and he and Buzz Aldrin spent two and a half hours outside the Eagle.
+
+## 1.431.0: Gagarin, Tereshkova, Armstrong or Ride?
+
+- A new table, the famous astronauts board, stands west of the house, in the badlands.
+- Each day three cards come up about four famous astronauts: Yuri Gagarin, Valentina Tereshkova, Neil Armstrong and Sally Ride. Say which astronaut each card is about.
+- On the board, the one you are looking for comes to life: Vostok 1 goes once round the Earth, a skydiver floats down to the aeroclub’s field, an astronaut climbs down the Eagle’s ladder onto the Moon, and the shuttle’s robot arm lifts a satellite out of its bay.
+- After the three cards, there is a question a day about famous astronauts, and twelve facts for your notebook, under Space.
 
 ## 1.430.1: A ship’s bell for your home
 
