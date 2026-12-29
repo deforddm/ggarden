@@ -825,6 +825,7 @@
         if (items[i].id === 'seasonspic') HA.seasonsPicLive(c, items[i].x, items[i].y, t);   // v1.423.1: the season it is now, with its birds, sun, leaves or snow
         if (items[i].id === 'dotpic') HA.dotPicLive(c, items[i].x, items[i].y, t);   // v1.425.1: a little more painted each day, dot by dot
         if (items[i].id === 'namelights') HA.nameLightsLive(c, items[i].x, items[i].y, t);   // v1.427.1: her name, a letter at a time, each with its byte
+        if (items[i].id === 'shipbell') HA.shipBellLive(c, items[i].x, items[i].y, t);   // v1.430.1: it strikes the bells every half hour of the garden clock
       }
     },
 

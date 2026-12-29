@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.428 brought, as the game's What's new card said it at the time. From 1.428 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.429 brought, as the game's What's new card said it at the time. From 1.429 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.428.1: Geese over the garden
+
+- Twice a day, in the morning and after lunch, a V of seven Canada geese now flies over the garden when it is dry, going one way in the morning and back the other way in the afternoon.
+- Watch them go over to find out why geese fly in a V.
+
+## 1.428.0: Swan, goose, mallard or eider?
+
+- A new table, the water birds board, stands west of the house, in the badlands.
+- Each day three cards come up about four birds of the duck family: the mute swan, the Canada goose, the mallard and the common eider. Say which bird each card is about.
+- On the board, the one you are looking for comes to life: a tired cygnet climbs onto its parent’s back, Canada geese fly over in a V, a line of ducklings follows their mother across the pond, and eider ducklings bob along together with their mothers.
+- After the three cards, there is a question a day about water birds, and twelve facts for your notebook, under Kinds of animal.
 
 ## 1.427.1: Your name in lights
 

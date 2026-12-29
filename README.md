@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A ship's bell for your home (v1.430.1)** - after the famous ships board,
+  a brass ship's bell for her wall, in Things for 25 sparkles (`shipbell` in
+  `src/data/homedecor.js`), hung on a little wooden board, with a short bell
+  rope. It keeps ship's time by the garden clock
+  (`GG.HomeArt.shipBellAt(minutes)`): at every half hour it swings and
+  strikes a stroke for each half hour of the four-hour watch, from one bell
+  up to eight bells and round again, in pairs, with a little ring in the air
+  at each stroke; still for less motion. The board is painted once
+  (`ITEM.shipbell`) and the bell drawn live (`GG.HomeArt.shipBellLive`,
+  `src/render/homeart.js`), on her cottage wall (`src/game/house.js`) and in
+  Things. From Wikipedia on watchkeeping: bells were struck every half hour,
+  in a pattern of pairs for easier counting, with any odd bell at the end,
+  and a four-hour watch has eight bells, one for each half hour. What's new
+  now keeps only the names of 1.428.0 and 1.428.1 (their words are in
+  `HISTORY.md`). Test: `tests28780/shipbell.js` (outside the repo).
+
 * **Cutty Sark, Fram, Kon-Tiki or SS Great Britain? (v1.430)** - a famous
   ships board, four famous ships, `src/game/famships.js` (`GG.FamShips`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.430.0';
+  GG.VERSION = '1.430.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.430.1', title: 'A ship’s bell for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a brass ship’s bell for your wall, hung on a little wooden board, with a short bell rope.',
+        'It keeps ship’s time by the garden clock. Every half hour it swings and rings: one bell after the first half hour, two after the next, and so on, up to eight bells, then round again.',
+        'On a ship, a four-hour watch has eight bells, one for each half hour, and they are struck in pairs to make them easier to count.'
+      ]
+    },
     {
       v: '1.430.0', title: 'Cutty Sark, Fram, Kon-Tiki or SS Great Britain?',
       lines: [
@@ -58,24 +66,10 @@
         'On the board, the one you are looking for comes to life: the Wright Flyer lifts up off the sand, Concorde lowers its nose to land, the A380’s windows light up deck by deck, and Solar Impulse flies on through the day and the night.',
         'After the three cards, there is a question a day about famous aircraft, and twelve facts for your notebook, under Forces and magnets.'
       ]
-    },
-    {
-      v: '1.428.1', title: 'Geese over the garden',
-      lines: [
-        'Twice a day, in the morning and after lunch, a V of seven Canada geese now flies over the garden when it is dry, going one way in the morning and back the other way in the afternoon.',
-        'Watch them go over to find out why geese fly in a V.'
-      ]
-    },
-    {
-      v: '1.428.0', title: 'Swan, goose, mallard or eider?',
-      lines: [
-        'A new table, the water birds board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four birds of the duck family: the mute swan, the Canada goose, the mallard and the common eider. Say which bird each card is about.',
-        'On the board, the one you are looking for comes to life: a tired cygnet climbs onto its parent’s back, Canada geese fly over in a V, a line of ducklings follows their mother across the pond, and eider ducklings bob along together with their mothers.',
-        'After the three cards, there is a question a day about water birds, and twelve facts for your notebook, under Kinds of animal.'
-      ]
     }
   ].concat([
+    '1.428.1 Geese over the garden',
+    '1.428.0 Swan, goose, mallard or eider?',
     '1.427.1 Your name in lights',
     '1.427.0 Bit, byte, kilobyte or megabyte?',
     '1.426.1 A kite of your own',

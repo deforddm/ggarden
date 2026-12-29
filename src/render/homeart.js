@@ -5916,6 +5916,66 @@
     c.fillStyle = M.cloth; c.fillRect(x - 8, my + 4.4, 16, 1.6); c.fillRect(x - 8, my + 7, 16, 1.6);
     c.restore();
   };
+  /* v1.430.1: after the famous ships board, a ship's bell for her wall: a
+     brass bell hung on a little wooden board, with a short bell rope. It
+     keeps ship's time by the garden's clock: at every half hour it swings
+     and strikes, a stroke for each half hour of the four-hour watch, from
+     one bell up to eight bells, in pairs to make them easy to count, and
+     round again; still for less motion (Wikipedia, Watchkeeping: bells
+     would be struck every half-hour, in a pattern of pairs for easier
+     counting, with any odd bells at the end of the sequence; eight bells,
+     one for each half-hour of a four-hour watch). The board is painted
+     once (ITEM.shipbell); the bell is drawn live (A.shipBellLive). */
+  var SBL = { wood: '#8a5a34', woodD: '#5e3c22', brass: '#d4a640', brassD: '#9a7424', brassL: '#f4d27a', rope: '#e8dcc0', ropeD: '#c8b896',
+    gap: 0.9, pair: 3, ring: 0.8, by: -30 };
+  A.SHIPBELL = SBL;
+  /* at the garden clock's minutes m: how many bells this half hour (1 to 8),
+     which stroke is ringing now (0 to n - 1, or -1 between strokes), and how
+     far the bell has swung, from -1 to 1 */
+  A.shipBellAt = function (m, still) {
+    var u = +m; if (!isFinite(u)) u = 0;
+    u = ((u % 1440) + 1440) % 1440;
+    var k = Math.floor(u / 30), d = u - k * 30, n = ((k - 1) % 8 + 8) % 8 + 1, i, at = -1, sw = 0;
+    if (!still && !(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) {
+      for (i = 0; i < n; i++) {
+        var t0 = Math.floor(i / 2) * SBL.pair + (i % 2) * SBL.gap;
+        if (d >= t0 && d < t0 + SBL.ring) { at = i; sw = Math.sin((d - t0) / SBL.ring * Math.PI) * (i % 2 ? -1 : 1); }
+      }
+    }
+    return { n: n, at: at, swing: sw };
+  };
+  ITEM.shipbell = function (c, x, y) {
+    var S = SBL;
+    /* a rounded wooden board on the wall, and the little brass yoke on it
+       that the bell hangs from */
+    c.fillStyle = S.woodD; rr(c, x - 15, y - 44, 30, 40, 6);
+    c.fillStyle = S.wood; rr(c, x - 13, y - 42, 26, 36, 5);
+    c.fillStyle = S.woodD; c.fillRect(x - 10, y - 39, 20, 1); c.fillRect(x - 10, y - 10, 20, 1);
+    c.fillStyle = S.brassD; c.fillRect(x - 5, y - 40, 10, 3);
+    c.fillStyle = S.brass; c.fillRect(x - 4, y - 40, 8, 1.5);
+  };
+  A.shipBellLive = function (c, x, y, t, still) {
+    var S = SBL, T = GG.Time, m = T && typeof T.minutes === 'number' ? T.minutes : 0, B = A.shipBellAt(m, still), a = B.swing * 0.28;
+    var hx = x, hy = y - 37;
+    c.save(); c.translate(hx, hy); c.rotate(a);
+    /* the bell: its crown, its flared body and its rim */
+    c.fillStyle = S.brassD; c.fillRect(-2, 0, 4, 4);
+    c.fillStyle = S.brass; pen(c, -4.5, 4); c.quadraticCurveTo(-5.5, 12, -9, 19); c.lineTo(9, 19); c.quadraticCurveTo(5.5, 12, 4.5, 4); shut(c);
+    c.fillStyle = S.brassD; c.fillRect(-9.5, 18, 19, 2.4);
+    c.fillStyle = S.brassL; pen(c, -2.6, 6); c.quadraticCurveTo(-3.4, 12, -5.6, 17); c.lineTo(-3.8, 17); c.quadraticCurveTo(-2, 12, -1.4, 6); shut(c);
+    /* the clapper inside, and the short bell rope hanging from it */
+    c.strokeStyle = S.rope; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, 20); c.lineTo(0, 27); c.stroke();
+    c.fillStyle = S.ropeD; circ(c, 0, 27.5, 1.8);
+    c.fillStyle = S.brassD; circ(c, -a * 6, 18.6, 1.4);
+    c.restore();
+    /* a ring in the air, as each stroke is struck */
+    if (B.at >= 0 && Math.abs(B.swing) > 0.6) {
+      c.save(); c.strokeStyle = 'rgba(244,210,122,0.85)'; c.lineWidth = 1.2;
+      var sd = B.swing > 0 ? 1 : -1;
+      for (var r = 0; r < 2; r++) { c.beginPath(); c.arc(hx + sd * 12, hy + 14, 3 + r * 3, -0.7, 0.7); if (sd < 0) { c.beginPath(); c.arc(hx + sd * 12, hy + 14, 3 + r * 3, Math.PI - 0.7, Math.PI + 0.7); } c.stroke(); }
+      c.restore();
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6015,6 +6075,7 @@
     if (id === 'seasonspic') A.seasonsPicLive(c, x, y, t || 0, still);   // in Things, still, in the season it is now
     if (id === 'dotpic') A.dotPicLive(c, x, y, t || 0, still);   // in Things, all its dots painted
     if (id === 'namelights') A.nameLightsLive(c, x, y, t || 0, still);   // in Things, still, on her name's first letter
+    if (id === 'shipbell') A.shipBellLive(c, x, y, t || 0, still);   // in Things, still
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
