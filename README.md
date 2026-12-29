@@ -4921,6 +4921,28 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Which Platonic solid? (v1.434)** - a Platonic solids board,
+  `src/game/platonic.js` (`GG.Platonic`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `platonic`, ids `xo-`, the
+  361st spot, north-west of the house, in the tundra). Three cards for each
+  of four of the five Platonic solids: the tetrahedron (four triangles, the
+  fewest faces; its own partner; a pyramid on a triangle), the octahedron
+  (eight triangles, four at each corner; Plato's air; the cube's partner),
+  the dodecahedron (twelve pentagons; 20 corners, the most; Plato's shape
+  for arranging the constellations) and the icosahedron (twenty triangles,
+  the most faces; Plato's water; the grid some computer models of the air
+  put round the Earth). The cube is on the solid shapes board, faces, edges
+  and corners on the parts of a shape board and tilings on the moving shapes
+  board, so those are left out. The solids are worked out once, corner by
+  corner (`SOLID`: the tetrahedron, octahedron and icosahedron from their
+  corners, the dodecahedron as the icosahedron's partner), and drawn turned
+  and tipped in the light, with the faces turned away hidden (`solid`,
+  `wire`, `cubeWire`, `globe`). The board is four little windows, and the
+  card's one lights up in gold and its solid turns half a turn round
+  (`turning`, `tipping`). A question a day about the Platonic solids, and
+  twelve facts in the notebook, under Shapes and measures. From Wikipedia on
+  the Platonic solids. Test: `tests28920/platonic.js` (outside the repo).
+
 * **A sticky note board for your home (v1.433.1)** - after the invented
   materials board, a little cork board for her wall, in Things for 20
   sparkles (`noteboard` in `src/data/homedecor.js`). For each thing to do in

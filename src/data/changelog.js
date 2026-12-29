@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.433.1';
+  GG.VERSION = '1.434.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.434.0', title: 'Which Platonic solid?',
+      lines: [
+        'A new table, the Platonic solids board, stands north-west of the house, in the tundra.',
+        'Each day three cards come up about four of the Platonic solids: the tetrahedron, the octahedron, the dodecahedron and the icosahedron. Say which solid each card is about.',
+        'On the board, the one you are looking for turns slowly round in the light, so you can see all its faces: four, eight, twelve or twenty of them.',
+        'After the three cards, there is a question a day about the Platonic solids, and twelve facts for your notebook, under Shapes and measures.'
+      ]
+    },
     {
       v: '1.433.1', title: 'A sticky note board for your home',
       lines: [
