@@ -4680,6 +4680,81 @@
     });
     gstShapes(c, x, y, function () { c.fillStyle = 'rgba(' + S.core + ',' + (0.3 + 0.7 * L).toFixed(3) + ')'; c.fill(); });
   };
+  /* v1.403.1: after the famous caves board, an amethyst geode for her
+     cottage: half of a round rock on a little wooden stand, which turns
+     slowly round, showing its plain, rough outside and then its cut face:
+     a pale band of agate inside the rock, then a lining of purple
+     crystals pointing in to a dark hollow in the middle, with sparkles
+     on the crystals as they catch the light (Wikipedia, Geode: geodes are
+     hollow, roughly round rocks in which masses of mineral matter, which
+     may include crystals, are kept; they can form in gas bubbles in
+     igneous rocks, or in rounded holes in sedimentary rocks, as
+     mineral-rich water slowly leaves crystals in the hole; many hold
+     banded agate; their quartz may be colourless, white or purple, as
+     amethyst; the word comes from the Ancient Greek for earthlike). The
+     stand is painted once (ITEM.geode); the half-rock is drawn live
+     (A.geodeLive), at the angle A.geodeAt gives: its flat face is an
+     ellipse that narrows as it turns away, and its round back is half a
+     circle on the far side. */
+  var GEO = { R: 15, cy: -22, turn: 16, rind: '#8a7c6c', rindD: '#6a5e52', rindL: '#a89a88', agate: '#dde2ec', agateD: '#b8c0d0',
+    amL: '#c8a0e8', am: '#9a64c8', amD: '#6a3a98', hole: '#2e1a40', wood: '#a8784a', woodD: '#7a5432', crystals: 14 };
+  A.GEODE = GEO;
+  /* how far round it has turned at time t: its angle, cos (above 0 when its cut face looks out at her) and which side its round back bulges to */
+  A.geodeAt = function (t) {
+    var S = GEO, u = (+t || 0) / S.turn; if (!isFinite(u)) u = 0;
+    var a = (((u % 1) + 1) % 1) * TAU, cs = Math.cos(a), sn = Math.sin(a);
+    return { a: a, s: cs, face: cs > 0, dir: sn > 0 ? -1 : 1, sparkle: cs > 0 ? cs : 0 };
+  };
+  ITEM.geode = function (c, x, y) {
+    var S = GEO;
+    shadow(c, x, y, 16, 4);
+    c.fillStyle = S.woodD; ell(c, x, y - 2, 14, 4);
+    c.fillStyle = S.wood; ell(c, x, y - 3, 13, 3.4);
+    rect(c, S.woodD, x - 2, y - 7, 4, 4);
+  };
+  A.geodeLive = function (c, x, y, t) {
+    var S = GEO, W = A.geodeAt(t), R = S.R, cx = x, cy = y + S.cy, sx = Math.max(0.04, Math.abs(W.s)), i;
+    /* the round back: half a circle on the side it bulges to, and the face's own outline, in rough rock */
+    c.save(); c.beginPath(); c.rect(W.dir > 0 ? cx : cx - R - 1, cy - R - 1, R + 1, 2 * R + 2); c.clip();
+    c.fillStyle = S.rindD; circ(c, cx, cy, R);
+    c.fillStyle = S.rind; circ(c, cx + W.dir * R * 0.08, cy - R * 0.06, R * 0.9);
+    c.restore();
+    c.save(); c.translate(cx, cy); c.scale(sx, 1);
+    c.fillStyle = S.rindD; circ(c, 0, 0, R);
+    if (W.face) {
+      c.fillStyle = S.rind; circ(c, 0, 0, R * 0.98);
+      c.fillStyle = S.agateD; circ(c, 0, 0, R * 0.82); c.fillStyle = S.agate; circ(c, 0, 0, R * 0.76);
+      c.fillStyle = S.amD; circ(c, 0, 0, R * 0.66);
+      /* the crystals, pointing in towards the hollow */
+      var tip = []; for (i = 0; i < S.crystals; i++) tip.push(R * (0.27 + 0.05 * ((i * 7) % 4)));
+      for (i = 0; i < S.crystals; i++) {
+        var an = i * TAU / S.crystals, ca = Math.cos(an), sa = Math.sin(an), w2 = 0.24;
+        c.fillStyle = i % 2 ? S.am : S.amL;
+        c.beginPath(); c.moveTo(Math.cos(an - w2) * R * 0.66, Math.sin(an - w2) * R * 0.66); c.lineTo(ca * tip[i], sa * tip[i]); c.lineTo(Math.cos(an + w2) * R * 0.66, Math.sin(an + w2) * R * 0.66); c.closePath(); c.fill();
+      }
+      /* the hollow in the middle, its edge as uneven as the crystal tips */
+      c.fillStyle = S.hole; c.beginPath();
+      for (i = 0; i < S.crystals; i++) { var am = (i + 0.5) * TAU / S.crystals, rh = Math.min(tip[i], tip[(i + 1) % S.crystals]) * 0.86; if (i) c.lineTo(Math.cos(am) * rh, Math.sin(am) * rh); else c.moveTo(Math.cos(am) * rh, Math.sin(am) * rh); c.lineTo(Math.cos((i + 1) * TAU / S.crystals) * tip[(i + 1) % S.crystals] * 0.97, Math.sin((i + 1) * TAU / S.crystals) * tip[(i + 1) % S.crystals] * 0.97); }
+      c.closePath(); c.fill();
+    } else {
+      c.fillStyle = S.rind; circ(c, 0, 0, R * 0.96);
+      c.fillStyle = S.rindL; circ(c, -R * 0.3, -R * 0.35, R * 0.2); circ(c, R * 0.25, R * 0.3, R * 0.16); c.fillStyle = S.rindD; circ(c, R * 0.35, -R * 0.2, R * 0.14); circ(c, -R * 0.2, R * 0.42, R * 0.12);
+    }
+    c.restore();
+    /* sparkles on the crystals while its face looks out, twinkling one after another */
+    if (W.sparkle > 0.3) {
+      for (i = 0; i < 4; i++) {
+        var k = (i * 4 + 1) % S.crystals, an2 = k * TAU / S.crystals, tw = 0.5 + 0.5 * Math.sin((+t || 0) * 5 + i * 1.7);
+        var a2 = (W.sparkle - 0.3) / 0.7 * tw; if (!(a2 > 0.05)) continue;
+        var px = cx + Math.cos(an2) * R * 0.5 * sx, py = cy + Math.sin(an2) * R * 0.5, r2 = 1.6 * tw + 0.6;
+        c.fillStyle = 'rgba(255,255,255,' + a2.toFixed(3) + ')';
+        c.beginPath(); c.moveTo(px, py - r2 * 1.8); c.lineTo(px + r2 * 0.4, py); c.lineTo(px, py + r2 * 1.8); c.lineTo(px - r2 * 0.4, py); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(px - r2 * 1.8, py); c.lineTo(px, py - r2 * 0.4); c.lineTo(px + r2 * 1.8, py); c.lineTo(px, py + r2 * 0.4); c.closePath(); c.fill();
+      }
+    }
+    /* the front lip of the stand's cradle, in front of the rock */
+    c.fillStyle = S.wood; c.beginPath(); c.ellipse(cx, cy + R - 2, 7, 3, 0, 0, Math.PI); c.fill();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4764,6 +4839,7 @@
     if (id === 'carousel') A.carouselLive(c, x, y, t || 0);
     if (id === 'recordplayer') A.recordPlayerLive(c, x, y, t || 0);
     if (id === 'wavebottle') A.waveBottleLive(c, x, y, t || 0);
+    if (id === 'geode') A.geodeLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };

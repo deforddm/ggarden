@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.403.0';
+  GG.VERSION = '1.403.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.403.1', title: 'An amethyst geode for your home',
+      lines: [
+        'Decorate my home has an amethyst geode in Things, for 25 sparkles. It turns slowly on its little stand: rough rock on the outside, and inside, a hollow lined with sparkling purple crystals.',
+        'A geode is a hollow, roughly round rock with crystals inside. It can start as a gas bubble in rock that was once melted, and mineral-rich water slowly leaves crystals in the hole. Many have a band of agate too.',
+        'Purple quartz is called amethyst. The word geode comes from an Ancient Greek word meaning earthlike.'
+      ]
+    },
     {
       v: '1.403.0', title: 'Mammoth, Son Doong, Lascaux or Eisriesenwelt?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: the planets go round the Sun in the middle, a planet goes round an ellipse and speeds up near the Sun, a telescope finds a new blue-green planet among the stars, and a star brightens and fades while its brightness is drawn as a wave.',
         'After the three cards, there is a question a day about astronomers, and twelve facts for your notebook, under Space.'
       ]
-    },
-    {
-      v: '1.401.1', title: 'A drawing pantograph for your home',
-      lines: [
-        'Decorate my home has a drawing pantograph in Things, for 25 sparkles. It hangs on the wall, and its pointer traces a little star, heart, house or flower while its pencil draws the same shape twice the size.',
-        'A pantograph is four bars joined in a parallelogram and pinned at one corner. The pencil always stays twice as far from the pin as the pointer, in the same direction, so every line it draws is twice as long.',
-        'In 1603 Christoph Scheiner used a pantograph to copy diagrams and make them bigger or smaller. Its name comes from Greek words meaning “all” and “to write”.'
-      ]
-    },
-    {
-      v: '1.401.0', title: 'Ruler, protractor, compasses or set square?',
-      lines: [
-        'A new table, the drawing tools board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like a tool that folds up, one that lies on top of maps or one with a spike and a pencil. Say which tool it is about: a ruler, a protractor, a pair of compasses or a set square.',
-        'On the board, the one you are looking for comes to life: a pencil draws a straight line along a ruler, a protractor measures an angle, a pair of compasses draws a circle, and a pencil draws a line straight up along a set square.',
-        'After the three cards, there is a question a day about drawing tools, and twelve facts for your notebook, under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.401.1 A drawing pantograph for your home',
+    '1.401.0 Ruler, protractor, compasses or set square?',
     '1.400.1 A wave bottle for your home',
     '1.400.0 Gulf Stream, Kuroshio, Humboldt or Circumpolar?',
     '1.399.1 A record player for your home',

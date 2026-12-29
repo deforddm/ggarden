@@ -333,7 +333,9 @@
       /* v1.401.1: after the drawing tools board, a drawing pantograph for the wall whose pencil draws each shape twice the size */
       { id: 'pantograph', name: 'Drawing pantograph', price: 25, wall: 1, fw: 44, ht: 46, fresh: 1 },
       /* v1.402.1: after the astronomers board, glow-in-the-dark stars for the wall, which glow green at night and fade slowly till morning */
-      { id: 'glowstars', name: 'Glow-in-the-dark stars', price: 25, wall: 1, fw: 48, ht: 42, fresh: 1 }
+      { id: 'glowstars', name: 'Glow-in-the-dark stars', price: 25, wall: 1, fw: 48, ht: 42, fresh: 1 },
+      /* v1.403.1: after the famous caves board, an amethyst geode on a little stand, which turns to show its rough outside and its crystal-lined hollow */
+      { id: 'geode', name: 'Amethyst geode', price: 25, fw: 36, fd: 14, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

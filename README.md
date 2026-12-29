@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **An amethyst geode for your home (v1.403.1)** - after the famous caves
+  board, an amethyst geode in Things (`geode`, for the floor): half of a
+  round rock on a little wooden stand, which turns slowly round, once
+  every 16 seconds, showing its rough outside and then its cut face: a
+  pale band of agate, then purple crystals pointing in to a dark, uneven
+  hollow, with sparkles twinkling on them while the face looks out. Its
+  flat face is drawn as an ellipse that narrows as it turns away, and its
+  round back as half a circle on the far side (`A.geodeAt(t)`). The stand
+  is painted once (`ITEM.geode` in `src/render/homeart.js`); the half-rock
+  is drawn live (`GG.HomeArt.geodeLive`). From Wikipedia on geodes
+  (hollow, roughly round rocks in which masses of mineral matter, which
+  may include crystals, are kept; they can form in gas bubbles in igneous
+  rocks, as mineral-rich water slowly leaves crystals in the hole; many
+  hold banded agate; their quartz may be purple, as amethyst; the word
+  comes from the Ancient Greek for earthlike). What's new keeps only the
+  names of 1.401.0 and 1.401.1 (their lines are in `HISTORY.md`). Test:
+  `tests27680/geode.js` (outside the repo).
 * **Mammoth, Son Doong, Lascaux or Eisriesenwelt? (v1.403)** - a famous
   caves board, four of the most famous caves in the world,
   `src/game/famouscaves.js` (`GG.FamousCaves`, on `GG.pickTable` with its

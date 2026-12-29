@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.401 brought, as the game's What's new card said it at the time. From 1.401 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.402 brought, as the game's What's new card said it at the time. From 1.402 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.401.1: A drawing pantograph for your home
+
+- Decorate my home has a drawing pantograph in Things, for 25 sparkles. It hangs on the wall, and its pointer traces a little star, heart, house or flower while its pencil draws the same shape twice the size.
+- A pantograph is four bars joined in a parallelogram and pinned at one corner. The pencil always stays twice as far from the pin as the pointer, in the same direction, so every line it draws is twice as long.
+- In 1603 Christoph Scheiner used a pantograph to copy diagrams and make them bigger or smaller. Its name comes from Greek words meaning “all” and “to write”.
+
+## 1.401.0: Ruler, protractor, compasses or set square?
+
+- A new table, the drawing tools board, stands west of the house, in the badlands.
+- Each day three cards come up, like a tool that folds up, one that lies on top of maps or one with a spike and a pencil. Say which tool it is about: a ruler, a protractor, a pair of compasses or a set square.
+- On the board, the one you are looking for comes to life: a pencil draws a straight line along a ruler, a protractor measures an angle, a pair of compasses draws a circle, and a pencil draws a line straight up along a set square.
+- After the three cards, there is a question a day about drawing tools, and twelve facts for your notebook, under Shapes and measures.
 
 ## 1.400.1: A wave bottle for your home
 
