@@ -4921,6 +4921,45 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Copernicus, Kepler, Herschel or Leavitt? (v1.402)** - an astronomers
+  board, four people who worked out how the sky works,
+  `src/game/astronomers.js` (`GG.Astronomers`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `astronomers`, ids
+  `vg-`), at the 329th table slot, on the rules of all 14, west of the
+  house at -3600,400 in the badlands, about 3,620 px away. Three cards for
+  each of four: Nicolaus Copernicus (born in 1473 in Thorn, in the Kingdom
+  of Poland; he put the Sun in the middle, with the Earth and the other
+  planets going round it, and said the Earth turns on its axis once a day;
+  his book On the Revolutions of the Heavenly Spheres came out in 1543;
+  element 112, copernicium, was named after him on his birthday in 2010),
+  Johannes Kepler (born in 1571 in Weil der Stadt; each planet moves in an
+  ellipse with the Sun at one focus, sweeping out equal areas in equal
+  times; in 1611 he first described the six-sided shape of snowflakes; his
+  story Somnium, The Dream, tells of a trip to the Moon; a space telescope
+  named after him went up in 2009), William Herschel (born in Hanover in
+  1738; a musician who wrote 24 symphonies; on 13 March 1781, at his house
+  in Bath, he found Uranus, which he first thought a comet; he made more
+  than 400 mirrors for telescopes) and Henrietta Swan Leavitt (born in
+  1868 in Lancaster, Massachusetts; one of the computers at Harvard
+  College Observatory; she found 1,777 variable stars, and that the
+  brighter a Cepheid is the longer it takes to brighten and fade, which
+  let astronomers measure the distance to other galaxies; Edwin Hubble
+  used it). The pictures share a night sky, the Sun, the Earth, planets,
+  stars, a snowflake, a galaxy and a telescope (`sky`, `sun`, `earth`,
+  `planet`, `twinkle`, `snowflake`, `galaxy`, `telescope`). The board is
+  four little windows, and the card's one lights up in gold and comes to
+  life (`GG.Astronomers.beat(t)`, `GG.Astronomers.swell(t)`): the planets
+  go round the Sun in the middle; a planet goes round an ellipse, its
+  place worked out from Kepler's own equation
+  (`GG.Astronomers.keplerAt(t)`), so it speeds up near the Sun, with the
+  area it sweeps out in gold; a telescope finds a new blue-green planet
+  among the stars; and a star brightens quickly and fades slowly while its
+  brightness is drawn as a wave (`GG.Astronomers.cepheid(t)`). Eight
+  questions, one a day, and twelve facts in the notebook under Space.
+  Facts from Wikipedia on Nicolaus Copernicus, copernicium, Johannes
+  Kepler, Somnium (novel), the Kepler space telescope, William Herschel
+  and Henrietta Swan Leavitt. Test: `tests27620/astronomers.js` (outside
+  the repo).
 * **A drawing pantograph for your home (v1.401.1)** - after the drawing
   tools board, a drawing pantograph in Things (`pantograph`, for the
   wall): a little drawing board with four wooden bars joined in a

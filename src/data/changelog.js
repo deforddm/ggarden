@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.401.1';
+  GG.VERSION = '1.402.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.402.0', title: 'Copernicus, Kepler, Herschel or Leavitt?',
+      lines: [
+        'A new table, the astronomers board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like a book from 1543, a story about a trip to the Moon or a photograph of the sky covered in stars. Say which astronomer it is about: Nicolaus Copernicus, Johannes Kepler, William Herschel or Henrietta Leavitt.',
+        'On the board, the one you are looking for comes to life: the planets go round the Sun in the middle, a planet goes round an ellipse and speeds up near the Sun, a telescope finds a new blue-green planet among the stars, and a star brightens and fades while its brightness is drawn as a wave.',
+        'After the three cards, there is a question a day about astronomers, and twelve facts for your notebook, under Space.'
+      ]
+    },
     {
       v: '1.401.1', title: 'A drawing pantograph for your home',
       lines: [
