@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.430.1';
+  GG.VERSION = '1.431.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.431.0', title: 'Gagarin, Tereshkova, Armstrong or Ride?',
+      lines: [
+        'A new table, the famous astronauts board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four famous astronauts: Yuri Gagarin, Valentina Tereshkova, Neil Armstrong and Sally Ride. Say which astronaut each card is about.',
+        'On the board, the one you are looking for comes to life: Vostok 1 goes once round the Earth, a skydiver floats down to the aeroclub’s field, an astronaut climbs down the Eagle’s ladder onto the Moon, and the shuttle’s robot arm lifts a satellite out of its bay.',
+        'After the three cards, there is a question a day about famous astronauts, and twelve facts for your notebook, under Space.'
+      ]
+    },
     {
       v: '1.430.1', title: 'A ship’s bell for your home',
       lines: [

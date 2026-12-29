@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Gagarin, Tereshkova, Armstrong or Ride? (v1.431)** - a famous astronauts
+  board, four people who flew into space, `src/game/astronauts.js`
+  (`GG.Astronauts`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `astronauts`, ids `xi-`, the 358th spot, west of
+  the house, in the badlands). Three cards for each of four: Yuri Gagarin
+  (in 1961 the first person in space, once round the Earth; "Poyekhali!",
+  Let's go!; down by parachute, apart from his capsule), Valentina
+  Tereshkova (48 times round the Earth in June 1963; still the only woman to
+  fly into space solo; a textile factory worker and a skydiver first), Neil
+  Armstrong (one small step onto the Moon in 1969; two and a half hours
+  outside the Eagle with Buzz Aldrin; a World Scout Badge to the Moon and
+  back) and Sally Ride (in 1983 the youngest American astronaut to fly in
+  space, at 32; the shuttle's robot arm moved into a 7, as on the mission's
+  badge; six books on space for children). The famous spacecraft board has
+  Sputnik, Voyager, Hubble and the Space Station, and the Moon board names
+  Apollo 11's landing place, so those are left out. There are no rockets
+  with flames in the pictures. The pictures share the Earth, Vostok, the
+  astronaut, the parachute, the lunar module, the shuttle and its robot arm
+  (`earth`, `vostok`, `astronaut`, `parachute`, `lander`, `shuttle`,
+  `robotArm`). The board is four little windows, and the card's one lights
+  up in gold and comes to life: Vostok 1 goes once round the Earth
+  (`orbiting`), a skydiver drops from a little plane and floats down under
+  her parachute (`floating`), an astronaut climbs down the Eagle's ladder
+  and steps out onto the Moon (`stepping`), and the robot arm lifts a
+  satellite out of the shuttle's bay and lets it go (`reaching`). A question
+  a day about famous astronauts, and twelve facts in the notebook, under
+  Space. From Wikipedia on Yuri Gagarin and Vostok 1, Valentina Tereshkova,
+  Neil Armstrong and Sally Ride. Test: `tests28800/astronauts.js` (outside
+  the repo).
+
 * **A ship's bell for your home (v1.430.1)** - after the famous ships board,
   a brass ship's bell for her wall, in Things for 25 sparkles (`shipbell` in
   `src/data/homedecor.js`), hung on a little wooden board, with a short bell
