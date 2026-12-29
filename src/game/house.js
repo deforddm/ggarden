@@ -808,6 +808,7 @@
       if (e.id === 'walkspring') GG.HomeArt.walkSpringLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.394.1: its spring walks down the steps, end over end
       if (e.id === 'windhog') GG.HomeArt.windHogLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.395.1: it walks across its mat, rolls into a ball and rolls back
       if (e.id === 'carousel') GG.HomeArt.carouselLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.396.1: its horses go round, rising and falling as they go
+      if (e.id === 'recordplayer') GG.HomeArt.recordPlayerLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.399.1: its record turns and its arm plays it from the outside edge in
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;
         GG.HomeArt.sensorLampStep(SL, GG.Time.isDark(), near, SL.t === null ? 0 : t - SL.t); SL.t = t;

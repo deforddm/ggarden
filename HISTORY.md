@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.397 brought, as the game's What's new card said it at the time. From 1.397 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.398 brought, as the game's What's new card said it at the time. From 1.398 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.397.1: A sliding picture puzzle for your home
+
+- In Decorate my home, under Things, there is a sliding picture puzzle for your wall: fifteen square tiles in a wooden frame, with one space left empty.
+- Its tiles slide into the space one at a time, until the picture of a sunny garden comes right. Then the tiles are mixed up again, ready to start over.
+- A sliding puzzle like this, the 15 puzzle, became a craze in the United States in 1880. Its tiles were numbered from 1 to 15, and half of all the ways of setting them out can never be solved.
+
+## 1.397.0: Magic square, sudoku, tangram or jigsaw?
+
+- A new table, the puzzles board, stands west of the house, in the badlands.
+- Each day three cards come up, like a pattern on a turtle’s shell, a puzzle first printed as Number Place or maps cut up country by country. Say which of four kinds of puzzle it is about.
+- Then that one comes to life in one of four windows, from the lines of a magic square adding up to 15 to the last piece of a jigsaw dropping in. And there is a question about puzzles, each day.
 
 ## 1.396.1: A toy carousel for your home
 

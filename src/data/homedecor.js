@@ -325,7 +325,9 @@
       /* v1.396.1: after the horse family board, a toy carousel whose horses go round, rising and falling as if galloping */
       { id: 'carousel', name: 'Toy carousel', price: 25, fw: 50, fd: 16, ht: 54, fresh: 1 },
       /* v1.397.1: after the puzzles board, a sliding picture puzzle for the wall whose tiles slide until the picture comes right */
-      { id: 'slidepuzzle', name: 'Sliding picture puzzle', price: 25, wall: 1, fw: 40, ht: 50, fresh: 1 }
+      { id: 'slidepuzzle', name: 'Sliding picture puzzle', price: 25, wall: 1, fw: 40, ht: 50, fresh: 1 },
+      /* v1.399.1: after the electric music board, a record player whose record turns while its arm plays it from the outside edge in */
+      { id: 'recordplayer', name: 'Record player', price: 25, fw: 54, fd: 16, ht: 44, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

@@ -4290,6 +4290,156 @@
     c.restore();
   };
 
+  /* v1.399.1: after the electric music board, a record player for her
+     cottage: a wooden box with a speaker in front, its record turning
+     clockwise at 33 and a third turns a minute; its arm lifts, swings over
+     to the outside edge and goes down, plays its way in towards the middle
+     while little notes float up above it, then lifts and swings
+     back to its rest, and the record slows to a stop (Wikipedia,
+     Phonograph: invented in 1877 by Thomas Edison; a playback stylus
+     traces the groove and is vibrated by it; Emile Berliner moved from
+     cylinders to flat discs in the 1890s; Phonograph record: 12 inch discs
+     played at 33 and a third rpm, 7 inch ones at 45; the groove usually
+     starts near the outside edge and ends near the centre; Columbia showed
+     the LP on 21 June 1948, and RCA Victor sold the first 45 in February
+     1949). The box, platter and record are painted once
+     (ITEM.recordplayer); the label, the arm and the notes are drawn live
+     (A.recordPlayerLive), from where they are at each moment
+     (A.recordPlayerAt). */
+  var RPL = { half: 22, front: 13, feet: 2, dx: 5, dy: 10, px: -1, py: -20, k: 0.32, plat: 14.5, rec: 13.5, label: 4.5,
+    outer: 13, inner: 5.2, pivot: [20, -9.4], arm: 21, rest: 65, rpm: 100 / 3, lift: 2.2,
+    up: [1.6, 2.6], raise1: [1.6, 2], over: [2, 3], lower1: [3, 3.4], play: [3.4, 17.4],
+    raise2: [17.4, 17.8], back: [17.8, 18.8], lower2: [18.8, 19.2], down: [17.8, 19.2], round: 20.5,
+    note: 1.2, rise: 2.4, high: 13,
+    wood: '#b0703e', woodD: '#7e4a26', woodL: '#c8885a', deck: '#e2d4b8', deckD: '#c4b496',
+    platC: '#9aa0aa', platL: '#c8ccd4', disc: '#26222a', groove: '#3c3644', shine: 'rgba(255,255,255,0.16)',
+    lab1: '#e8566a', lab2: '#f8e2a8', armC: '#dde0e8', armD: '#6a6e78', grille: '#4a3424', knob: '#e2b040',
+    notes: ['#8a6ad8', '#4aa0e0', '#e8566a'] };
+  A.RECORDPLAYER = RPL;
+  A.recordPlayerRound = function () { return RPL.round; };
+  function rplClamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function rplEase(v) { v = rplClamp(v); return v * v * (3 - 2 * v); }
+  /* how many turns the record has made by time u into a round, from standing still */
+  function rplTurns(u) {
+    var S = RPL, w = S.rpm / 60, a = S.up[0], b = S.up[1], c = S.down[0], e = S.down[1], n = 0;
+    if (u <= a) return 0;
+    n += w * (Math.min(u, b) - a) * (Math.min(u, b) - a) / (2 * (b - a));
+    if (u <= b) return n;
+    n += w * (Math.min(u, c) - b);
+    if (u <= c) return n;
+    var s = Math.min(u, e) - c;
+    n += w * (s - s * s / (2 * (e - c)));
+    return n;
+  }
+  /* the arm's angle (degrees, swung away from the line to the middle) that puts its stylus r from the middle */
+  function rplPhi(r) {
+    var S = RPL, P = S.pivot, d2 = P[0] * P[0] + P[1] * P[1], L = S.arm, cosA = (r * r - d2 - L * L) / (2 * L * Math.sqrt(d2));
+    return 180 - Math.acos(Math.max(-1, Math.min(1, cosA))) * 180 / Math.PI;
+  }
+  /* where the stylus is, seen from above, from the middle of the record, with the arm swung phi degrees */
+  function rplStylus(phi) {
+    var S = RPL, P = S.pivot, d = Math.sqrt(P[0] * P[0] + P[1] * P[1]), ux = -P[0] / d, uy = -P[1] / d, a = -phi * Math.PI / 180,
+      vx = ux * Math.cos(a) - uy * Math.sin(a), vy = ux * Math.sin(a) + uy * Math.cos(a);
+    return { X: P[0] + S.arm * vx, Y: P[1] + S.arm * vy };
+  }
+  /* where things are at time t: turns (how far the record has turned, counting on from round to round),
+     rpm (how fast it turns now), phi (the arm's swing), lift (0 down, 1 lifted), r (the stylus's distance
+     from the middle), on (the stylus is down on the record), playing, and the notes floating up */
+  A.recordPlayerAt = function (t) {
+    var S = RPL, tt = +t || 0;
+    if (!isFinite(tt) || tt < 0) tt = 0;
+    var n = Math.floor(tt / S.round), u = tt - n * S.round;
+    if (u < 0) u = 0;
+    if (u >= S.round) u = S.round - 1e-9;
+    var turns = n * rplTurns(S.round) + rplTurns(u), w = S.rpm, rpm = 0;
+    if (u >= S.up[0] && u < S.up[1]) rpm = w * (u - S.up[0]) / (S.up[1] - S.up[0]);
+    else if (u >= S.up[1] && u < S.down[0]) rpm = w;
+    else if (u >= S.down[0] && u < S.down[1]) rpm = w * (1 - (u - S.down[0]) / (S.down[1] - S.down[0]));
+    var phiOut = rplPhi(S.outer), phiIn = rplPhi(S.inner), phi = S.rest, lift = 0, r;
+    if (u < S.raise1[0]) { phi = S.rest; lift = 0; }
+    else if (u < S.raise1[1]) { phi = S.rest; lift = rplEase((u - S.raise1[0]) / (S.raise1[1] - S.raise1[0])); }
+    else if (u < S.over[1]) { phi = S.rest + (phiOut - S.rest) * rplEase((u - S.over[0]) / (S.over[1] - S.over[0])); lift = 1; }
+    else if (u < S.lower1[1]) { phi = phiOut; lift = 1 - rplEase((u - S.lower1[0]) / (S.lower1[1] - S.lower1[0])); }
+    else if (u < S.play[1]) { r = S.outer + (S.inner - S.outer) * (u - S.play[0]) / (S.play[1] - S.play[0]); phi = rplPhi(r); lift = 0; }
+    else if (u < S.raise2[1]) { phi = phiIn; lift = rplEase((u - S.raise2[0]) / (S.raise2[1] - S.raise2[0])); }
+    else if (u < S.back[1]) { phi = phiIn + (S.rest - phiIn) * rplEase((u - S.back[0]) / (S.back[1] - S.back[0])); lift = 1; }
+    else if (u < S.lower2[1]) { phi = S.rest; lift = 1 - rplEase((u - S.lower2[0]) / (S.lower2[1] - S.lower2[0])); }
+    var st = rplStylus(phi), rr0 = Math.sqrt(st.X * st.X + st.Y * st.Y), playing = u >= S.play[0] && u < S.play[1];
+    var notes = [];
+    for (var k = 0; k * S.note < S.play[1] - S.play[0]; k++) {
+      var b = S.play[0] + k * S.note, age = u - b;
+      if (age < 0 || age > S.rise) continue;
+      var f = age / S.rise;
+      notes.push({ x: -12 + (k % 3) * 3.5 + 2.2 * Math.sin(f * Math.PI * 2 + k), y: -25 - f * S.high, alpha: f < 0.2 ? f / 0.2 : 1 - (f - 0.2) / 0.8, kind: k % 3 });
+    }
+    return { turns: turns, rpm: rpm, phi: phi, lift: lift, r: rr0, X: st.X, Y: st.Y, on: lift < 1e-6 && rr0 <= S.rec, playing: playing, notes: notes };
+  };
+  ITEM.recordplayer = function (c, x, y) {
+    var S = RPL, h = S.half, ft = y - S.feet, tp = ft - S.front, cx = x + S.px, cy = y + S.py, k = S.k;
+    shadow(c, x + 1, y + 0.5, h + 3, 3.5);
+    rect(c, S.woodD, x - h + 2, ft, 4, S.feet); rect(c, S.woodD, x + h - 6, ft, 4, S.feet);
+    /* the deck on top, and the box's right side */
+    c.fillStyle = S.deck; c.beginPath(); c.moveTo(x - h, tp); c.lineTo(x - h + S.dx, tp - S.dy); c.lineTo(x + h + S.dx, tp - S.dy); c.lineTo(x + h, tp); c.closePath(); c.fill();
+    nib(c, S.deckD, 0.8); c.beginPath(); c.moveTo(x - h, tp); c.lineTo(x - h + S.dx, tp - S.dy); c.lineTo(x + h + S.dx, tp - S.dy); c.stroke();
+    c.fillStyle = S.woodD; c.beginPath(); c.moveTo(x + h, tp); c.lineTo(x + h + S.dx, tp - S.dy); c.lineTo(x + h + S.dx, ft - S.dy); c.lineTo(x + h, ft); c.closePath(); c.fill();
+    rect(c, S.wood, x - h, tp, 2 * h, S.front);
+    rect(c, S.woodL, x - h, tp, 2 * h, 1.2);
+    /* the speaker grille on the front, and a knob */
+    c.fillStyle = S.grille; GG.roundRect(c, x - h + 3, tp + 2.5, 20, S.front - 5, 2); c.fill();
+    c.fillStyle = '#6a4a34';
+    for (var gy = 0; gy < 3; gy++) for (var gx = 0; gx < 7; gx++) circ(c, x - h + 5.6 + gx * 2.5, tp + 4.6 + gy * 2.4, 0.6);
+    c.fillStyle = S.woodD; circ(c, x + 12, tp + S.front / 2, 2.8);
+    c.fillStyle = S.knob; circ(c, x + 12, tp + S.front / 2, 2.1);
+    nib(c, S.woodD, 0.7); sline(c, x + 12, tp + S.front / 2, x + 12, tp + S.front / 2 - 1.8);
+    /* the platter, and the record on it, its grooves going round and round */
+    c.fillStyle = S.platC; ell(c, cx, cy + 0.9, S.plat, S.plat * k);
+    c.fillStyle = S.platL; ell(c, cx, cy, S.plat, S.plat * k);
+    c.fillStyle = S.disc; ell(c, cx, cy - 0.3, S.rec, S.rec * k);
+    nib(c, S.groove, 0.35);
+    for (var r = S.inner - 0.2; r < S.rec - 0.4; r += 0.9) { c.beginPath(); c.ellipse(cx, cy - 0.3, r, r * k, 0, 0, TAU); c.stroke(); }
+    nib(c, S.shine, 1.4);
+    c.beginPath(); c.ellipse(cx, cy - 0.3, S.rec * 0.75, S.rec * 0.75 * k, 0, Math.PI * 1.05, Math.PI * 1.35); c.stroke();
+    c.beginPath(); c.ellipse(cx, cy - 0.3, S.rec * 0.75, S.rec * 0.75 * k, 0, Math.PI * 0.05, Math.PI * 0.35); c.stroke();
+    /* the arm's rest post and its pivot's base */
+    var rs = rplStylus(S.rest), rx = cx + rs.X, ry = cy + rs.Y * k;
+    rect(c, S.armD, rx - 0.7, ry - 1.6, 1.4, 1.8);
+    c.fillStyle = S.armD; ell(c, cx + S.pivot[0], cy + S.pivot[1] * k + 0.6, 2.8, 1.2);
+  };
+  A.recordPlayerLive = function (c, x, y, t) {
+    var S = RPL, W = A.recordPlayerAt(t), cx = x + S.px, cy = y + S.py - 0.3, k = S.k;
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    /* the label in the middle, in two colours, turning with the record, and the spindle */
+    var a = (W.turns - Math.floor(W.turns)) * TAU, L = S.label;
+    c.fillStyle = S.lab2; ell(c, cx, cy, L, L * k);
+    c.fillStyle = S.lab1; c.beginPath();
+    for (var i = 0; i <= 16; i++) { var b = a + Math.PI * i / 16; c[i ? 'lineTo' : 'moveTo'](cx + L * Math.cos(b), cy + L * k * Math.sin(b)); }
+    c.closePath(); c.fill();
+    c.fillStyle = '#ffffff'; circ(c, cx + L * 0.62 * Math.cos(a + Math.PI * 1.5), cy + L * 0.62 * k * Math.sin(a + Math.PI * 1.5), 0.55);
+    c.fillStyle = S.armD; circ(c, cx, cy - 0.4, 0.7);
+    /* the arm, from its pivot to the stylus, lifted a little when it moves */
+    var px = cx + S.pivot[0], py = cy + S.pivot[1] * k, up = W.lift * S.lift, sx = cx + W.X, sy = cy + W.Y * k;
+    var dx = sx - px, dy = sy - py, dl = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / dl, uy = dy / dl;
+    if (up > 0.05) { nib(c, 'rgba(0,0,0,0.18)', 1.2); sline(c, px, py, sx, sy); }
+    c.fillStyle = S.armD; ell(c, px - ux * 3.4, py - uy * 3.4 - 1.6 - up * 0.3, 1.8, 1.5);
+    nib(c, S.armD, 1.5); sline(c, px - ux * 3, py - uy * 3 - 1.6 - up * 0.3, sx - ux * 1.5, sy - uy * 1.5 - 1.4 - up);
+    nib(c, S.armC, 0.8); sline(c, px - ux * 3, py - uy * 3 - 1.6 - up * 0.3, sx - ux * 1.5, sy - uy * 1.5 - 1.4 - up);
+    c.fillStyle = S.armD; circ(c, px, py - 1.6, 1.4);
+    c.save(); c.translate(sx, sy - 1.2 - up); c.rotate(Math.atan2(uy, ux));
+    c.fillStyle = S.armD; c.fillRect(-2.4, -1.2, 3.4, 2.4);
+    c.fillStyle = S.armC; c.fillRect(-2, -0.8, 2.6, 1.6);
+    c.restore();
+    nib(c, S.armD, 0.5); sline(c, sx, sy - 0.2 - up, sx, sy - 1.2 - up);
+    /* little notes floating up above it while it plays */
+    W.notes.forEach(function (nt) {
+      if (nt.alpha <= 0) return;
+      c.save(); c.globalAlpha *= Math.min(1, nt.alpha); var nx = x + nt.x, ny = y + nt.y, col = S.notes[nt.kind];
+      c.fillStyle = col; nib(c, col, 0.6);
+      if (nt.kind === 1) { ell(c, nx, ny, 1.2, 0.85, -0.4); ell(c, nx + 3, ny - 0.8, 1.2, 0.85, -0.4); sline(c, nx + 1, ny - 0.4, nx + 1, ny - 4.4); sline(c, nx + 4, ny - 1.2, nx + 4, ny - 5.2); nib(c, col, 0.9); sline(c, nx + 1, ny - 4.4, nx + 4, ny - 5.2); }
+      else { ell(c, nx, ny, 1.2, 0.85, -0.4); sline(c, nx + 1, ny - 0.4, nx + 1, ny - 4.6); c.beginPath(); c.moveTo(nx + 1, ny - 4.6); c.quadraticCurveTo(nx + 2.8, ny - 3.6, nx + 2.4, ny - 2); c.stroke(); }
+      c.restore();
+    });
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4372,6 +4522,7 @@
     if (id === 'walkspring') A.walkSpringLive(c, x, y, t || 0);
     if (id === 'windhog') A.windHogLive(c, x, y, t || 0);
     if (id === 'carousel') A.carouselLive(c, x, y, t || 0);
+    if (id === 'recordplayer') A.recordPlayerLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

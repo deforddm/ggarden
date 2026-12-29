@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A record player for your home (v1.399.1)** - after the electric music
+  board, a record player in Things (`recordplayer`, for the floor): a
+  wooden box with a speaker in front, its record turning clockwise at 33
+  and a third turns a minute. Its arm lifts, swings over to the outside
+  edge and goes down, plays its way in towards the middle while little
+  notes float up above it, then lifts and swings back to its rest, and the
+  record slows to a stop. The box, platter and record are painted once
+  (`ITEM.recordplayer` in `src/render/homeart.js`); the label, the arm and
+  the notes are drawn live (`GG.HomeArt.recordPlayerLive`, from
+  `recordPlayerAt(t)`, which also counts the record's turns on from round
+  to round). From Wikipedia on the phonograph (invented in 1877 by Thomas
+  Edison; a playback stylus traces the groove and is vibrated by it; Emile
+  Berliner moved from cylinders to flat discs in the 1890s) and the
+  phonograph record (12-inch discs played at 33 and a third rpm and 7-inch
+  ones at 45; the groove usually starts near the outside edge and ends
+  near the centre). What's new keeps only the names of 1.397.0 and 1.397.1
+  (their lines are in `HISTORY.md`). Test: `tests27520/recordplayer.js`
+  (outside the repo).
 * **Guitar, theremin, synthesiser or organ? (v1.399)** - an electric music
   board, four instruments that use electricity, `src/game/elecmusic.js`
   (`GG.ElecMusic`, on `GG.pickTable` with its usual answers and buttons,

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.399.0';
+  GG.VERSION = '1.399.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.399.1', title: 'A record player for your home',
+      lines: [
+        'Decorate my home has a record player in Things, for 25 sparkles. Its record turns at 33 and a third turns a minute, and its arm swings over, plays its way from the outside edge in towards the middle while little notes float up, then lifts and goes back to its rest.',
+        'On a real record, the music is one long spiral groove that starts near the outside edge and ends near the middle. As the record turns, a tiny point called a stylus runs along the groove, and the shape of the groove makes it vibrate, which is turned back into sound.',
+        'Thomas Edison invented the phonograph in 1877, and in the 1890s Emile Berliner moved from cylinders to flat discs. Big 12-inch long-playing records turn at 33 and a third turns a minute, and small 7-inch singles at 45.'
+      ]
+    },
     {
       v: '1.399.0', title: 'Guitar, theremin, synthesiser or organ?',
       lines: [
@@ -58,24 +66,10 @@
         'On the board, the one you are looking for comes to life: hair grows longer, a nail grows out from its base, an eye blinks when a speck of dust touches its lashes, and a face lifts its eyebrows to say hello.',
         'After the three cards, there is a question a day about hair and nails, and twelve facts for your notebook, under Your body.'
       ]
-    },
-    {
-      v: '1.397.1', title: 'A sliding picture puzzle for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a sliding picture puzzle for your wall: fifteen square tiles in a wooden frame, with one space left empty.',
-        'Its tiles slide into the space one at a time, until the picture of a sunny garden comes right. Then the tiles are mixed up again, ready to start over.',
-        'A sliding puzzle like this, the 15 puzzle, became a craze in the United States in 1880. Its tiles were numbered from 1 to 15, and half of all the ways of setting them out can never be solved.'
-      ]
-    },
-    {
-      v: '1.397.0', title: 'Magic square, sudoku, tangram or jigsaw?',
-      lines: [
-        'A new table, the puzzles board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like a pattern on a turtle’s shell, a puzzle first printed as Number Place or maps cut up country by country. Say which of four kinds of puzzle it is about.',
-        'Then that one comes to life in one of four windows, from the lines of a magic square adding up to 15 to the last piece of a jigsaw dropping in. And there is a question about puzzles, each day.'
-      ]
     }
   ].concat([
+    '1.397.1 A sliding picture puzzle for your home',
+    '1.397.0 Magic square, sudoku, tangram or jigsaw?',
     '1.396.1 A toy carousel for your home',
     '1.396.0 Horse, donkey, zebra or mule?',
     '1.395.1 A wind-up hedgehog for your home',
