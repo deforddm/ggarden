@@ -6183,6 +6183,104 @@
       stickyNote(c, nx, ny - (1 - f) * (1 - f) * 10, a, last ? Math.min(1, f * 2) : 1);
     }
   };
+  /* v1.434.1: after the Platonic solids board, all five Platonic solids on
+     a little wooden shelf for her wall: the tetrahedron, the cube, the
+     octahedron, the dodecahedron and the icosahedron, each turning slowly
+     round at its own pace in the light, the faces turned away hidden.
+     Still, for less motion (Wikipedia, Platonic solid: only five; faces 4,
+     6, 8, 12 and 20). The shelf is painted once (ITEM.solidshelf); the
+     solids are drawn live (A.solidShelfLive). */
+  var PSH = { order: ['tet', 'cube', 'oct', 'dod', 'ico'], gap: 14.5, r: 6.2, speed: [0.5, 0.36, 0.44, 0.3, 0.4],
+    col: { tet: [232, 120, 96], cube: [240, 190, 70], oct: [96, 168, 224], dod: [150, 112, 214], ico: [92, 184, 128] },
+    wood: '#a8764a', woodD: '#6e4a2c', woodL: '#d0a070' };
+  A.SOLIDSHELF = PSH;
+  (function () {
+    var PHI = (1 + Math.sqrt(5)) / 2;
+    function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function order(V, f) {
+      var m = [0, 0, 0]; f.forEach(function (i) { m[0] += V[i][0] / f.length; m[1] += V[i][1] / f.length; m[2] += V[i][2] / f.length; });
+      var n = norm(m), u = norm(sub(V[f[0]], m)), w = cross(n, u);
+      return f.slice().sort(function (a, b) { var pa = sub(V[a], m), pb = sub(V[b], m); return Math.atan2(dot(pa, w), dot(pa, u)) - Math.atan2(dot(pb, w), dot(pb, u)); });
+    }
+    function faces(V, edge, k) {   /* every k corners all one edge apart, as faces (k is 3 or 4) */
+      var F = [], n = V.length, e2 = edge * edge, close = function (a, b) { var d = sub(V[a], V[b]); return Math.abs(dot(d, d) - e2) < 1e-6; }, a, b, c3, d4;
+      for (a = 0; a < n; a++) for (b = a + 1; b < n; b++) if (close(a, b)) for (c3 = b + 1; c3 < n; c3++) {
+        if (k === 3) { if (close(a, c3) && close(b, c3)) F.push(order(V, [a, b, c3])); continue; }
+        for (d4 = c3 + 1; d4 < n; d4++) { var q = [a, b, c3, d4], m = [0, 0, 0]; q.forEach(function (i) { m[0] += V[i][0]; m[1] += V[i][1]; m[2] += V[i][2]; });
+          var cnt = 0; q.forEach(function (i) { cnt += Math.abs(dot(norm(m), V[i]) - dot(norm(m), V[q[0]])) < 1e-6 ? 1 : 0; });
+          if (cnt === 4 && Math.hypot(m[0], m[1], m[2]) > 1e-6) F.push(order(V, q)); }
+      }
+      return F;
+    }
+    var S = {}, T = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]];
+    S.tet = { V: T.map(norm), F: faces(T, Math.sqrt(8), 3) };
+    /* stood on one face, a corner straight up */
+    var ay0 = -Math.PI / 4, ax0 = -Math.atan2(Math.sqrt(2 / 3), Math.sqrt(1 / 3));
+    S.tet.V = S.tet.V.map(function (v) {
+      var X = v[0] * Math.cos(ay0) + v[2] * Math.sin(ay0), Z = -v[0] * Math.sin(ay0) + v[2] * Math.cos(ay0), Y = v[1];
+      return [X, Y * Math.cos(ax0) - Z * Math.sin(ax0), Y * Math.sin(ax0) + Z * Math.cos(ax0)];
+    });
+    var C = []; for (var i = 0; i < 8; i++) C.push([(i & 1 ? 1 : -1), (i & 2 ? 1 : -1), (i & 4 ? 1 : -1)]);
+    S.cube = { V: C.map(norm), F: faces(C, 2, 4) };
+    var O = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    S.oct = { V: O, F: faces(O, Math.SQRT2, 3) };
+    var I = [], s2, t2;
+    for (s2 = -1; s2 <= 1; s2 += 2) for (t2 = -1; t2 <= 1; t2 += 2) { I.push([0, s2, t2 * PHI]); I.push([s2, t2 * PHI, 0]); I.push([t2 * PHI, 0, s2]); }
+    var IF = faces(I, 2, 3); I = I.map(norm);
+    S.ico = { V: I, F: IF };
+    var D = IF.map(function (f) { return norm([I[f[0]][0] + I[f[1]][0] + I[f[2]][0], I[f[0]][1] + I[f[1]][1] + I[f[2]][1], I[f[0]][2] + I[f[1]][2] + I[f[2]][2]]); });
+    S.dod = { V: D, F: I.map(function (v, vi) { var f = []; IF.forEach(function (g, gi) { if (g.indexOf(vi) >= 0) f.push(gi); }); return order(D, f); }) };
+    for (var k in S) S[k].lo = Math.min.apply(null, S[k].V.map(function (v) { return v[1]; }));
+    PSH.S = S;
+  })();
+  var PSH_LIGHT = (function () { var v = [-0.45, 0.6, 0.7], l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; })();
+  /* one solid, its middle at (x, y), r out to its corners, turned by ay round its upright and tipped by ax */
+  A.solidShelfDraw = function (c, k, x, y, r, ay, ax) {
+    var S = PSH.S[k], col = PSH.col[k], fs = [];
+    var P = S.V.map(function (v) {
+      var X = v[0] * Math.cos(ay) + v[2] * Math.sin(ay), Z = -v[0] * Math.sin(ay) + v[2] * Math.cos(ay), Y = v[1];
+      return [X, Y * Math.cos(ax) - Z * Math.sin(ax), Y * Math.sin(ax) + Z * Math.cos(ax)];
+    });
+    S.F.forEach(function (f) {
+      var m = [0, 0, 0]; f.forEach(function (i) { m[0] += P[i][0]; m[1] += P[i][1]; m[2] += P[i][2]; });
+      var l = Math.hypot(m[0], m[1], m[2]) || 1, n = [m[0] / l, m[1] / l, m[2] / l];
+      if (n[2] > 0.02) fs.push({ f: f, z: n[2], b: 0.5 + 0.5 * Math.max(0, n[0] * PSH_LIGHT[0] + n[1] * PSH_LIGHT[1] + n[2] * PSH_LIGHT[2]) });
+    });
+    fs.sort(function (a, b) { return a.z - b.z; });
+    c.lineJoin = 'round';
+    fs.forEach(function (F) {
+      c.fillStyle = 'rgb(' + Math.round(col[0] * F.b) + ',' + Math.round(col[1] * F.b) + ',' + Math.round(col[2] * F.b) + ')';
+      c.beginPath(); F.f.forEach(function (i, j) { var px = x + P[i][0] * r, py = y - P[i][1] * r; if (j) c.lineTo(px, py); else c.moveTo(px, py); }); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = Math.max(0.3, r * 0.05); c.stroke();
+    });
+    return fs.length;
+  };
+  /* how far each solid has turned at time t (all still for less motion) */
+  A.solidShelfAngles = function (t, still) {
+    var u = still || !isFinite(+t) ? 0 : +t;
+    return PSH.order.map(function (k, i) { return 0.5 + i * 0.7 + u * PSH.speed[i]; });
+  };
+  ITEM.solidshelf = function (c, x, y) {
+    var S = PSH;
+    rect(c, 'rgba(0,0,0,0.12)', x - 35, y - 3, 72, 4);
+    rect(c, S.woodD, x - 37, y - 6, 74, 6);
+    rect(c, S.wood, x - 37, y - 7, 74, 5);
+    rect(c, S.woodL, x - 37, y - 7, 74, 1.2);
+    rect(c, S.woodD, x - 30, y - 1, 3, 6); rect(c, S.woodD, x + 27, y - 1, 3, 6);
+  };
+  A.solidShelfLive = function (c, x, y, t, still) {
+    var S = PSH;
+    if (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced()) still = true;
+    var ang = A.solidShelfAngles(t, still);
+    for (var i = 0; i < S.order.length; i++) {
+      var sx = x + (i - 2) * S.gap, sy = y - 7.4 + S.S[S.order[i]].lo * S.r;
+      c.fillStyle = 'rgba(0,0,0,0.16)'; c.beginPath(); c.ellipse(sx, y - 7, S.r * 0.8, 1.2, 0, 0, Math.PI * 2); c.fill();
+      A.solidShelfDraw(c, S.order[i], sx, sy, S.r, ang[i], 0.35);
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6286,6 +6384,7 @@
     if (id === 'moonlander') A.moonLanderLive(c, x, y, t || 0, still);   // in Things, standing out on the Moon
     if (id === 'mimosapot') A.mimosaPotLive(c, x, y, t || 0, 0);   // in Things, its leaves open
     if (id === 'noteboard' && !still) A.noteBoardLive(c, x, y, t || 0, 5);   // in Things, with a few notes on it
+    if (id === 'solidshelf' && !still) A.solidShelfLive(c, x, y, 0, true);   // in Things, still
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

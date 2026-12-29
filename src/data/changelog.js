@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.434.0';
+  GG.VERSION = '1.434.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.434.1', title: 'Five Platonic solids for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a little wooden shelf for your wall with all five Platonic solids on it: the tetrahedron, the cube, the octahedron, the dodecahedron and the icosahedron.',
+        'Each one turns slowly round in the light, at its own pace, so you can see all its faces: 4, 6, 8, 12 and 20 of them.',
+        'There are only five Platonic solids. Each has faces that are all the same regular shape, with the same number of them meeting at every corner.'
+      ]
+    },
     {
       v: '1.434.0', title: 'Which Platonic solid?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a fingertip pops bubble wrap’s little air pockets one by one, a yellow note sticks to a page, peels off and sticks again, a mould presses out a shiny Bakelite radio case, and a ball of Silly Putty bounces, then slowly spreads out flat.',
         'After the three cards, there is a question a day about invented materials, and twelve facts for your notebook, under Materials.'
       ]
-    },
-    {
-      v: '1.432.1', title: 'A Mimosa for your home',
-      lines: [
-        'In Things, for 20 sparkles, there is now a potted Mimosa, the sensitive plant, with feathery leaves and two pale pink pompom flowers.',
-        'Walk up close to it and its leaves fold shut and droop, then open again a little while after you move away. In the dark, they stay folded.',
-        'A real Mimosa folds its leaves when they are touched or shaken, and opens them again a few minutes later. It closes them at night, too.'
-      ]
-    },
-    {
-      v: '1.432.0', title: 'Mimosa, prayer, telegraph or resurrection plant?',
-      lines: [
-        'A new table, the plants that move board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four plants that move: Mimosa, the prayer plant, the telegraph plant and the resurrection plant. Say which plant each card is about.',
-        'On the board, the one you are looking for comes to life: a Mimosa leaf folds up when a fingertip touches it, the prayer plant’s leaves rise as night falls, the telegraph plant’s little side leaflets go round and round, and a dry resurrection plant opens out green in the rain.',
-        'After the three cards, there is a question a day about plants that move, and twelve facts for your notebook, under Plants and fungi.'
-      ]
     }
   ].concat([
+    '1.432.1 A Mimosa for your home',
+    '1.432.0 Mimosa, prayer, telegraph or resurrection plant?',
     '1.431.1 A model Moon landing for your home',
     '1.431.0 Gagarin, Tereshkova, Armstrong or Ride?',
     '1.430.1 A ship’s bell for your home',

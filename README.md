@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Five Platonic solids for your home (v1.434.1)** - after the Platonic
+  solids board, a little wooden shelf for her wall, in Things for 25
+  sparkles (`solidshelf` in `src/data/homedecor.js`), with all five Platonic
+  solids on it: the tetrahedron, the cube, the octahedron, the dodecahedron
+  and the icosahedron (`GG.HomeArt.SOLIDSHELF.S`, each worked out corner by
+  corner, the tetrahedron stood on a face). Each turns slowly round its
+  upright in the light, at its own pace (`GG.HomeArt.solidShelfAngles`),
+  with the faces turned away hidden and the others shaded
+  (`GG.HomeArt.solidShelfDraw`); still for less motion. The shelf is painted
+  once (`ITEM.solidshelf`) and the solids drawn live
+  (`GG.HomeArt.solidShelfLive`, `src/render/homeart.js`), in her cottage
+  (`src/game/house.js`) and, still, in Things. From Wikipedia on the
+  Platonic solids: there are only five, with 4, 6, 8, 12 and 20 faces.
+  What's new now keeps only the names of 1.432.0 and 1.432.1 (their words
+  are in `HISTORY.md`). Test: `tests28940/solidshelf.js` (outside the repo).
+
 * **Which Platonic solid? (v1.434)** - a Platonic solids board,
   `src/game/platonic.js` (`GG.Platonic`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `platonic`, ids `xo-`, the

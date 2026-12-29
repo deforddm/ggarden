@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.432 brought, as the game's What's new card said it at the time. From 1.432 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.433 brought, as the game's What's new card said it at the time. From 1.433 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.432.1: A Mimosa for your home
+
+- In Things, for 20 sparkles, there is now a potted Mimosa, the sensitive plant, with feathery leaves and two pale pink pompom flowers.
+- Walk up close to it and its leaves fold shut and droop, then open again a little while after you move away. In the dark, they stay folded.
+- A real Mimosa folds its leaves when they are touched or shaken, and opens them again a few minutes later. It closes them at night, too.
+
+## 1.432.0: Mimosa, prayer, telegraph or resurrection plant?
+
+- A new table, the plants that move board, stands west of the house, in the badlands.
+- Each day three cards come up about four plants that move: Mimosa, the prayer plant, the telegraph plant and the resurrection plant. Say which plant each card is about.
+- On the board, the one you are looking for comes to life: a Mimosa leaf folds up when a fingertip touches it, the prayer plant’s leaves rise as night falls, the telegraph plant’s little side leaflets go round and round, and a dry resurrection plant opens out green in the rain.
+- After the three cards, there is a question a day about plants that move, and twelve facts for your notebook, under Plants and fungi.
 
 ## 1.431.1: A model Moon landing for your home
 

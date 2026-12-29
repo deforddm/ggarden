@@ -827,6 +827,7 @@
         if (items[i].id === 'namelights') HA.nameLightsLive(c, items[i].x, items[i].y, t);   // v1.427.1: her name, a letter at a time, each with its byte
         if (items[i].id === 'shipbell') HA.shipBellLive(c, items[i].x, items[i].y, t);   // v1.430.1: it strikes the bells every half hour of the garden clock
         if (items[i].id === 'noteboard') HA.noteBoardLive(c, items[i].x, items[i].y, t);   // v1.433.1: a yellow note for each thing she has done today
+        if (items[i].id === 'solidshelf') HA.solidShelfLive(c, items[i].x, items[i].y, t);   // v1.434.1: its five solids turn slowly, each at its own pace
       }
     },
 
