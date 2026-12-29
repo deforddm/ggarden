@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A layered hill model for your home (v1.389.1)** - after the hill
+  shapes board, a model for the cottage, in Decorate my home under Things
+  (`hillmodel`, 25 sparkles, for the floor, with a New label): five
+  layers stacked on a wooden board, each smaller than the one below, their
+  edges wobbly like contour lines and coloured from green low down to
+  brown high up, making a hill with a peak, a lower top and a saddle
+  between them. A little peg walker hops up the layers from the board to
+  the very top, waves for three seconds, and hops back down, every 20
+  seconds (`GG.HomeArt.hillModelAt(t)`, its stops from
+  `GG.HomeArt.hillModelStops()`). From Wikipedia on raised-relief maps
+  (layers cut from sheet material with their edges along a map's contour
+  lines can be stacked into a rough model of the land, and architectural
+  models often use that way; relief maps usually exaggerate the height
+  five to ten times, but stacked-layer models usually do not). The board
+  and the layers are painted once (`ITEM.hillmodel`); the walker is drawn
+  live (`GG.HomeArt.hillModelLive`, from the room's `drawEntry`). What's
+  new keeps only the names of 1.387.0 and 1.387.1 (their lines are in
+  `HISTORY.md`). Test: `tests27120/hillmodel.js` (outside the repo).
+
 * **Peak, ridge, valley or saddle? (v1.389)** - a hill shapes board, the
   four shapes that hilly land makes and how a map shows them with contour
   lines, `src/game/hillshapes.js` (`GG.HillShapes`, on `GG.pickTable`

@@ -3493,6 +3493,121 @@
       c.restore();
     }
   };
+  /* v1.389.1: after the hill shapes board, a layered hill model for her
+     cottage: five layers on a wooden board, each smaller than the one
+     below, stacked into a hill with a peak, a lower top and a saddle
+     between them, coloured from green low down to brown high up. A little
+     peg walker hops up the layers to the top, waves, and hops back down
+     (Wikipedia, Raised-relief map: one way to make one is to cut out
+     successive layers from sheet material, their edges following the
+     contour lines on the map, and stack them to get a rough model of the
+     land; architectural models often use this layer-stacking way; relief
+     maps usually exaggerate the height by between five and ten times, but
+     layer-stacked models usually do not). The board and the layers are
+     painted once (ITEM.hillmodel); the walker is drawn live
+     (A.hillModelLive), from where it is at each moment (A.hillModelAt). */
+  var HLM = { round: 20, rest: 2, hop: 0.9, top: 3, k: 0.5, T: 3, board: [22, 15, 3], arc: 3.2,
+    /* the layers, bottom first: each one or two blobs [centre x, centre z, half width, half depth] */
+    layers: [
+      [[0, 0, 19, 12.5]],
+      [[-0.5, -0.5, 15.5, 9]],
+      [[-6, -1, 8, 6], [9.5, -0.5, 4.2, 3.8]],
+      [[-6.5, -1.5, 5.4, 4]],
+      [[-7, -2, 3, 2.3]]
+    ],
+    tops: ['#7cb85a', '#a6c96a', '#d8c97a', '#c99c62', '#a8784e'],
+    sides: ['#5a9040', '#84a44a', '#b6a65a', '#a67a46', '#84583a'],
+    wood: '#8a5f36', woodD: '#6a4526', woodL: '#a87a4c', peg: '#3a6ac8', pegD: '#2a4a90', head: '#f2c79a', hat: '#e8bf4a' };
+  A.HILL_MODEL = HLM;
+  /* how far each layer's edge reaches at angle a: a little wobbly, as a contour line is */
+  function hlmR(li, bi, a) { return 1 + 0.07 * Math.sin(2 * a + 0.6 + li * 0.5 + bi) + 0.05 * Math.cos(3 * a - 0.4 + li * 0.9); }
+  /* the outline of one blob, on the screen, with its top at height h */
+  function hlmPath(c, x, y0, b, li, bi) {
+    var S = HLM; c.beginPath();
+    for (var i = 0; i <= 48; i++) {
+      var a = i * TAU / 48, m = hlmR(li, bi, a), px = x + b[0] + Math.cos(a) * b[2] * m, py = y0 + (b[1] + Math.sin(a) * b[3] * m) * S.k;
+      if (i) c.lineTo(px, py); else c.moveTo(px, py);
+    }
+    c.closePath();
+  }
+  /* whether a point on the board (x across, z from back to front, from the
+     board's middle) lies on layer li (-1 for the board itself) */
+  A.hillModelInside = function (li, x, z) {
+    var S = HLM;
+    if (li < 0) return Math.abs(x) <= S.board[0] && Math.abs(z) <= S.board[1];
+    var L = S.layers[li]; if (!L) return false;
+    for (var bi = 0; bi < L.length; bi++) {
+      var b = L[bi], dx = (x - b[0]) / b[2], dz = (z - b[1]) / b[3], a = Math.atan2(dz, dx);
+      if (Math.sqrt(dx * dx + dz * dz) <= hlmR(li, bi, a)) return true;
+    }
+    return false;
+  };
+  /* the middle of the board's top, on the screen */
+  function hlmY0(y) { var S = HLM; return y - S.board[2] - S.board[1] * S.k; }
+  /* the walker's stops, from the board's front edge up to the very top:
+     each halfway between the front edge of one layer and the next */
+  A.hillModelStops = function () {
+    var S = HLM, st = [], fr = function (li) { var b = S.layers[li][0]; return [b[0], b[1] + b[3] * hlmR(li, 0, Math.PI / 2)]; };
+    var prev = [0, S.board[1]];
+    for (var li = 0; li < S.layers.length; li++) {
+      var f = fr(li);
+      st.push({ x: (prev[0] + f[0]) / 2, z: (prev[1] + f[1]) / 2, h: li * S.T });
+      prev = f;
+    }
+    var tb = S.layers[S.layers.length - 1][0];
+    st.push({ x: tb[0], z: tb[1], h: S.layers.length * S.T });
+    return st;
+  };
+  function hlmEase(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+  /* where the walker is at time t: pos from 0 (the board) to 5 (the top),
+     how high it is off the layer it is hopping from or to (lift), whether
+     it is waving, and its arm (0 down to 1 up) */
+  A.hillModelAt = function (t) {
+    var S = HLM, n = S.layers.length, tt = +t || 0, u = ((tt % S.round) + S.round) % S.round, r = { wave: false, arm: 0, lift: 0 };
+    var up0 = S.rest, up1 = up0 + n * S.hop, dn0 = up1 + S.top, dn1 = dn0 + n * S.hop;
+    var hopAt = function (v, dir) {
+      var k = Math.min(n - 1, Math.floor(v / S.hop)), f = (v - k * S.hop) / S.hop, e = hlmEase(f);
+      r.pos = dir > 0 ? k + e : n - k - e;
+      r.lift = Math.sin(Math.PI * f) * S.arc;
+    };
+    if (u < up0) r.pos = 0;
+    else if (u < up1) hopAt(u - up0, 1);
+    else if (u < dn0) { r.pos = n; r.wave = true; var w = (u - up1) / S.top; r.arm = Math.min(1, w * 6, (1 - w) * 6) * (0.75 + 0.25 * Math.sin((u - up1) * TAU * 1.5)); }
+    else if (u < dn1) hopAt(u - dn0, -1);
+    else r.pos = 0;
+    return r;
+  };
+  ITEM.hillmodel = function (c, x, y) {
+    var S = HLM, B = S.board, y0 = hlmY0(y);
+    shadow(c, x, y, B[0] + 1, 3.5);
+    /* the wooden board */
+    rect(c, S.woodD, x - B[0], y0, 2 * B[0], B[1] * S.k + B[2]);
+    c.fillStyle = S.wood; rr(c, x - B[0], y0 - B[1] * S.k, 2 * B[0], 2 * B[1] * S.k, 2);
+    nib(c, S.woodL, 0.5); sline(c, x - B[0] + 2, y0 - B[1] * S.k + 1, x + B[0] - 2, y0 - B[1] * S.k + 1);
+    /* the layers, bottom first: each one's side, then its top, with its edge drawn like a contour line */
+    for (var li = 0; li < S.layers.length; li++) {
+      var L = S.layers[li], h = (li + 1) * S.T, bi, d;
+      for (bi = 0; bi < L.length; bi++) for (d = S.T; d >= 0.5; d -= 0.5) { c.fillStyle = S.sides[li]; hlmPath(c, x, y0 - h + d, L[bi], li, bi); c.fill(); }
+      for (bi = 0; bi < L.length; bi++) { c.fillStyle = S.tops[li]; hlmPath(c, x, y0 - h, L[bi], li, bi); c.fill(); nib(c, S.sides[li], 0.5); c.stroke(); }
+    }
+  };
+  A.hillModelLive = function (c, x, y, t) {
+    var S = HLM, W = A.hillModelAt(t), st = A.hillModelStops(), y0 = hlmY0(y);
+    var k = Math.min(st.length - 2, Math.floor(W.pos)), f = W.pos - k, a = st[k], b = st[k + 1];
+    var px = x + a.x + (b.x - a.x) * f, pz = a.z + (b.z - a.z) * f, ph = a.h + (b.h - a.h) * f;
+    /* its feet: on the layer it stands on, or a little above while hopping */
+    var fy = y0 - ph + pz * S.k - W.lift;
+    /* a little shadow under it while it hops */
+    if (W.lift > 0.3) { c.globalAlpha = 0.2; c.fillStyle = '#2a2a2a'; ell(c, px, fy + W.lift, 1.6, 0.5); c.globalAlpha = 1; }
+    /* a peg walker: body, head, a yellow cap, and an arm that waves at the top */
+    c.fillStyle = S.pegD; rr(c, px - 1.4, fy - 4.6, 2.8, 4.6, 1.2);
+    c.fillStyle = S.peg; rr(c, px - 1.4, fy - 4.6, 2.2, 4.2, 1.1);
+    c.fillStyle = S.head; circ(c, px, fy - 5.9, 1.4);
+    c.fillStyle = S.hat; ell(c, px, fy - 6.9, 1.4, 0.6);
+    nib(c, S.peg, 0.9); c.lineCap = 'round';
+    var aa = 1.25 - W.arm * 2.95;
+    sline(c, px + 1.1, fy - 3.8, px + 1.1 + Math.cos(aa) * 2.6, fy - 3.8 + Math.sin(aa) * 2.6);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3566,6 +3681,7 @@
     if (id === 'canallock') A.canalLockLive(c, x, y, t || 0);
     if (id === 'seahorsetank') A.seahorseTankLive(c, x, y, t || 0);
     if (id === 'birdbox') A.birdBoxLive(c, x, y, t || 0);
+    if (id === 'hillmodel') A.hillModelLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

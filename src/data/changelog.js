@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.389.0';
+  GG.VERSION = '1.389.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.389.1', title: 'A layered hill model for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a layered hill model for your cottage: five layers stacked on a wooden board, each a little smaller than the one below, making a hill with a peak, a lower top and a saddle between them.',
+        'A little peg walker hops up the layers to the very top, waves, and hops back down again.',
+        'Each layer’s edge follows one contour line of a map, so stacking the layers builds the hill’s shape. That is one way of making a raised-relief map, and architects often build the land in their models this way too.',
+        'Raised-relief maps usually make the land five to ten times taller than it really is, so the hills are easier to see, but models made of stacked layers usually do not.'
+      ]
+    },
     {
       v: '1.389.0', title: 'Peak, ridge, valley or saddle?',
       lines: [
@@ -56,24 +65,10 @@
         'Each day three cards come up, like a barcode idea drawn in the sand, three big squares in the corners of a code or flags held out by a signaller. Say which of four codes it is about.',
         'Then that one comes to life in one of four windows, from a barcode being read to flags held out to signal. And there is a question about codes, each day.'
       ]
-    },
-    {
-      v: '1.387.1', title: 'A singing bird box for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a singing bird box for your cottage: a little blue box with gold edges, on a wooden stand.',
-        'Every half a minute its oval lid lifts, and a tiny bird rises out of the box. For 15 seconds it sings, turning from side to side, flapping its wings, moving its tail and opening its beak just as each note sounds. Then it sinks back and the lid closes.',
-        'Its song is made with air, as your voice is: inside a real one, a small bellows pushes air through a whistle, and a piston slides up and down in the whistle to change the note. Pierre Jaquet-Droz made the first ones in Geneva, in 1784 or 1785.'
-      ]
-    },
-    {
-      v: '1.387.0', title: 'Lungs, voice box, tongue or lips?',
-      lines: [
-        'A new table, the voice board, stands west of the house, in the desert.',
-        'Each day three cards come up, like a buzz you can feel in your neck, a k sound made at the back of your mouth or the round shape for the oo in too. Say which of the four parts that make your voice it is about.',
-        'Then that one comes to life in one of four windows, from lungs pushing air up to lips saying p. And there is a question about your voice, each day.'
-      ]
     }
   ].concat([
+    '1.387.1 A singing bird box for your home',
+    '1.387.0 Lungs, voice box, tongue or lips?',
     '1.386.1 A sensor night lamp for your home',
     '1.386.0 Light, temperature, motion or sound sensor?',
     '1.385.1 An ellipse board for your home',

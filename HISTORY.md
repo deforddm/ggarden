@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.387 brought, as the game's What's new card said it at the time. From 1.387 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.388 brought, as the game's What's new card said it at the time. From 1.388 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.387.1: A singing bird box for your home
+
+- In Decorate my home, under Things, there is a singing bird box for your cottage: a little blue box with gold edges, on a wooden stand.
+- Every half a minute its oval lid lifts, and a tiny bird rises out of the box. For 15 seconds it sings, turning from side to side, flapping its wings, moving its tail and opening its beak just as each note sounds. Then it sinks back and the lid closes.
+- Its song is made with air, as your voice is: inside a real one, a small bellows pushes air through a whistle, and a piston slides up and down in the whistle to change the note. Pierre Jaquet-Droz made the first ones in Geneva, in 1784 or 1785.
+
+## 1.387.0: Lungs, voice box, tongue or lips?
+
+- A new table, the voice board, stands west of the house, in the desert.
+- Each day three cards come up, like a buzz you can feel in your neck, a k sound made at the back of your mouth or the round shape for the oo in too. Say which of the four parts that make your voice it is about.
+- Then that one comes to life in one of four windows, from lungs pushing air up to lips saying p. And there is a question about your voice, each day.
 
 ## 1.386.1: A sensor night lamp for your home
 
