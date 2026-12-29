@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.391.0';
+  GG.VERSION = '1.391.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.391.1', title: 'A snowflake photo frame for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a snowflake photo frame for your cottage wall. It shows one snow crystal at a time, on black.',
+        'Every five seconds it fades from one crystal to the next: a dendrite, a plate, a column and a capped column, the four on the snow crystals board.',
+        'Wilson Bentley, known as Snowflake Bentley, photographed his first snowflake on 15 January 1885. He caught the flakes on black velvet, put a camera on a microscope, and took more than 5,000 pictures of snow crystals.'
+      ]
+    },
     {
       v: '1.391.0', title: 'Plate, column, capped column or dendrite?',
       lines: [
@@ -57,25 +65,10 @@
         'Each day three cards come up, like three bright stars in a row, two stars that point to the North Star or a pattern on five countries’ flags. Say which of four star patterns it is about.',
         'Then that one comes to life in one of four windows, from a belt pointing to Sirius to a W turning round. And there is a question about the stars, each day.'
       ]
-    },
-    {
-      v: '1.389.1', title: 'A layered hill model for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a layered hill model for your cottage: five layers stacked on a wooden board, each a little smaller than the one below, making a hill with a peak, a lower top and a saddle between them.',
-        'A little peg walker hops up the layers to the very top, waves, and hops back down again.',
-        'Each layer’s edge follows one contour line of a map, so stacking the layers builds the hill’s shape. That is one way of making a raised-relief map, and architects often build the land in their models this way too.',
-        'Raised-relief maps usually make the land five to ten times taller than it really is, so the hills are easier to see, but models made of stacked layers usually do not.'
-      ]
-    },
-    {
-      v: '1.389.0', title: 'Peak, ridge, valley or saddle?',
-      lines: [
-        'A new table, the hill shapes board, stands south-west of the house, in the desert.',
-        'Each day three cards come up, like contour lines that make rings like a target, rain that runs off two ways or the low point where a road crosses the mountains. Say which of four shapes of hilly land it is about.',
-        'Then that one comes to life in one of four windows, from a walker on the top to a road over the dip. And there is a question about hills and maps, each day.'
-      ]
     }
   ].concat([
+    '1.389.1 A layered hill model for your home',
+    '1.389.0 Peak, ridge, valley or saddle?',
     '1.388.1 Signal flags for your home',
     '1.388.0 Barcode, QR code, braille or semaphore?',
     '1.387.1 A singing bird box for your home',

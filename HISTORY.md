@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.389 brought, as the game's What's new card said it at the time. From 1.389 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.390 brought, as the game's What's new card said it at the time. From 1.390 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.389.1: A layered hill model for your home
+
+- In Decorate my home, under Things, there is a layered hill model for your cottage: five layers stacked on a wooden board, each a little smaller than the one below, making a hill with a peak, a lower top and a saddle between them.
+- A little peg walker hops up the layers to the very top, waves, and hops back down again.
+- Each layer’s edge follows one contour line of a map, so stacking the layers builds the hill’s shape. That is one way of making a raised-relief map, and architects often build the land in their models this way too.
+- Raised-relief maps usually make the land five to ten times taller than it really is, so the hills are easier to see, but models made of stacked layers usually do not.
+
+## 1.389.0: Peak, ridge, valley or saddle?
+
+- A new table, the hill shapes board, stands south-west of the house, in the desert.
+- Each day three cards come up, like contour lines that make rings like a target, rain that runs off two ways or the low point where a road crosses the mountains. Say which of four shapes of hilly land it is about.
+- Then that one comes to life in one of four windows, from a walker on the top to a road over the dip. And there is a question about hills and maps, each day.
 
 ## 1.388.1: Signal flags for your home
 

@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A snowflake photo frame for your home (v1.391.1)** - after the snow
+  crystals board, a small dark wooden frame for the cottage wall, in
+  Decorate my home under Things (`snowframe`, 25 sparkles, for the wall,
+  with a New label), hung from a nail by a cord. On its black velvet it
+  shows one snow crystal at a time, fading over a second from one to the
+  next every five seconds: a dendrite, a plate, a column and a capped
+  column, the four on the snow crystals board (`GG.HomeArt.snowFrameAt(t)`
+  gives how bright each one shows). From Wikipedia on Wilson Bentley
+  (Snowflake Bentley photographed his first snowflake on 15 January 1885;
+  he caught the flakes on black velvet, attached a bellows camera to a
+  compound microscope, and captured more than 5,000 images of crystals).
+  Painted once with the dendrite (`ITEM.snowframe`), with the crystals
+  drawn again live (`GG.HomeArt.snowFrameLive`, from the room's
+  `drawWallLive`). What's new keeps only the names of 1.389.0 and 1.389.1
+  (their lines are in `HISTORY.md`). Test: `tests27200/snowframe.js`
+  (outside the repo).
 * **Plate, column, capped column or dendrite? (v1.391)** - a snow
   crystals board, four shapes a single snow crystal can grow into,
   `src/game/snowcrystals.js` (`GG.SnowCrystals`, on `GG.pickTable` with

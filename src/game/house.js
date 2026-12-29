@@ -755,6 +755,7 @@
         if (items[i].id === 'ellipseboard') HA.ellipseBoardLive(c, items[i].x, items[i].y, t);   // v1.385.1: its pencil draws ellipses, rounder each time
         if (items[i].id === 'signalflags') HA.signalFlagsLive(c, items[i].x, items[i].y, t);   // v1.388.1: its flags sway along the cord
         if (items[i].id === 'planisphere') HA.planisphereLive(c, items[i].x, items[i].y, t);   // v1.390.1: its star disc turns with the garden clock
+        if (items[i].id === 'snowframe') HA.snowFrameLive(c, items[i].x, items[i].y, t);   // v1.391.1: its snow crystals fade one into the next
       }
     },
 

@@ -3696,6 +3696,69 @@
     plnDisc(c, x, y, A.planisphereAngle(mins));
     plnCover(c, x, y);
   };
+  /* v1.391.1: after the snow crystals board, a snowflake photo frame for
+     her wall: a dark frame that shows one snow crystal at a time on black,
+     fading from one to the next every five seconds: a dendrite, a plate, a
+     column and a capped column, as on the snow crystals board (Wikipedia, Wilson
+     Bentley: Snowflake Bentley photographed his first snowflake on January
+     15, 1885; he caught the flakes on black velvet, attached a bellows
+     camera to a compound microscope, and captured more than 5,000 images of
+     crystals).
+     The frame is painted once (ITEM.snowframe); the crystals are drawn
+     live (A.snowFrameLive), each as bright as A.snowFrameAt says. */
+  var SNF = { show: 5, fade: 1, cy: -19, half: 15, inner: 12.5,
+    kinds: ['dendrite', 'plate', 'column', 'capped'],
+    wood: '#5a3e2a', woodL: '#7a5a3e', velvet: '#121418', ice: '#eef6ff', iceD: '#a8c8e8', nail: '#7a6a58' };
+  A.SNOW_FRAME = SNF;
+  /* at time t: how bright each crystal shows, 0 to 1, in the order of SNF.kinds; one at a time, fading over a second into the next */
+  A.snowFrameAt = function (t) {
+    var S = SNF, n = S.kinds.length, R = n * S.show, tt = +t || 0, u = ((tt % R) + R) % R, k = Math.floor(u / S.show), f = u - k * S.show, out = [];
+    for (var i = 0; i < n; i++) out.push(0);
+    if (f < S.show - S.fade) out[k] = 1;
+    else { var m = (f - (S.show - S.fade)) / S.fade, e = m * m * (3 - 2 * m); out[k] = 1 - e; out[(k + 1) % n] = e; }
+    return out;
+  };
+  function snfHex(c, x, y, r, a, fill) { c.beginPath(); for (var i = 0; i < 6; i++) { var t = a + i * TAU / 6; c.lineTo(x + Math.cos(t) * r, y + Math.sin(t) * r); } c.closePath(); c.fillStyle = fill; c.fill(); }
+  function snfCrystal(c, kind, x, y) {
+    var S = SNF, i, t;
+    c.lineCap = 'round';
+    if (kind === 'plate') {
+      snfHex(c, x, y, 9, 0, S.ice); nib(c, S.iceD, 0.6); c.beginPath(); for (i = 0; i < 6; i++) { t = i * TAU / 6; c.lineTo(x + Math.cos(t) * 5, y + Math.sin(t) * 5); } c.closePath(); c.stroke();
+    } else if (kind === 'column' || kind === 'capped') {
+      var L = kind === 'column' ? 18 : 11, w = kind === 'column' ? 5.4 : 4.2;
+      c.save(); c.translate(x, y); c.rotate(-0.5);
+      c.fillStyle = S.ice; pen(c, -L / 2, -w / 2); c.lineTo(L / 2, -w / 2); c.lineTo(L / 2 + 1.2, 0); c.lineTo(L / 2, w / 2); c.lineTo(-L / 2, w / 2); c.lineTo(-L / 2 - 1.2, 0); shut(c);
+      nib(c, S.iceD, 0.5); sline(c, -L / 2, -w / 6, L / 2, -w / 6); sline(c, -L / 2, w / 6, L / 2, w / 6);
+      if (kind === 'capped') { c.fillStyle = S.ice; c.fillRect(-L / 2 - 2.2, -7.5, 1.8, 15); c.fillRect(L / 2 + 0.4, -7.5, 1.8, 15); }
+      c.restore();
+    } else {
+      var arm = 10.5;
+      snfHex(c, x, y, 1.8, 0, S.ice);
+      for (i = 0; i < 6; i++) {
+        t = i * TAU / 6; var ux = Math.cos(t), uy = Math.sin(t);
+        nib(c, S.ice, 0.9); sline(c, x, y, x + ux * arm, y + uy * arm);
+        for (var k = 1; k <= 3; k++) { var d = arm * (0.3 + k * 0.18), bl = arm * (0.3 - k * 0.06); [-1, 1].forEach(function (s) { var bt = t + s * Math.PI / 3; nib(c, S.ice, 0.6); sline(c, x + ux * d, y + uy * d, x + ux * d + Math.cos(bt) * bl, y + uy * d + Math.sin(bt) * bl); }); }
+      }
+    }
+  }
+  ITEM.snowframe = function (c, x, y) {
+    var S = SNF, cy = y + S.cy, h = S.half;
+    rect(c, 'rgba(0,0,0,0.12)', x - h + 2, cy - h + 2, 2 * h, 2 * h);
+    nib(c, '#8a7a64', 0.6); sline(c, x, cy - h - 4, x - 8, cy - h + 0.5); sline(c, x, cy - h - 4, x + 8, cy - h + 0.5);
+    c.fillStyle = S.nail; circ(c, x, cy - h - 4, 0.9);
+    rect(c, S.wood, x - h, cy - h, 2 * h, 2 * h);
+    rect(c, S.woodL, x - h, cy - h, 2 * h, 1.2);
+    rect(c, S.velvet, x - S.inner, cy - S.inner, 2 * S.inner, 2 * S.inner);
+    /* the first crystal, for a still picture */
+    snfCrystal(c, S.kinds[0], x, cy);
+  };
+  A.snowFrameLive = function (c, x, y, t) {
+    var S = SNF, cy = y + S.cy, a = A.snowFrameAt(t);
+    rect(c, S.velvet, x - S.inner, cy - S.inner, 2 * S.inner, 2 * S.inner);
+    c.save(); c.beginPath(); c.rect(x - S.inner, cy - S.inner, 2 * S.inner, 2 * S.inner); c.clip();
+    for (var i = 0; i < a.length; i++) if (a[i] > 0.001) { c.globalAlpha = a[i]; snfCrystal(c, S.kinds[i], x, cy); }
+    c.globalAlpha = 1; c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3760,6 +3823,7 @@
     if (id === 'ellipseboard' && !still) A.ellipseBoardLive(c, x, y, t || 0);
     if (id === 'signalflags' && !still) A.signalFlagsLive(c, x, y, t || 0);
     if (id === 'planisphere' && !still) A.planisphereLive(c, x, y, t || 0);
+    if (id === 'snowframe' && !still) A.snowFrameLive(c, x, y, t || 0);
     if (id === 'blinker') A.blinkerLive(c, x, y, t || 0);
     if (id === 'geardraw') A.gearDrawLive(c, x, y, t || 0);
     if (id === 'lungmodel') A.lungModelLive(c, x, y, t || 0);
