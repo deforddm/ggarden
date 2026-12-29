@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.424.1';
+  GG.VERSION = '1.425.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.425.0', title: 'Monet, Vermeer, Seurat or O’Keeffe?',
+      lines: [
+        'A new table, the painters board, stands west of the house, in the savanna.',
+        'Each day three cards come up about four famous painters: Claude Monet from France, Johannes Vermeer from the Netherlands, Georges Seurat from France and Georgia O’Keeffe from the United States. Say which painter each card is about.',
+        'On the board, the one you are looking for comes to life: water lilies open one by one under Monet’s green bridge, the light comes in through the window of one of Vermeer’s rooms, Seurat’s river picture is painted dot by dot, and one of O’Keeffe’s flowers grows until it fills the whole picture.',
+        'After the three cards, there is a question a day about famous painters, and twelve facts for your notebook, under Light and sound.'
+      ]
+    },
     {
       v: '1.424.1', title: 'A Black Forest hat to wear',
       lines: [

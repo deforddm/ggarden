@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Monet, Vermeer, Seurat or O'Keeffe? (v1.425)** - a painters board, four
+  famous painters, `src/game/painters.js` (`GG.Painters`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen `painters`,
+  ids `xa-`), at the 352nd table slot, on the rules of all 14, west of the
+  house at -3960,1000 in the savanna, about 4,080 px away. Three cards for
+  each of four: Claude Monet (Impressionism named after his Impression,
+  Sunrise; his water garden with its green bridge in the Japanese style; the
+  same view painted many times to catch the changing light), Johannes
+  Vermeer (only 34 paintings agreed by everyone to be his; rooms at home lit
+  by a window on the left; the costly blue ultramarine, made from lapis
+  lazuli), Georges Seurat (tiny dots of colour that the eye blends together;
+  La Grande Jatte, painted from 1884 to 1886; the lady with a pet monkey on
+  a lead in it) and Georgia O'Keeffe (flowers painted big so that busy
+  people would stop to look; clouds seen from aeroplane windows; the patio
+  wall and door of her house in New Mexico). The pictures share picture
+  frames, lily pads and water lilies that open, Monet's green bridge, poplar
+  trees, a jug, a room in Vermeer's way whose window lets the light in, a
+  fixed list of dots for Seurat's river picture, a big flower that opens, a
+  lady with a sunshade and a little pet monkey (`frame`, `pad`, `lily`,
+  `bridge`, `poplar`, `jug`, `room`, `dotted`, `bigFlower`, `lady`,
+  `monkey`). The board is four little windows, and the card's one lights up
+  in gold and comes to life: three water lilies open one after another under
+  the green bridge (`GG.Painters.opening(f, i)`), the light comes in through
+  the window of one of Vermeer's rooms (`shining`), Seurat's river picture
+  is painted dot by dot (`dotting`), and one of O'Keeffe's flowers grows
+  until it fills the picture (`growing`). Eight questions, one a day, and
+  twelve facts in the notebook under Light and sound. Facts from Wikipedia
+  on Claude Monet, his garden at Giverny, the Water Lilies, Johannes
+  Vermeer, the Girl with a Pearl Earring, Georges Seurat, A Sunday Afternoon
+  on the Island of La Grande Jatte, Georgia O'Keeffe, her flower paintings
+  and Sky Above Clouds. Test: `tests28560/painters.js` (outside the repo).
+
 * **A Black Forest hat to wear (v1.424.1)** - after the famous forests
   board, a Black Forest hat in My character, under Accessory (`bobblehat` in
   `GG.LOOKS.ACCS`, `src/data/looks.js`, right after the sun hat): a wide
