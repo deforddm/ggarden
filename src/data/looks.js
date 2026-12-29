@@ -163,6 +163,7 @@
       { id: 'antlers', name: 'Antlers' },
       { id: 'cap', name: 'Cap' },
       { id: 'sunhat', name: 'Sun hat' },
+      { id: 'bobblehat', name: 'Black Forest hat' },   // v1.424.1
       { id: 'glasses', name: 'Glasses' },
       { id: 'bandana', name: 'Bandana' }
     ],

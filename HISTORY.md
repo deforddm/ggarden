@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.422 brought, as the game's What's new card said it at the time. From 1.422 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.423 brought, as the game's What's new card said it at the time. From 1.423 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.422.1: A ship’s compass for your home
+
+- In Things, for 25 sparkles, there is now a ship’s compass for your home: a brass bowl in a little wooden box, with a compass card floating inside it.
+- Now and then its card swings round, then slows and settles back on north. The liquid in the bowl slows it down, and the ring it hangs in keeps it level.
+- On a ship, a compass like this stood in front of the person steering, in a stand called a binnacle. By 1860, Edward Samuel Ritchie had made the first liquid-filled ship’s compass that worked well.
+
+## 1.422.0: Compass, astrolabe, sextant or chronometer?
+
+- A new table, the navigation board, stands west of the house, in the badlands.
+- Each day three cards come up about four tools that sailors used to find their way at sea: the magnetic compass, the mariner’s astrolabe, the sextant and the marine chronometer. Say which tool each card is about.
+- On the board, the one you are looking for comes to life: a compass needle swings and settles on north, an astrolabe’s arm turns up to sight the Sun, a sextant brings the Sun down to sit on the horizon, and a chronometer’s face stays level as the ship rolls.
+- After the three cards, there is a question a day about finding the way at sea, and twelve facts for your notebook, under Shapes and measures.
 
 ## 1.421.1: An ant farm for your home
 

@@ -1141,6 +1141,23 @@
       if (side) { antler(-2.0, -35.8, -1, '#8a6440', '#5a3e24'); antler(2.4, -37.2, -1, ANTLER, ANTLER_D); }
       else { antler(-5.4, -35.4, -1, ANTLER, ANTLER_D); antler(5.4, -35.4, 1, ANTLER, ANTLER_D); }
       c.restore();
+    } else if (a === 'bobblehat') {
+      /* v1.424.1: a Black Forest hat, after the famous forests board: a
+         wide white straw hat with big round bobbles on top, in the
+         accessory's colour (Wikipedia, Black Forest: the Bollenhut, the
+         region's traditional hat, with red bobbles, or black ones for
+         married women), seen from the front, the side or behind; it comes
+         off for the riding helmet, as the cap and the sun hat do */
+      if (o.noHat) return;
+      var bs = '#f8f2e0', bsD = '#dcceaa', bsL = '#fffdf4', hy4 = -31.4, bxo = side ? 0.8 : 0, sq = side ? 0.72 : 1;
+      shade3(c, function (c) { ell(c, bxo, hy4 + 0.8, 15.4, side ? 3.4 : 3.8); }, bs, bsD, bsL, 0.7);
+      shade3(c, function (c) { c.moveTo(bxo - 7.2, hy4 + 0.6); c.ellipse(bxo, hy4 + 0.6, 7.2, 4.4, 0, Math.PI, TAU); c.closePath(); }, bs, bsD, bsL);
+      /* the bobbles, the back ones first */
+      var BB = [[-2.4, -8.6], [2.4, -8.6], [-7, -5.6], [-2.4, -5.8], [2.4, -5.8], [7, -5.6], [-9.4, -2.4], [-4.7, -2.8], [0, -3], [4.7, -2.8], [9.4, -2.4]];
+      for (var bi = 0; bi < BB.length; bi++) {
+        var bbx = bxo + BB[bi][0] * sq, bby = hy4 + BB[bi][1];
+        shade3(c, function (c) { ell(c, bbx, bby, 2.5, 2.4); }, R.acc, R.accD, R.accL, 0.6);
+      }
     } else if (a === 'cap') {
       if (o.noHat) return;
       var capC = R.acc, capD = R.accD;
@@ -1384,9 +1401,10 @@
       } else {
         blink = Math.sin(t * 0.9) > 0.985;
       }
-      /* only a cap or a sun hat comes off for the riding helmet; every other
-         look uses the very same poses, so riding costs no new drawing */
-      var noHat = !!opts.noHat && (look.acc === 'cap' || look.acc === 'sunhat');
+      /* only a cap or a sun hat comes off for the riding helmet (v1.424.1:
+         and the Black Forest hat); every other look uses the very same
+         poses, so riding costs no new drawing */
+      var noHat = !!opts.noHat && (look.acc === 'cap' || look.acc === 'sunhat' || look.acc === 'bobblehat');
       var img = this.sprite(look, dir || 'down', frame, blink, S, noHat, true);
       var bob = opts.bob || 0, lean = opts.lean || 0;
       c.save();

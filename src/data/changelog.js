@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.424.0';
+  GG.VERSION = '1.424.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.424.1', title: 'A Black Forest hat to wear',
+      lines: [
+        'In My character, under Accessory, there is now a Black Forest hat to wear: a wide white straw hat with big round bobbles on top, in the colour you pick.',
+        'It is like the Bollenhut, the traditional hat of the Black Forest in Germany, whose bobbles are red for women who are not married and black for married women.',
+        'Like the cap and the sun hat, it comes off when you ride, so the riding helmet can go on.'
+      ]
+    },
     {
       v: '1.424.0', title: 'Amazon, Black Forest, Sherwood or Daintree?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: an organ’s pipes sound one after another for Bach, a barge full of musicians goes up the Thames for Handel, a tree goes from spring to winter for Vivaldi, and the stars come out one by one for Mozart.',
         'After the three cards, there is a question a day about the composers, and twelve facts for your notebook, under Light and sound.'
       ]
-    },
-    {
-      v: '1.422.1', title: 'A ship’s compass for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a ship’s compass for your home: a brass bowl in a little wooden box, with a compass card floating inside it.',
-        'Now and then its card swings round, then slows and settles back on north. The liquid in the bowl slows it down, and the ring it hangs in keeps it level.',
-        'On a ship, a compass like this stood in front of the person steering, in a stand called a binnacle. By 1860, Edward Samuel Ritchie had made the first liquid-filled ship’s compass that worked well.'
-      ]
-    },
-    {
-      v: '1.422.0', title: 'Compass, astrolabe, sextant or chronometer?',
-      lines: [
-        'A new table, the navigation board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four tools that sailors used to find their way at sea: the magnetic compass, the mariner’s astrolabe, the sextant and the marine chronometer. Say which tool each card is about.',
-        'On the board, the one you are looking for comes to life: a compass needle swings and settles on north, an astrolabe’s arm turns up to sight the Sun, a sextant brings the Sun down to sit on the horizon, and a chronometer’s face stays level as the ship rolls.',
-        'After the three cards, there is a question a day about finding the way at sea, and twelve facts for your notebook, under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.422.1 A ship’s compass for your home',
+    '1.422.0 Compass, astrolabe, sextant or chronometer?',
     '1.421.1 An ant farm for your home',
     '1.421.0 Channel, Gotthard, Seikan or Thames Tunnel?',
     '1.420.1 A periodic table for your home',

@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A Black Forest hat to wear (v1.424.1)** - after the famous forests
+  board, a Black Forest hat in My character, under Accessory (`bobblehat` in
+  `GG.LOOKS.ACCS`, `src/data/looks.js`, right after the sun hat): a wide
+  white straw hat with eleven big round bobbles on top, in the accessory's
+  colour, the back ones drawn first, seen from the front, the side (its
+  bobbles closer together) or behind (`src/render/playerart.js`, `drawAcc`).
+  Like the cap and the sun hat, it comes off for the riding helmet. Its tile
+  in My character shows a little more above the head, as the cat ears' does,
+  so the top bobbles show (`src/ui/charselect.js`). From Wikipedia on the
+  Black Forest: the Bollenhut, the region's traditional hat, with red
+  bobbles for unmarried women and black ones for married women. What's new
+  now keeps only the names of 1.422.0 and 1.422.1 (their words are in
+  `HISTORY.md`). Test: `tests28540/bobblehat.js` (outside the repo); the
+  antlers test (`tests26480/antlers.js`) now counts at least ten
+  accessories, not exactly ten.
+
 * **Amazon, Black Forest, Sherwood or Daintree? (v1.424)** - a famous
   forests board, four of the most famous forests in the world,
   `src/game/forests.js` (`GG.Forests`, on `GG.pickTable` with its usual
