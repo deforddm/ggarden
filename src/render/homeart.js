@@ -5250,6 +5250,90 @@
       c.fillStyle = S.bead; circ(c, bx, by, 1.3); c.fillStyle = S.beadL; circ(c, bx - 0.4, by - 0.4, 0.5);
     });
   };
+  /* v1.417.1: after the knots board, a knotted plant hanger for her wall:
+     a little wooden ring on a nail, and four cream cords tied in three rows
+     of square knots, the same knot as the reef knot, which then part to
+     hold a clay pot with a trailing green plant in it, and gather in a
+     little knot and a tassel below. The whole hanger sways gently on its
+     nail, and its trailing stems a little more (still for less motion).
+     Knotting like this is called macrame (Wikipedia, Macrame: a textile
+     made by knotting, not weaving or knitting; its main knots are the
+     square knot, or reef knot, and forms of hitching; sailors made it
+     while they were not busy at sea, and called it square knotting; in
+     the 1970s it was used for wall hangings and plant hangers). The nail
+     is painted once (ITEM.planthanger); the rest is drawn live
+     (A.plantHangerLive). */
+  var PHG = { nail: -67, ring: -62, cords: [-7.5, -2.5, 2.5, 7.5], rows: [-50, -44, -38],
+    potTop: -26, potBot: -13, potW: 11, potWb: 8, gather: -9,
+    cord: '#efe4cc', cordD: '#b8a888', pot: '#c8703f', potD: '#9a5028', potL: '#dc8a58', leaf: '#4f9a4a', leafL: '#6ab85a', wood: '#a8784a' };
+  A.PLANT_HANGER = PHG;
+  /* at time t: how far the hanger has swung on its nail (ang, radians) and
+     how far its trailing stems swing (trail); both 0 for less motion */
+  A.plantHangerAt = function (t) {
+    var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced()), tt = +t || 0;
+    if (!isFinite(tt)) tt = 0;
+    if (calm) return { ang: 0, trail: 0 };
+    var ang = 0.045 * Math.sin(tt * 1.7) + 0.015 * Math.sin(tt * 0.63 + 1.1);
+    return { ang: ang, trail: 0.12 * Math.sin(tt * 1.7 - 0.6) };
+  };
+  ITEM.planthanger = function (c, x, y) {
+    c.fillStyle = 'rgba(60,35,15,0.14)'; circ(c, x + 0.6, y + PHG.nail + 0.8, 1.6);
+    c.fillStyle = '#8a8a90'; circ(c, x, y + PHG.nail, 1.3);
+  };
+  /* one square knot, its middle at (x, y): a little bump over two cords */
+  function squareKnot(c, x, y) {
+    c.fillStyle = PHG.cordD; rr(c, x - 3.4, y - 1.9, 6.8, 3.8, 1.8);
+    c.fillStyle = PHG.cord; rr(c, x - 2.9, y - 1.5, 5.8, 3, 1.4);
+    nib(c, PHG.cordD, 0.4); sline(c, x, y - 1.3, x, y + 1.3);
+  }
+  function cordLine(c, pts) {
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    nib(c, PHG.cordD, 1.5); pen(c, pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.stroke();
+    nib(c, PHG.cord, 0.9); pen(c, pts[0][0], pts[0][1]); for (var j = 1; j < pts.length; j++) c.lineTo(pts[j][0], pts[j][1]); c.stroke();
+  }
+  /* a trailing stem from (x, y), hanging down and out to side d, swung by a */
+  function trailStem(c, x, y, d, len, a) {
+    var pts = [], k;
+    for (k = 0; k <= 6; k++) { var u = k / 6; pts.push([x + d * (2 + u * 4.5) * Math.sin(u * 1.6) + Math.sin(a) * len * u * u, y + u * len]); }
+    nib(c, '#3a7a3a', 0.7); pen(c, pts[0][0], pts[0][1]); for (k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]); c.stroke();
+    for (k = 1; k < pts.length; k++) { var side = k % 2 ? 1 : -1; c.fillStyle = k % 2 ? PHG.leaf : PHG.leafL; leafShape(c, pts[k][0], pts[k][1], 4.6, 2.4, Math.PI / 2 + side * 1.0 - d * 0.3 + a); }
+  }
+  A.plantHangerLive = function (c, x, y, t) {
+    var S = PHG, M = A.plantHangerAt(t), ny = y + S.nail, i, k;
+    c.save(); c.translate(x, ny); c.rotate(M.ang); c.translate(-x, -ny);
+    var X = S.cords.map(function (d) { return x + d; }), r0 = y + S.rows[0], r1 = y + S.rows[1], r2 = y + S.rows[2];
+    /* the ring on the nail */
+    nib(c, S.wood, 1.3); c.beginPath(); c.arc(x, y + S.ring, 2.6, 0, TAU); c.stroke();
+    /* the four cords, drawing together at each row's knots */
+    var pt = y + S.potTop;
+    cordLine(c, [[x - 1, y + S.ring + 2.4], [X[0], r0 - 4], [X[0] + 0.8, r0], [X[0], r1], [X[0] + 0.8, r2], [x - S.potW - 0.5, pt]]);
+    cordLine(c, [[x + 1, y + S.ring + 2.4], [X[3], r0 - 4], [X[3] - 0.8, r0], [X[3], r1], [X[3] - 0.8, r2], [x + S.potW + 0.5, pt]]);
+    cordLine(c, [[x - 0.4, y + S.ring + 2.6], [X[1], r0 - 4], [X[1] - 0.8, r0], [X[1] + 1.2, r1], [X[1] - 0.8, r2], [x - 4.5, pt]]);
+    cordLine(c, [[x + 0.4, y + S.ring + 2.6], [X[2], r0 - 4], [X[2] + 0.8, r0], [X[2] - 1.2, r1], [X[2] + 0.8, r2], [x + 4.5, pt]]);
+    squareKnot(c, x - 5, r0); squareKnot(c, x + 5, r0);
+    squareKnot(c, x, r1);
+    squareKnot(c, x - 5, r2); squareKnot(c, x + 5, r2);
+    /* the plant's upright leaves, behind the pot's rim */
+    var lv = [[-0.5, -2.3, 8], [0.5, -0.9, 8.5], [-2.5, -1.9, 6.5], [2.5, -1.2, 6.5], [0, -1.57, 9]];
+    for (k = 0; k < lv.length; k++) { c.fillStyle = k % 2 ? S.leafL : S.leaf; leafShape(c, x + lv[k][0] * 2, pt - 0.5, lv[k][2], 2.6, lv[k][1] + M.trail * 0.3); }
+    /* the clay pot, with its rim */
+    c.fillStyle = S.pot; pen(c, x - S.potW, pt); c.lineTo(x + S.potW, pt); c.lineTo(x + S.potWb, y + S.potBot); c.lineTo(x - S.potWb, y + S.potBot); shut(c);
+    c.fillStyle = S.potD; pen(c, x + S.potW - 3, pt); c.lineTo(x + S.potW, pt); c.lineTo(x + S.potWb, y + S.potBot); c.lineTo(x + S.potWb - 2.4, y + S.potBot); shut(c);
+    c.fillStyle = S.potL; rr(c, x - S.potW - 1, pt - 1.5, 2 * S.potW + 2, 3.4, 1);
+    /* the cords on the front of the pot, meeting below it */
+    var gy = y + S.gather;
+    cordLine(c, [[x - S.potW - 0.5, pt], [x - S.potWb - 0.8, y + S.potBot], [x - 1, gy]]);
+    cordLine(c, [[x + S.potW + 0.5, pt], [x + S.potWb + 0.8, y + S.potBot], [x + 1, gy]]);
+    cordLine(c, [[x - 4.5, pt], [x - 3.2, y + S.potBot + 0.5], [x - 0.5, gy]]);
+    cordLine(c, [[x + 4.5, pt], [x + 3.2, y + S.potBot + 0.5], [x + 0.5, gy]]);
+    /* the stems trailing over the rim */
+    trailStem(c, x - S.potW + 1, pt, -1, 13, M.trail);
+    trailStem(c, x + S.potW - 1, pt, 1, 9, M.trail);
+    /* the knot that gathers the cords, and the tassel */
+    c.fillStyle = S.cordD; rr(c, x - 2.6, gy - 1.2, 5.2, 3.6, 1.4); c.fillStyle = S.cord; rr(c, x - 2.1, gy - 0.8, 4.2, 2.8, 1.1);
+    for (i = -3; i <= 3; i++) cordLine(c, [[x + i * 0.4, gy + 2.2], [x + i * 0.75, y - 1.2]]);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5342,6 +5426,7 @@
     if (id === 'modeljunk') A.modelJunkLive(c, x, y, still ? MJK.rise + 1 : t || 0);   // in Things, with its sails up
     if (id === 'sapling') A.saplingLive(c, x, y, t || 0, still);   // in Things, half grown
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
+    if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };

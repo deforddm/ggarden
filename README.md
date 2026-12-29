@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A knotted plant hanger for your home (v1.417.1)** - after the knots
+  board, in Things, for 25 sparkles, a knotted plant hanger for her wall
+  (`planthanger`, `wall: 1`): a little wooden ring on a nail, four cream
+  cords tied in three rows of square knots, the same knot as the reef
+  knot, which then part to hold a clay pot with a trailing green plant in
+  it, and gather in a little knot and a tassel below. The whole hanger
+  sways gently on its nail, and its trailing stems a little more, still
+  for less motion (`GG.HomeArt.plantHangerAt(t)`). The nail is painted
+  once with the room (`ITEM.planthanger`); the rest is drawn live over it
+  (`GG.HomeArt.plantHangerLive`, from `House.drawWallLive`). From
+  Wikipedia on macrame: a textile made by knotting rather than weaving or
+  knitting, whose main knots are the square knot, or reef knot, and forms
+  of hitching; sailors made it while they were not busy at sea, and called
+  it square knotting; in the 1970s it was used for wall hangings and plant
+  hangers. What's new now keeps only the names of 1.415.0 and 1.415.1
+  (their words are in `HISTORY.md`). Test: `tests28260/planthanger.js`
+  (outside the repo).
 * **Reef knot, bowline, clove hitch or figure-eight? (v1.417)** - a knots
   board, four knots sailors and climbers use, `src/game/knots.js`
   (`GG.Knots`, on `GG.pickTable` with its usual answers and buttons, save

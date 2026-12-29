@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.417.0';
+  GG.VERSION = '1.417.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.417.1', title: 'A knotted plant hanger for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a knotted plant hanger for your wall: a little pot plant held up by cords tied in rows of knots, which sways gently on its nail.',
+        'Its knots are square knots, which is another name for the reef knot. Knotting cords like this is called macrame, and its main knots are the square knot and the half hitch.',
+        'Sailors made things this way while they were not busy at sea, and called it square knotting.'
+      ]
+    },
     {
       v: '1.417.0', title: 'Reef knot, bowline, clove hitch or figure-eight?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: the Beagle sails across the sea, living things are sorted into their groups, a pea pod opens to show three yellow peas and one green, and a caterpillar turns into a pupa and then a butterfly.',
         'After the three cards, there is a question a day about naturalists, and twelve facts for your notebook, under Animals.'
       ]
-    },
-    {
-      v: '1.415.1', title: 'A bean machine for your home',
-      lines: [
-        'In Things, for 25 sparkles: a bean machine for your cottage, an upright wooden board behind glass, with rows of pegs and seven slots at the bottom.',
-        'Little beads drop in at the top, one at a time. At each peg a bead is just as likely to bounce left as right, so most end up in the middle slots and only a few at the edges.',
-        'The slots fill up into a hump shape, called a bell curve. When all the beads have fallen, it starts again.'
-      ]
-    },
-    {
-      v: '1.415.0', title: 'Eiffel, Pisa, CN Tower or Burj Khalifa?',
-      lines: [
-        'A new table, the famous towers board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four famous towers: the Eiffel Tower in Paris, the Leaning Tower of Pisa, the CN Tower in Toronto and the Burj Khalifa in Dubai. Say which tower each card is about.',
-        'On the board, the tower you are looking for comes to life: radio signals go out from the Eiffel Tower, a line dropped from the top of the Leaning Tower lands beside its foot, a helicopter lifts a piece to the top of the CN Tower, and a lift races up the Burj Khalifa.',
-        'After the three cards, there is a question a day about famous towers, and twelve facts for your notebook, under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.415.1 A bean machine for your home',
+    '1.415.0 Eiffel, Pisa, CN Tower or Burj Khalifa?',
     '1.414.1 A hot-air balloon over the garden',
     '1.414.0 Balloon, airship, glider or helicopter?',
     '1.413.1 The Space Station in your window',

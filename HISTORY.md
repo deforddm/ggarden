@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.415 brought, as the game's What's new card said it at the time. From 1.415 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.416 brought, as the game's What's new card said it at the time. From 1.416 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.415.1: A bean machine for your home
+
+- In Things, for 25 sparkles: a bean machine for your cottage, an upright wooden board behind glass, with rows of pegs and seven slots at the bottom.
+- Little beads drop in at the top, one at a time. At each peg a bead is just as likely to bounce left as right, so most end up in the middle slots and only a few at the edges.
+- The slots fill up into a hump shape, called a bell curve. When all the beads have fallen, it starts again.
+
+## 1.415.0: Eiffel, Pisa, CN Tower or Burj Khalifa?
+
+- A new table, the famous towers board, stands west of the house, in the badlands.
+- Each day three cards come up about four famous towers: the Eiffel Tower in Paris, the Leaning Tower of Pisa, the CN Tower in Toronto and the Burj Khalifa in Dubai. Say which tower each card is about.
+- On the board, the tower you are looking for comes to life: radio signals go out from the Eiffel Tower, a line dropped from the top of the Leaning Tower lands beside its foot, a helicopter lifts a piece to the top of the CN Tower, and a lift races up the Burj Khalifa.
+- After the three cards, there is a question a day about famous towers, and twelve facts for your notebook, under Shapes and measures.
 
 ## 1.414.1: A hot-air balloon over the garden
 
