@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.388.1';
+  GG.VERSION = '1.389.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.389.0', title: 'Peak, ridge, valley or saddle?',
+      lines: [
+        'A new table, the hill shapes board, stands south-west of the house, in the desert.',
+        'Each day three cards come up, like contour lines that make rings like a target, rain that runs off two ways or the low point where a road crosses the mountains. Say which of four shapes of hilly land it is about.',
+        'Then that one comes to life in one of four windows, from a walker on the top to a road over the dip. And there is a question about hills and maps, each day.'
+      ]
+    },
     {
       v: '1.388.1', title: 'Signal flags for your home',
       lines: [

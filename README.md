@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Peak, ridge, valley or saddle? (v1.389)** - a hill shapes board, the
+  four shapes that hilly land makes and how a map shows them with contour
+  lines, `src/game/hillshapes.js` (`GG.HillShapes`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `hillshapes`, ids `ut-`), at the 316th table slot, on the rules of all
+  14, south-west of the house at -3080,1280 in the desert, about 3,340 px
+  away. Three cards for each of four: peak (its contour lines make rings
+  inside rings, like a target; from its very top every step goes
+  downhill; how much it stands out, its prominence, measured down to the
+  lowest point you must cross to reach higher ground), ridge (long and
+  narrow, its sides sloping away from a narrow crest; rain on each side
+  running off a different way, as a drainage divide; its contour lines
+  side by side, one set on each side), valley (on a map its contour lines
+  bend into Vs that point upstream; a long low place between hills, often
+  with a river along the bottom; a river's V shape and a glacier's U) and
+  saddle (the lowest place on the high ground joining two summits; the
+  land rising in front and behind and falling away to each side, as a
+  riding saddle curves; roads, tracks and railways over mountains crossing
+  there, the high point of the pass). The board is four little windows,
+  and the card's one lights up in gold and comes to life: a walker climbs
+  to the top (`GG.HillShapes.climb(t)`), a walker walks along the crest
+  (`GG.HillShapes.along(t)`), a river's ripples flow along the valley
+  floor (`GG.HillShapes.flow(t)`) and a car drives up and over the dip
+  (`GG.HillShapes.drive(t)`). Eight questions, one a day, and fourteen
+  facts in the notebook under Landscapes. Facts from the Ordnance Survey's
+  MapZone on relief and contours, a physical geology lab book and
+  LibreTexts on reading contour maps, and Wikipedia on summits, ridges,
+  drainage divides, valleys and saddles. Test: `tests27100/hillshapes.js`
+  (outside the repo).
+
 * **Signal flags for your home (v1.388.1)** - after the codes board, a
   string of flags for the cottage wall, in Decorate my home under Things
   (`signalflags`, 25 sparkles, for the wall, with a New label): four of
