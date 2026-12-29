@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.414 brought, as the game's What's new card said it at the time. From 1.414 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.415 brought, as the game's What's new card said it at the time. From 1.415 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.414.1: A hot-air balloon over the garden
+
+- On a dry day, look up now and then: in the late morning and again in the afternoon, a striped hot-air balloon drifts slowly across the sky over the garden, with its shadow far below.
+- The air in its big bag is warmed, so it is lighter than the cooler air around it. It cannot really be steered, so it goes wherever the wind takes it. The first time you see it, a note tells you how it floats.
+
+## 1.414.0: Balloon, airship, glider or helicopter?
+
+- A new table, the flying machines board, stands west of the house, in the badlands.
+- Each day three cards come up, like goes with the wind, circling in thermals or flies backwards. Say which flying machine it is about: a hot-air balloon, an airship, a glider or a helicopter.
+- On the board, the one you are looking for comes to life: the balloon rises as warm air shimmers in it, the airship floats along with its propeller turning, the glider circles up in rising warm air, and the helicopter lifts straight up and hovers.
+- After the three cards, there is a question a day about flying machines, and twelve facts for your notebook, under Forces and magnets.
 
 ## 1.413.1: The Space Station in your window
 

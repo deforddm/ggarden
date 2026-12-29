@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.416.0';
+  GG.VERSION = '1.416.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.416.1', title: 'A floral clock by the gate',
+      lines: [
+        'Out through the garden gate, down on the grass to the right, there is now a floral clock: a round bed of flowers made into a clock face.',
+        'Its two hands, of low green hedge, turn round to show the time in your garden, the short one for the hours and the long one for the minutes.',
+        'Stand by it on a sunny day for a note about it. The first floral clock was planted in Edinburgh in 1903.'
+      ]
+    },
     {
       v: '1.416.0', title: 'Darwin, Linnaeus, Mendel or Merian?',
       lines: [
@@ -58,24 +66,10 @@
         'On the board, the tower you are looking for comes to life: radio signals go out from the Eiffel Tower, a line dropped from the top of the Leaning Tower lands beside its foot, a helicopter lifts a piece to the top of the CN Tower, and a lift races up the Burj Khalifa.',
         'After the three cards, there is a question a day about famous towers, and twelve facts for your notebook, under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.414.1', title: 'A hot-air balloon over the garden',
-      lines: [
-        'On a dry day, look up now and then: in the late morning and again in the afternoon, a striped hot-air balloon drifts slowly across the sky over the garden, with its shadow far below.',
-        'The air in its big bag is warmed, so it is lighter than the cooler air around it. It cannot really be steered, so it goes wherever the wind takes it. The first time you see it, a note tells you how it floats.'
-      ]
-    },
-    {
-      v: '1.414.0', title: 'Balloon, airship, glider or helicopter?',
-      lines: [
-        'A new table, the flying machines board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like goes with the wind, circling in thermals or flies backwards. Say which flying machine it is about: a hot-air balloon, an airship, a glider or a helicopter.',
-        'On the board, the one you are looking for comes to life: the balloon rises as warm air shimmers in it, the airship floats along with its propeller turning, the glider circles up in rising warm air, and the helicopter lifts straight up and hovers.',
-        'After the three cards, there is a question a day about flying machines, and twelve facts for your notebook, under Forces and magnets.'
-      ]
     }
   ].concat([
+    '1.414.1 A hot-air balloon over the garden',
+    '1.414.0 Balloon, airship, glider or helicopter?',
     '1.413.1 The Space Station in your window',
     '1.413.0 Sputnik 1, Voyager 1, Hubble or the ISS?',
     '1.412.1 A redwood sapling for your home',

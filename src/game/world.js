@@ -270,7 +270,8 @@
      painted before anything that walks, and never sorted by depth. */
   var FLAT = { lilypad: 1, wetrock: 1, pebbles: 1, kelp: 1, soilCrust: 1, snowPatch: 1,
     duckweed: 1, petalDrift: 1, scabPothole: 1, currentRipple: 1, acorns: 1,
-    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1, rockSpot: 1, leafSpot: 1 };
+    tennisBall: 1, dogBowl: 1, boneToy: 1, dipDeck: 1, trackMud: 1, rockSpot: 1, leafSpot: 1,
+    floralclock: 1 };   // v1.416.1: the floral clock's bed lies flat on the grass, under her feet
 
   var MS = 8;   // water mask resolution, in pixels
 
@@ -1101,6 +1102,13 @@
          GG.FX.anemoA) */
       this.anemometer = { type: 'anemometer', x: HOUSE.x - 130, y: HOUSE.y + 124, r: 22, seed: 0.5, solid: true, rad: 5 };
       self.props.push(this.anemometer); self._addSolid(this.anemometer);
+      /* (v1.416.1) and, after the naturalists board, a floral clock: a
+         round bed of flowers on the grass, down from the gate and to the
+         right of the way out, set down the same way and flat, so not
+         solid; its hands show the time (GG.FloralClock). The flowers and
+         tufts that grew just where the bed is go, below */
+      this.floralclock = { type: 'floralclock', x: HOUSE.x + 70, y: HOUSE.y + 206, r: 34, seed: 0.5, solid: false, rad: 0 };
+      self.props.push(this.floralclock);
 
       add('sign', 4180, 1660, 26, false, 0, { label: 'Meadow' });
       add('sign', 5400, 1860, 26, false, 0, { label: 'Woods' });
@@ -1164,10 +1172,12 @@
 
       /* (v1.375.1) the flowers, tufts and reeds that grew just where the
          prairie dogs' mounds are go, once everything has been set down */
-      var PDT = this.prairiedogs;
+      var PDT = this.prairiedogs, FCL = this.floralclock;
       for (var q = this.props.length - 1; PDT && q >= 0; q--) {
         var o = this.props[q];
         if (!o.solid && (o.type === 'flower' || o.type === 'grassTuft' || o.type === 'reed') && Math.abs(o.x - PDT.x) < 46 && Math.abs(o.y - PDT.y) < 24) this.props.splice(q, 1);
+        /* (v1.416.1) and those where the floral clock's bed is */
+        else if (FCL && !o.solid && (o.type === 'flower' || o.type === 'grassTuft' || o.type === 'reed') && Math.abs(o.x - FCL.x) < 48 && Math.abs(o.y - FCL.y) < 28) this.props.splice(q, 1);
       }
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;

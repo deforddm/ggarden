@@ -215,6 +215,24 @@
      they sit still. The first time she stands by them, by day, a note
      says what they are doing */
   var PD_NEAR = 110, PD_TELL = 1.5;
+  /* v1.416.1: and, after the naturalists board, a floral clock in the
+     grass below the gate: a round bed of flowers made into a clock face,
+     its two hands turning to show the time in the garden (Wikipedia,
+     Floral clock: a large clock whose face is made of carpet bedding,
+     usually in a park, with the works under the flower bed; the first was
+     planted in Edinburgh in 1903, in West Princes Street Gardens, with only
+     an hour hand, and a minute hand was added the next year). The first
+     time she stands by it, by day, for FC_TELL seconds, a note says what it
+     is */
+  var FC_NEAR = 100, FC_TELL = 1.5;
+  GG.FloralClock = {
+    /* where its hands point at m minutes past midnight, in turns from twelve o'clock, clockwise */
+    hands: function (m) {
+      var mm = +m; if (!isFinite(mm)) mm = 0; mm = ((mm % 1440) + 1440) % 1440;
+      return { hour: (mm / 60 % 12) / 12, minute: (mm % 60) / 60 };
+    },
+    now: function () { return GG.FloralClock.hands(GG.Time ? GG.Time.minutes : 0); }
+  };
   var PrairieDogs = GG.PrairieDogs = {
     N: 3, EVERY: 8, GAP: 0.4, RISE: 0.25, HOLD: 0.5, FALL: 0.35,
     /* the wave that is on at clock time t: its number k, and when it began */
@@ -316,6 +334,7 @@
     kfSeen: 0,         // and how long she has been looking at it, by day
     sbSeen: 0,         // v1.414.1: how long she has watched the balloon in the sky
     pdT: 0,            // and how long she has stood by them, by day
+    fcT: 0,            // v1.416.1: how long she has stood by the floral clock, by day
     _turbineClock: 0,
     raftSeen: 0,       // and how long she has been looking at it, by day
     breezeT: 0, _breezeDir: null, _breezeCheck: 0,
@@ -475,6 +494,16 @@
         c.fillStyle = '#e8782a'; c.fillRect(-0.6, 5, 1, 2); c.fillRect(1.4, 5, 1, 2);
       }
       c.restore();
+    },
+    fcUpdate: function (dt, night) {
+      var W = GG.World, P = GG.Player, D = W && W.floralclock, S = GG.Save;
+      if (!D || !P || !S || !S.data || S.data.seenFloralClock) return;
+      if (night || Math.hypot(P.x - D.x, P.y - D.y) > FC_NEAR) { this.fcT = 0; return; }
+      this.fcT += dt;
+      if (this.fcT >= FC_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenFloralClock = true; S.save();
+        GG.UI.toast('A floral clock! Its face is a bed of flowers, and its hands turn round to tell the time. The first one was planted in Edinburgh in 1903, with only an hour hand. A minute hand was added the next year.', 6400);
+      }
     },
     pdUpdate: function (dt, night) {
       this.pdClock += dt;
@@ -824,6 +853,7 @@
       this.kfUpdate(dt, cam, vw, vh, night);   // v1.411.1
       this.sbUpdate(dt);   // v1.414.1
       this.pdUpdate(dt, night);   // v1.375.1
+      this.fcUpdate(dt, night);   // v1.416.1
       if (rain && splashes < 14) {
         var want = dt * 22;
         while (want > 0 && splashes < 14) {

@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A floral clock by the gate (v1.416.1)** - after the naturalists board,
+  a floral clock out through the garden gate, down on the grass to the
+  right of the way out (`World.floralclock`, at the house +70,+206, set
+  down without rolling the dice, so nothing else on the map moves; flat,
+  so she walks over it, and drawn with the flat props, under her feet; the
+  flowers and tufts that grew just where its bed is go): a round bed of
+  flowers made into a clock face, seen from a little above, with a border
+  of earth, a ring of flowers round its edge, a little bunch at each of
+  the twelve hours, bigger at twelve, three, six and nine, and two hands
+  of low green hedge, the short one for the hours and the long one for the
+  minutes, turned live to the garden's own time (`GG.FloralClock.hands(m)`
+  and `GG.FloralClock.now()` in `src/render/fx.js`; drawn by
+  `GG.Props.floralclock` in `src/render/propart.js`). The first time she
+  stands by it, by day, for a second and a half, a note says what it is
+  (`Save.data.seenFloralClock`). From Wikipedia on the floral clock: a
+  large clock whose face is made of carpet bedding, usually in a park,
+  with its works under the flower bed; the first was planted in Edinburgh
+  in 1903, in West Princes Street Gardens, with only an hour hand, and a
+  minute hand was added the next year. What's new now keeps only the names
+  of 1.414.0 and 1.414.1 (their words are in `HISTORY.md`). Test:
+  `tests28220/floralclock.js` (outside the repo).
 * **Darwin, Linnaeus, Mendel or Merian? (v1.416)** - a naturalists board,
   four people who studied living things, `src/game/naturalists.js`
   (`GG.Naturalists`, on `GG.pickTable` with its usual answers and buttons,

@@ -788,6 +788,35 @@
     c.beginPath(); c.moveTo(x - 1.6, cy + ry * 0.1); c.lineTo(x + 1.6, cy + ry * 0.1); c.lineTo(x + 1.6, cy - ry * 0.75); c.lineTo(x, cy - ry * 0.75 - r * 0.55); c.lineTo(x - 1.6, cy - ry * 0.75); c.closePath(); c.fill();
   };
 
+  /* v1.416.1: the floral clock in the grass below the gate: a round bed,
+     seen from a little above, with a border of earth, a ring of flowers
+     round its edge, a little bunch of flowers at each of the twelve hours
+     and two hands of low green hedge turning from the middle to show the
+     time (GG.FloralClock.now) */
+  P.floralclock = function (c, x, y, r) {
+    var rx = r * 1.1, ry = r * 0.6, k, a, H = GG.FloralClock ? GG.FloralClock.now() : { hour: 0, minute: 0 };
+    var cols = ['#e84a6a', '#ffd84a', '#ffffff', '#b46ae8'];
+    c.fillStyle = '#8a6a44'; ell(c, x, y + 1, rx + 3, ry + 2);
+    c.fillStyle = '#7cc45a'; ell(c, x, y, rx, ry);
+    /* the ring of flowers round its edge */
+    for (k = 0; k < 36; k++) { a = k / 36 * Math.PI * 2; c.fillStyle = cols[k % 2 ? 1 : 0]; ell(c, x + Math.sin(a) * rx * 0.9, y - Math.cos(a) * ry * 0.9, 1.6, 1.2); }
+    /* a bunch at each hour, bigger at twelve, three, six and nine */
+    for (k = 0; k < 12; k++) {
+      a = k / 12 * Math.PI * 2; var hx = x + Math.sin(a) * rx * 0.7, hy = y - Math.cos(a) * ry * 0.7, big = k % 3 === 0;
+      c.fillStyle = big ? '#ffffff' : '#b46ae8'; ell(c, hx, hy, big ? 2.6 : 1.8, big ? 1.8 : 1.3);
+      if (big) { c.fillStyle = '#ffd84a'; ell(c, hx, hy, 1, 0.8); }
+    }
+    /* the hands, of low hedge: the hour hand short and wide, the minute hand long */
+    var hand = function (turns, L, wd) {
+      var b = turns * Math.PI * 2, ex = x + Math.sin(b) * rx * L, ey = y - Math.cos(b) * ry * L;
+      nib(c, '#2a6a32', wd); c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.stroke();
+      nib(c, '#3e8a42', wd * 0.45); c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.stroke();
+    };
+    c.lineCap = 'round';
+    hand(H.hour, 0.4, 3.8); hand(H.minute, 0.76, 2.6);
+    c.fillStyle = '#c8c0b0'; ell(c, x, y, 2.6, 1.8);
+  };
+
   /* v1.353.1: the little wind turbine outside the fence: a slim pole on a
      base, and at its top a hub with three long blades, seen from the front,
      turned to GG.FX.turbineA */
