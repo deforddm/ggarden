@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.384.1';
+  GG.VERSION = '1.385.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.385.0', title: 'Circle, ellipse, parabola or hyperbola?',
+      lines: [
+        'A new table, the cone slices board, stands south-west of the house, in the desert.',
+        'Each day three cards come up, like the path of a thrown ball, the path a planet takes round the Sun or a curve that comes in two separate pieces. Say which of the four curves you get by slicing a cone it is about.',
+        'Then that one comes to life in one of four windows, from a dot going round a circle to a comet swinging past the Sun. And there is a question about cone slices, each day.'
+      ]
+    },
     {
       v: '1.384.1', title: 'A crow family mobile for your home',
       lines: [

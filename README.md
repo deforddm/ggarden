@@ -4921,6 +4921,37 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Circle, ellipse, parabola or hyperbola? (v1.385)** - a cone slices
+  board, the four curves you get by slicing a cone, the conic sections,
+  `src/game/coneslices.js` (`GG.ConeSlices`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `coneslices`, ids
+  `up-`), at the 312th table slot, on the rules of all 14, south-west of the house at -2960,1400 in the
+  desert, about 3,270 px away. Three cards for each of four: circle (a slice straight across a cone, parallel
+  to its base; every point the same distance from the centre; an orbit
+  with an eccentricity of zero), ellipse (a slice at a slant, right across
+  a cone, a closed oval; Kepler showed in 1609 that each planet goes round
+  the Sun in one; from any point on it the distances to its two foci add
+  up to the same), parabola (a slice parallel to a cone's sloping side, a
+  curve that never closes; a thrown ball flies along one, as Galileo found
+  in the early 1600s, and so do a fountain's jets; satellite dishes and
+  most big telescope mirrors are parabolas, so waves bounce to one point)
+  and hyperbola (a slice through both halves of a double cone, two
+  separate pieces, mirror images; the shadow of the tip of a sundial's
+  pointer can trace one over a day; comet Borisov came from beyond the
+  Solar System in 2019 on a hyperbolic path, too fast for the Sun to keep
+  it). Each slice picture shows the cone with the cut as a dashed line and
+  the curve it makes beside it. The board is four little windows, and the
+  card's one lights up in gold and comes to life: a dot goes round a
+  circle on its radius (`GG.ConeSlices.spin(t)`), a planet goes round its
+  ellipse with the Sun at one focus (`GG.ConeSlices.orbit(t)`), a ball is
+  thrown up along a parabola (`GG.ConeSlices.toss(t)`) and a comet swings
+  past the Sun along one branch of a hyperbola (`GG.ConeSlices.pass(t)`).
+  Eight questions, one a day, and fifteen facts in the notebook under
+  Shapes and measures. Facts from Wikipedia on conic sections, circles,
+  parabolas and hyperbolas, NASA Science on orbits and Kepler's laws, and
+  NASA (APOD and Hubble, 2019) on comet 2I/Borisov. Test:
+  `tests26940/coneslices.js` (outside the repo).
+
 * **A crow family mobile for your home (v1.384.1)** - after the crow
   family board, a mobile for the cottage wall, in Decorate my home under
   Things (`corvidmobile`, 25 sparkles, for the wall, with a New label): a
