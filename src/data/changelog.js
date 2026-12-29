@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.402.1';
+  GG.VERSION = '1.403.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.403.0', title: 'Mammoth, Son Doong, Lascaux or Eisriesenwelt?',
+      lines: [
+        'A new table, the famous caves board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like fish with no eyes, trees growing inside a cave or a dog called Robot. Say which cave it is about: Mammoth Cave, Son Doong, Lascaux or Eisriesenwelt.',
+        'On the board, the one you are looking for comes to life: a lamp maps a long winding passage, trees grow in a sunbeam that falls through a hole in a cave’s roof, a horse is painted on a cave wall, and icicles grow as cold wind blows into an ice cave.',
+        'After the three cards, there is a question a day about famous caves, and twelve facts for your notebook, under Landscapes.'
+      ]
+    },
     {
       v: '1.402.1', title: 'Glow-in-the-dark stars for your home',
       lines: [

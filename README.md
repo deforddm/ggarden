@@ -4921,6 +4921,39 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Mammoth, Son Doong, Lascaux or Eisriesenwelt? (v1.403)** - a famous
+  caves board, four of the most famous caves in the world,
+  `src/game/famouscaves.js` (`GG.FamousCaves`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `famouscaves`, ids
+  `vh-`), at the 330th table slot, on the rules of all 14, west of the
+  house at -3600,640 in the badlands, about 3,660 px away. Three cards for
+  each of four: Mammoth Cave (in Kentucky; more than 686 km of its
+  passages mapped, the longest known cave system; named for its wide, long
+  passages, not for woolly mammoths; two kinds of eyeless cavefish; a
+  national park since 1941), Son Doong (in Vietnam, near the border with
+  Laos; the largest known cave passage by volume; Ho Khanh found its
+  entrance on 10 December 1990; trees grow where dolines let sunlight in;
+  cave pearls as big as baseballs behind the Great Wall of Vietnam, a
+  flowstone wall 60 m high), Lascaux (near Montignac, in south-west
+  France; more than 600 paintings, 364 of them horses, in red, yellow and
+  black from minerals such as ochre and hematite, about 17,000 to 22,000
+  years old; Marcel Ravidat found its entrance on 12 September 1940, and
+  his dog was called Robot) and Eisriesenwelt (in Austria, near Werfen;
+  German for World of the Ice Giants; the largest ice cave in the world,
+  more than 42 km long, with only its first kilometre covered in ice; cold
+  winter winds freeze the melted snow that trickles in). The pictures
+  share a tree, a tiny explorer with a lamp, a cave-painting horse, an
+  icicle and a blobby cave outline (`tree`, `explorer`, `horse`, `icicle`,
+  `blob`). The board is four little windows, and the card's one lights up
+  in gold and comes to life (`GG.FamousCaves.beat(t)`,
+  `GG.FamousCaves.swell(t)`): a lamp goes along a long winding passage,
+  mapping it in gold as it goes (`GG.FamousCaves.along(f)`); trees grow in
+  a sunbeam falling through a hole in a cave's roof; a horse is painted on
+  a cave wall by a flickering lamp; and icicles grow as cold wind blows
+  into an ice cave. Eight questions, one a day, and twelve facts in the
+  notebook under Landscapes. Facts from Wikipedia on Mammoth Cave National
+  Park, Hang Son Doong, Lascaux and Eisriesenwelt. Test:
+  `tests27660/famouscaves.js` (outside the repo).
 * **Glow-in-the-dark stars for your home (v1.402.1)** - after the
   astronomers board, glow-in-the-dark stars in Things (`glowstars`, for
   the wall): six stars and a crescent moon stuck straight on to the wall.
