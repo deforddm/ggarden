@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A bamboo water fountain for your home (v1.406.1)** - after the plant
+  materials board, a bamboo water fountain in Things (`bamboofount`, for
+  the floor), of a kind used in Japanese gardens: a thin trickle of water
+  runs from a little bamboo spout into the open end of a bamboo tube,
+  which rests on a pivot with its closed end down on a stone; as it fills,
+  it tips, pours its water into a stone basin and swings back to strike
+  the stone with a clack, once every 6 seconds. The basin, the stone, the
+  posts and the spout are painted once (`ITEM.bamboofount`); the tube, the
+  water and the clack are drawn live (`GG.HomeArt.bambooFountLive`), where
+  `GG.HomeArt.bambooFountAt(t)` and `GG.HomeArt.bambooFountEnds(a)` put
+  them. From Wikipedia on the shishi-odoshi (a type of water fountain used
+  in Japanese gardens, a segmented tube, usually of bamboo, pivoted to one
+  side of its balance point; when it fills, it tips and the water pours
+  out, then its heavier end falls back against a rock, making a sharp
+  sound) and on bamboo (its stems are usually hollow between their
+  joints). What's new keeps only the names of 1.404.0 and 1.404.1 (their
+  lines are in `HISTORY.md`). Test: `tests27800/bamboofount.js` (outside
+  the repo).
 * **Cork, rubber, paper or bamboo? (v1.406)** - a plant materials board,
   four useful materials that come from plants,
   `src/game/plantmaterials.js` (`GG.PlantMaterials`, on `GG.pickTable`

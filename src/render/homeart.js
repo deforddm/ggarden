@@ -4829,6 +4829,93 @@
     c.strokeStyle = S.north; c.beginPath(); c.moveTo(cx, cy - 0.3); c.lineTo(cx + nu, cy - 0.3 + nv); c.stroke();
     c.fillStyle = '#3a3a44'; circ(c, cx, cy - 0.3, 0.45);
   };
+  /* v1.406.1: after the plant materials board, a bamboo water fountain for
+     her cottage, of a kind used in Japanese gardens: a thin trickle of water
+     runs from a little bamboo spout into the open end of a bamboo tube,
+     which rests on a pivot with its closed end down on a stone; as it fills,
+     the open end grows heavier, until the tube tips, pours its water into a
+     stone basin, and swings back to strike the stone with a clack, over and
+     over (Wikipedia, Shishi-odoshi: a type of water fountain used in
+     Japanese gardens, a segmented tube, usually of bamboo, pivoted to one
+     side of its balance point; when the water in it outweighs its other
+     end, it tips and the water pours out, then its heavier end falls back
+     against a rock, making a sharp sound, and the cycle is repeated; now
+     part of the visual and aural design of gardens. Bamboo: its stems are
+     usually hollow between their joints). The basin, the stone, the posts
+     and the spout are painted once (ITEM.bamboofount); the tube, the water
+     and the clack are drawn live (A.bambooFountLive), as A.bambooFountAt
+     says. */
+  var BFT = { period: 6, fill: 4.3, tip: 0.3, pour: 0.6, back: 0.25, bounce: 0.3, rest: -0.44, full: -0.36, down: 0.32,
+    px: -4, py: -18, left: 14, right: 20, spoutX: 15, spoutY: -34, waterY: -12, basinX: 14, stoneX: -15, stoneY: -6,
+    bam: '#8ab04a', bamD: '#668c34', bamL: '#b8d478', stone: '#8a8a92', stoneD: '#686870', stoneL: '#a8a8b0', water: '#5a9ad0', waterL: '#a8d0f0', post: '#6a4a30' };
+  A.BAMBOOF = BFT;
+  /* where the fountain is in its round at time t: the tube's angle (0 is level; less is its open end up), how full it is, whether it pours, and its clack */
+  A.bambooFountAt = function (t) {
+    var S = BFT, tt = +t || 0; if (!isFinite(tt)) tt = 0;
+    var s = ((tt % S.period) + S.period) % S.period, t1 = S.fill, t2 = t1 + S.tip, t3 = t2 + S.pour, t4 = t3 + S.back, t5 = t4 + S.bounce;
+    var e = function (f) { f = Math.max(0, Math.min(1, f)); return f * f * (3 - 2 * f); };
+    if (s < t1) { var f = s / t1; return { s: s, phase: 'fill', a: S.rest + (S.full - S.rest) * f * f, fill: f, pour: 0, clack: 0 }; }
+    if (s < t2) { var g = (s - t1) / S.tip; return { s: s, phase: 'tip', a: S.full + (S.down - S.full) * e(g), fill: 1, pour: 0, clack: 0 }; }
+    if (s < t3) { var h = (s - t2) / S.pour; return { s: s, phase: 'pour', a: S.down, fill: 1 - h, pour: 1 - h * 0.6, clack: 0 }; }
+    if (s < t4) { var k = (s - t3) / S.back; return { s: s, phase: 'back', a: S.down + (S.rest - S.down) * k * k, fill: 0, pour: 0, clack: 0 }; }
+    if (s < t5) { var m = (s - t4) / S.bounce; return { s: s, phase: 'clack', a: S.rest + 0.07 * Math.sin(Math.PI * m) * (1 - m), fill: 0, pour: 0, clack: 1 - m }; }
+    return { s: s, phase: 'rest', a: S.rest, fill: 0, pour: 0, clack: 0 };
+  };
+  /* the tube's two ends at angle a, from the pivot: its open end (the mouth) and its closed end */
+  A.bambooFountEnds = function (a) {
+    var S = BFT, cs = Math.cos(a), sn = Math.sin(a);
+    return { mouth: [S.px + cs * S.right, S.py + sn * S.right], back: [S.px - cs * S.left, S.py - sn * S.left] };
+  };
+  ITEM.bamboofount = function (c, x, y) {
+    var S = BFT;
+    shadow(c, x, y, 24, 4);
+    /* the spout's post at the back, and its little bamboo pipe */
+    rect(c, S.post, x + 21, y + S.spoutY - 3, 3, -S.spoutY);
+    c.lineCap = 'butt'; nib(c, S.bamD, 3.2); c.beginPath(); c.moveTo(x + 23, y + S.spoutY - 1.5); c.lineTo(x + S.spoutX - 1, y + S.spoutY - 0.5); c.stroke();
+    nib(c, S.bam, 1.8); c.beginPath(); c.moveTo(x + 23, y + S.spoutY - 2.2); c.lineTo(x + S.spoutX - 1, y + S.spoutY - 1.2); c.stroke();
+    /* the stone basin, with water in it */
+    rect(c, S.stoneD, x + 3, y - 12, 23, 12);
+    rect(c, S.stone, x + 3, y - 12, 23, 9);
+    c.fillStyle = S.stoneL; ell(c, x + S.basinX + 0.5, y - 12, 11.5, 3.4);
+    c.fillStyle = S.water; ell(c, x + S.basinX + 0.5, y - 12, 9.5, 2.4);
+    c.fillStyle = 'rgba(255,255,255,0.35)'; ell(c, x + S.basinX - 3, y - 12.6, 3.5, 0.8);
+    /* the stone the tube strikes */
+    c.fillStyle = S.stoneD; ell(c, x + S.stoneX, y + S.stoneY, 7.5, 5.6);
+    c.fillStyle = S.stone; ell(c, x + S.stoneX - 0.6, y + S.stoneY - 0.8, 6.6, 4.6);
+    c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, x + S.stoneX - 2.4, y + S.stoneY - 2.6, 2.4, 1.2);
+    /* the two posts that hold the pivot */
+    rect(c, S.post, x + S.px - 3.2, y + S.py, 1.8, -S.py); rect(c, S.post, x + S.px + 1.4, y + S.py, 1.8, -S.py);
+  };
+  A.bambooFountLive = function (c, x, y, t) {
+    var S = BFT, W = A.bambooFountAt(t), E = A.bambooFountEnds(W.a);
+    var mx = x + E.mouth[0], my = y + E.mouth[1], bx = x + E.back[0], by = y + E.back[1], px = x + S.px, py = y + S.py;
+    /* the trickle from the spout: into the tube's mouth while it is under the spout, or on down to the basin */
+    var under = Math.abs(E.mouth[0] - S.spoutX) < 3 && E.mouth[1] > S.spoutY;
+    c.lineCap = 'round'; nib(c, 'rgba(120,180,230,0.85)', 0.9);
+    c.beginPath(); c.moveTo(x + S.spoutX - 1, y + S.spoutY + 0.5); c.lineTo(x + S.spoutX - 1, under ? my - 1 : y + S.waterY); c.stroke();
+    /* the tube: a bamboo stem on its pivot, with a joint near each end */
+    c.lineCap = 'butt'; nib(c, S.bamD, 4.2); c.beginPath(); c.moveTo(bx, by); c.lineTo(mx, my); c.stroke();
+    nib(c, S.bam, 2.6); c.beginPath(); c.moveTo(bx, by - 0.6); c.lineTo(mx, my - 0.6); c.stroke();
+    var cs = Math.cos(W.a), sn = Math.sin(W.a);
+    nib(c, S.bamD, 1.2); [-S.left + 2, 6].forEach(function (d) { var jx = px + cs * d, jy = py + sn * d; c.beginPath(); c.moveTo(jx + sn * 2.3, jy - cs * 2.3); c.lineTo(jx - sn * 2.3, jy + cs * 2.3); c.stroke(); });
+    /* its open mouth, and the water inside it as it fills */
+    c.fillStyle = S.bamL; ell(c, mx, my, 1.2, 2.2, W.a);
+    if (W.fill > 0.05) { c.fillStyle = 'rgba(90,154,208,' + (0.45 + 0.5 * W.fill).toFixed(2) + ')'; ell(c, mx, my, 0.8, 1.6 * W.fill + 0.3, W.a); }
+    /* the pin it turns on */
+    c.fillStyle = '#3a2a1e'; circ(c, px, py, 0.9);
+    /* water pouring out of the mouth into the basin, and its ripples */
+    if (W.pour > 0) {
+      nib(c, 'rgba(110,170,226,' + (0.5 + 0.4 * W.pour).toFixed(2) + ')', 1 + 1.4 * W.pour);
+      c.beginPath(); c.moveTo(mx, my); c.quadraticCurveTo(mx + 2.5, my + 1, mx + 2.8, y + S.waterY); c.stroke();
+      nib(c, 'rgba(255,255,255,' + (0.6 * W.pour).toFixed(2) + ')', 0.6); c.beginPath(); c.ellipse(mx + 2.8, y + S.waterY, 2 + 3 * (1 - W.pour), 0.8 + (1 - W.pour), 0, 0, TAU); c.stroke();
+    }
+    /* the clack: little lines that spring out where the tube strikes the stone */
+    if (W.clack > 0) {
+      nib(c, 'rgba(255,255,255,' + (0.9 * W.clack).toFixed(2) + ')', 0.8);
+      var r0 = 3 + 3 * (1 - W.clack);
+      [-2.4, -1.6, -0.8].forEach(function (an) { c.beginPath(); c.moveTo(bx + Math.cos(an) * r0, by + Math.sin(an) * r0); c.lineTo(bx + Math.cos(an) * (r0 + 2.4), by + Math.sin(an) * (r0 + 2.4)); c.stroke(); });
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4915,6 +5002,7 @@
     if (id === 'wavebottle') A.waveBottleLive(c, x, y, t || 0);
     if (id === 'geode') A.geodeLive(c, x, y, t || 0);
     if (id === 'magnettray') A.magnetTrayLive(c, x, y, t || 0);
+    if (id === 'bamboofount') A.bambooFountLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };

@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.404 brought, as the game's What's new card said it at the time. From 1.404 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.405 brought, as the game's What's new card said it at the time. From 1.405 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.404.1: A magnetic field tray for your home
+
+- Decorate my home has a magnetic field tray in Things, for 25 sparkles. Iron filings lie in curving lines round a bar magnet, and a little compass goes slowly round it, its needle turning to point along the lines.
+- Iron filings are tiny pieces of iron. Near a magnet, each one becomes a tiny magnet itself, so they line up in chains that show the shape of the magnetic field.
+- A compass needle points the way the magnetic field goes where it is: away from a magnet’s north pole and towards its south pole.
+
+## 1.404.0: Magnetite, fluorite, ulexite or tourmaline?
+
+- A new table, the mineral powers board, stands west of the house, in the badlands.
+- Each day three cards come up, like TV rock, Blue John or the electric stone. Say which mineral it is about: magnetite, fluorite, ulexite or tourmaline.
+- On the board, the one you are looking for comes to life: little iron clips slide over to a black lodestone, a fluorite crystal glows blue under an ultraviolet lamp, a block of ulexite slides over a star and shows it on its top, and tiny scraps jump up to a tourmaline crystal warming in the sun.
+- After the three cards, there is a question a day about minerals with surprising powers, and twelve facts for your notebook, under Rocks and the Earth.
 
 ## 1.403.1: An amethyst geode for your home
 

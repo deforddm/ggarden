@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.406.0';
+  GG.VERSION = '1.406.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.406.1', title: 'A bamboo water fountain for your home',
+      lines: [
+        'Decorate my home has a bamboo water fountain in Things, for 25 sparkles. A trickle of water fills a bamboo tube until it tips, pours the water into a stone basin and swings back to strike a stone with a clack.',
+        'Fountains like this are used in Japanese gardens. The tube turns on a pivot that is not at its middle, so when it is empty its closed end rests down on the stone. As water fills its open end, that end grows heavier, until it tips.',
+        'A bamboo stem is hollow between its joints, so a piece cut next to a joint makes a tube that is closed at one end. Watch it fill, tip and clack again!'
+      ]
+    },
     {
       v: '1.406.0', title: 'Cork, rubber, paper or bamboo?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: columns of ice grow out of the ground and lift the soil on top of them, fine hairs of ice grow out of a damp log, a spike of ice grows up out of a frozen bird bath, and ribbons of ice curl out of a plant’s stem.',
         'After the three cards, there is a question a day about the shapes ice can grow into, and twelve facts for your notebook, under Weather and ice.'
       ]
-    },
-    {
-      v: '1.404.1', title: 'A magnetic field tray for your home',
-      lines: [
-        'Decorate my home has a magnetic field tray in Things, for 25 sparkles. Iron filings lie in curving lines round a bar magnet, and a little compass goes slowly round it, its needle turning to point along the lines.',
-        'Iron filings are tiny pieces of iron. Near a magnet, each one becomes a tiny magnet itself, so they line up in chains that show the shape of the magnetic field.',
-        'A compass needle points the way the magnetic field goes where it is: away from a magnet’s north pole and towards its south pole.'
-      ]
-    },
-    {
-      v: '1.404.0', title: 'Magnetite, fluorite, ulexite or tourmaline?',
-      lines: [
-        'A new table, the mineral powers board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like TV rock, Blue John or the electric stone. Say which mineral it is about: magnetite, fluorite, ulexite or tourmaline.',
-        'On the board, the one you are looking for comes to life: little iron clips slide over to a black lodestone, a fluorite crystal glows blue under an ultraviolet lamp, a block of ulexite slides over a star and shows it on its top, and tiny scraps jump up to a tourmaline crystal warming in the sun.',
-        'After the three cards, there is a question a day about minerals with surprising powers, and twelve facts for your notebook, under Rocks and the Earth.'
-      ]
     }
   ].concat([
+    '1.404.1 A magnetic field tray for your home',
+    '1.404.0 Magnetite, fluorite, ulexite or tourmaline?',
     '1.403.1 An amethyst geode for your home',
     '1.403.0 Mammoth, Son Doong, Lascaux or Eisriesenwelt?',
     '1.402.1 Glow-in-the-dark stars for your home',
