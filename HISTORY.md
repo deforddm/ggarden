@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.385 brought, as the game's What's new card said it at the time. From 1.385 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.386 brought, as the game's What's new card said it at the time. From 1.386 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.385.1: An ellipse board for your home
+
+- In Decorate my home, under Things, there is an ellipse board for your wall: a cork board with paper on it, two drawing pins, a string tied to both pins and a pencil.
+- The pencil goes round, keeping the string tight, and draws an ellipse. Then the pins move closer together, and each new ellipse is rounder. When the two pins meet, it draws a circle.
+- The two pins are the ellipse’s foci, and a circle is an ellipse whose two foci are in the same place. Gardeners mark out oval flower beds the same way, with two pegs and a rope, so it is called the gardener’s ellipse.
+
+## 1.385.0: Circle, ellipse, parabola or hyperbola?
+
+- A new table, the cone slices board, stands south-west of the house, in the desert.
+- Each day three cards come up, like the path of a thrown ball, the path a planet takes round the Sun or a curve that comes in two separate pieces. Say which of the four curves you get by slicing a cone it is about.
+- Then that one comes to life in one of four windows, from a dot going round a circle to a comet swinging past the Sun. And there is a question about cone slices, each day.
 
 ## 1.384.1: A crow family mobile for your home
 

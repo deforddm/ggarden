@@ -303,7 +303,9 @@
       /* v1.386.1: after the sensors board, a night lamp that lights up at
          night when she walks near it, and stays off in the daytime (drawn
          live: GG.HomeArt.sensorLampLive, by GG.HomeArt.sensorLampStep) */
-      { id: 'sensorlamp', name: 'Sensor night lamp', price: 25, fw: 20, fd: 10, ht: 30, fresh: 1 }
+      { id: 'sensorlamp', name: 'Sensor night lamp', price: 25, fw: 20, fd: 10, ht: 30, fresh: 1 },
+      /* v1.387.1: after the voice board, a singing bird box whose tiny bird rises and sings */
+      { id: 'birdbox', name: 'Singing bird box', price: 25, fw: 32, fd: 12, ht: 48, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

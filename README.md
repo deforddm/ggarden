@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A singing bird box for your home (v1.387.1)** - after the voice board,
+  a little box for the cottage, in Decorate my home under Things
+  (`birdbox`, 25 sparkles, with a New label): a blue box with gold edges
+  on a small wooden stand. On a 30-second round its oval lid lifts (1
+  second), a tiny blue and yellow bird rises out of the opening (1
+  second), and for 15 seconds it sings: it turns from side to side, flaps
+  its wings, moves its tail and opens its beak just as each note sounds,
+  with little purple arcs in front of its beak, higher for higher notes.
+  Then it sinks back and the lid closes, and the box rests until the next
+  round (`GG.HomeArt.birdBoxAt(t)`, from the notes in
+  `GG.HomeArt.SINGING_BIRD_BOX`). From Wikipedia on the singing bird box (a
+  clockwork motor works a small bellows that sends air to a whistle, in
+  which a close-fitting piston moves up and down to change the note; the
+  beak moves with the air to the whistle; Pierre Jaquet-Droz invented it
+  in Geneva in 1784 or 1785; a well-adjusted one sings for about fifteen
+  seconds). The stand and the box are painted once (`ITEM.birdbox`); the
+  lid, the bird and its song are drawn live (`GG.HomeArt.birdBoxLive`,
+  from the room's `drawEntry`). What's new keeps only the names of 1.385.0
+  and 1.385.1 (their lines are in `HISTORY.md`). Test:
+  `tests27040/birdbox.js` (outside the repo).
+
 * **Lungs, voice box, tongue or lips? (v1.387)** - a voice board, the
   four parts that make your voice and shape it into words,
   `src/game/voiceparts.js` (`GG.VoiceParts`, on `GG.pickTable` with its

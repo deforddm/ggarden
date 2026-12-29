@@ -3319,6 +3319,121 @@
     var g = A.glowSprite(), r = 46;
     c.save(); c.globalAlpha = Math.min(1, l); c.drawImage(g, x - r, y - 19 - r, r * 2, r * 2); c.restore();
   };
+  /* v1.387.1: after the voice board, a singing bird box for her cottage,
+     on a little wooden stand. Every half minute its oval lid lifts, a tiny
+     bird rises out of the box, turns from side to side, flaps its wings,
+     moves its tail and opens its beak as it sings for 15 seconds, then it
+     sinks back and the lid closes (Wikipedia, Singing bird box: a
+     clockwork motor works a small bellows and a set of cams; the bellows
+     sends air to a whistle, in which a close-fitting piston moves up and
+     down to give a range of notes; the bird's beak moves with the cam
+     that controls the air to the whistle; when the slider is pushed, the
+     lid lifts and the bird rises, turns from side to side, flaps its
+     wings, moves its tail and opens and closes its beak, then drops back
+     into the box and the lid closes; Pierre Jaquet-Droz invented it in
+     1784 or 1785 in Geneva; a well-adjusted movement sings for about
+     fifteen seconds). The stand and the box are painted once
+     (ITEM.birdbox); the lid, the bird and its song are drawn live
+     (A.birdBoxLive), from where they are at each moment (A.birdBoxAt). */
+  var SBB = { round: 30, open: 1, rise: 1, song: 15, w: 13, top: -31, base: -21, lidW: 7.5, up: 8,
+    /* the song: [start, length, note] in seconds from its start, the note from 0 (low) to 1 (high) */
+    notes: [], wood: '#8a5f36', woodD: '#6a4526', box: '#3a5aa8', boxD: '#2a4280', gold: '#e8bf4a', goldD: '#b88e2a',
+    body: '#4aa0d8', wing: '#2a70b0', breast: '#f2d24a', beak: '#f0a020', eye: '#2a2a3a', hole: '#1e2440', inside: '#f6ecd2', tune: '#5a4ab0' };
+  (function () {
+    /* phrases of quick chirps and longer notes, with rests between, that
+       fill the 15 seconds */
+    var t = 0.2, k = 0, pat = [[0.18, 0.12], [0.18, 0.12], [0.18, 0.12], [0.5, 0.25], [0.3, 0.15], [0.3, 0.6]];
+    while (t < SBB.song - 0.6) {
+      var p = pat[k % pat.length], n = 0.5 + 0.45 * Math.sin(k * 1.7) * Math.cos(k * 0.6);
+      SBB.notes.push([t, p[0], Math.max(0, Math.min(1, n))]);
+      t += p[0] + p[1]; k++;
+    }
+  })();
+  A.SINGING_BIRD_BOX = SBB;
+  function bbEase(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+  /* where everything is at time t: how far the lid is open and the bird
+     risen (0 to 1), whether it is singing, the note sounding (or -1), how
+     open the beak is, which way the bird faces (-1 left to 1 right), and
+     its wings and tail */
+  A.birdBoxAt = function (t) {
+    var S = SBB, tt = +t || 0, u = ((tt % S.round) + S.round) % S.round;
+    var s0 = S.open + S.rise, s1 = s0 + S.song, r = {};
+    r.lid = u < S.open ? bbEase(u / S.open) : u < s1 + S.rise ? 1 : u < s1 + S.rise + S.open ? 1 - bbEase((u - s1 - S.rise) / S.open) : 0;
+    r.rise = u < S.open ? 0 : u < s0 ? bbEase((u - S.open) / S.rise) : u < s1 ? 1 : u < s1 + S.rise ? 1 - bbEase((u - s1) / S.rise) : 0;
+    r.singing = u >= s0 && u < s1;
+    var st = u - s0, note = -1, beak = 0, i;
+    if (r.singing) for (i = 0; i < S.notes.length; i++) {
+      var N = S.notes[i];
+      if (st >= N[0] && st < N[0] + N[1]) { note = N[2]; beak = Math.min(1, (st - N[0]) / 0.05, (N[0] + N[1] - st) / 0.05); break; }
+    }
+    r.note = note; r.beak = beak;
+    /* it turns and moves its tail only as far as it has risen, so it
+       starts and ends each round facing the same way */
+    var ph = Math.max(0, u - S.open), f0 = Math.sin(0.9);
+    r.face = f0 + (Math.sin(ph * TAU / 5 + 0.9) - f0) * r.rise;
+    r.wing = r.singing ? Math.sin(st * TAU * 2.5) : 0;
+    r.tail = Math.sin(ph * TAU / 1.6) * r.rise;
+    return r;
+  };
+  ITEM.birdbox = function (c, x, y) {
+    var S = SBB, W = S.w;
+    shadow(c, x, y, 15, 3.5);
+    /* the little stand: two legs and a top */
+    rect(c, S.woodD, x - 10, y - 18, 2.4, 18); rect(c, S.woodD, x + 7.6, y - 18, 2.4, 18);
+    rect(c, S.wood, x - 9, y - 9, 18, 1.8);
+    c.fillStyle = S.woodD; rr(c, x - 15, y - 21.5, 30, 3.5, 1.5);
+    c.fillStyle = S.wood; rr(c, x - 15, y - 21.5, 30, 2.2, 1.5);
+    /* the box, blue with gold edges */
+    c.fillStyle = S.boxD; rr(c, x - W, y + S.top, 2 * W, S.base - S.top, 1.2);
+    c.fillStyle = S.box; rr(c, x - W, y + S.top, 2 * W, S.base - S.top - 1.6, 1.2);
+    nib(c, S.gold, 0.8); c.strokeRect(x - W + 1.4, y + S.top + 1.4, 2 * W - 2.8, S.base - S.top - 3.6);
+    rect(c, S.gold, x - W - 0.6, y + S.top - 0.8, 2 * W + 1.2, 1.4);
+    /* a gold flower on the front, and the winding lever at the side */
+    c.fillStyle = S.gold; circ(c, x, y + S.top + 5, 1.6);
+    for (var i = 0; i < 6; i++) { var a = i * TAU / 6; circ(c, x + Math.cos(a) * 2.4, y + S.top + 5 + Math.sin(a) * 2.4, 0.9); }
+    rect(c, S.goldD, x + W, y + S.top + 3, 2.6, 1.6); c.fillStyle = S.gold; circ(c, x + W + 2.8, y + S.top + 3.8, 1.3);
+  };
+  A.birdBoxLive = function (c, x, y, t) {
+    var S = SBB, B = A.birdBoxAt(t), top = y + S.top - 0.8, L = S.lidW;
+    /* the lid, hinged at the back: flat on the box when shut, standing up behind the opening when open */
+    var ry = 1.6 + (L - 1.6) * B.lid, cy = top - (L - 0.2) * B.lid;
+    c.fillStyle = S.goldD; ell(c, x, cy + 0.5, L + 0.6, ry + 0.5);
+    c.fillStyle = S.gold; ell(c, x, cy, L, ry);
+    c.fillStyle = B.lid > 0.3 ? S.inside : S.box; ell(c, x, cy, L - 2, Math.max(0.3, ry - 2));
+    if (B.lid <= 0.02) return;
+    /* the opening in the top, with its gold grille */
+    c.fillStyle = S.hole; ell(c, x, top + 0.2, L - 1, 1.5);
+    nib(c, S.gold, 0.6); c.beginPath(); c.ellipse(x, top + 0.2, L - 1, 1.5, 0, 0, TAU); c.stroke();
+    if (B.rise <= 0) return;
+    /* the bird, rising out of the opening */
+    c.save(); c.beginPath(); c.rect(x - 20, top - 30, 40, 30.2); c.clip();
+    var by = top + 6 - S.up * B.rise - 4, f = B.face, af = Math.abs(f), sx = f >= 0 ? 1 : -1;
+    /* its tail, behind */
+    nib(c, S.wing, 1.6); c.lineCap = 'round';
+    sline(c, x - 3.2 * f, by + 0.6, x - 7 * f, by - 0.6 + B.tail * 1.4);
+    /* its body and breast */
+    c.fillStyle = S.body; ell(c, x, by, 2.4 + 2.4 * af, 2.8);
+    c.fillStyle = S.breast; ell(c, x + 1.2 * f, by + 1, 1.2 + 1.1 * af, 1.6);
+    /* its wing, flapping as it sings */
+    c.fillStyle = S.wing; pen(c, x - 1.6 * f, by - 0.8); c.lineTo(x + 1.4 * f, by - 0.6); c.lineTo(x - 3.6 * f, by - 2.2 - B.wing * 2.6); shut(c);
+    /* its head and eye */
+    var hx = x + 3 * f, hy = by - 2.8;
+    c.fillStyle = S.body; circ(c, hx, hy, 2);
+    c.fillStyle = S.eye; circ(c, hx + 0.8 * f, hy - 0.4, 0.5);
+    /* its beak, which opens as each note sounds */
+    var bl = 0.8 + 1.6 * af, gape = 0.25 + B.beak * 0.9, bx = hx + 1.6 * f;
+    c.fillStyle = S.beak;
+    pen(c, bx, hy - 0.5); c.lineTo(bx + bl * sx, hy - 0.2 - gape * 0.4); c.lineTo(bx, hy + 0.1); shut(c);
+    pen(c, bx, hy + 0.1); c.lineTo(bx + bl * sx, hy + 0.4 + gape * 0.6); c.lineTo(bx, hy + 0.6); shut(c);
+    c.restore();
+    /* its song: little purple arcs in front of the beak while a note sounds, higher notes higher up */
+    if (B.note >= 0 && B.beak > 0.2) {
+      nib(c, S.tune, 0.8); c.globalAlpha = Math.min(1, B.beak);
+      var ax = bx + bl * sx + 1, ay = hy - B.note * 2.5;
+      for (var i = 0; i < 2; i++) { c.beginPath(); c.arc(ax, ay, 1.5 + i * 1.8, sx > 0 ? -0.7 : Math.PI - 0.7, sx > 0 ? 0.7 : Math.PI + 0.7); c.stroke(); }
+      c.globalAlpha = 1;
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3390,6 +3505,7 @@
     if (id === 'galileothermo') A.galileoThermoLive(c, x, y, t || 0);
     if (id === 'canallock') A.canalLockLive(c, x, y, t || 0);
     if (id === 'seahorsetank') A.seahorseTankLive(c, x, y, t || 0);
+    if (id === 'birdbox') A.birdBoxLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

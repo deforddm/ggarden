@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.387.0';
+  GG.VERSION = '1.387.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.387.1', title: 'A singing bird box for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a singing bird box for your cottage: a little blue box with gold edges, on a wooden stand.',
+        'Every half a minute its oval lid lifts, and a tiny bird rises out of the box. For 15 seconds it sings, turning from side to side, flapping its wings, moving its tail and opening its beak just as each note sounds. Then it sinks back and the lid closes.',
+        'Its song is made with air, as your voice is: inside a real one, a small bellows pushes air through a whistle, and a piston slides up and down in the whistle to change the note. Pierre Jaquet-Droz made the first ones in Geneva, in 1784 or 1785.'
+      ]
+    },
     {
       v: '1.387.0', title: 'Lungs, voice box, tongue or lips?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like street lamps that switch on at dusk, shop doors that open as you walk up or a lamp that switches on when you clap. Say which of four kinds of sensor it is about.',
         'Then that one comes to life in one of four windows, from a lamp coming on as the sky goes dark to a lamp that hears a clap. And there is a question about sensors, each day.'
       ]
-    },
-    {
-      v: '1.385.1', title: 'An ellipse board for your home',
-      lines: [
-        'In Decorate my home, under Things, there is an ellipse board for your wall: a cork board with paper on it, two drawing pins, a string tied to both pins and a pencil.',
-        'The pencil goes round, keeping the string tight, and draws an ellipse. Then the pins move closer together, and each new ellipse is rounder. When the two pins meet, it draws a circle.',
-        'The two pins are the ellipse’s foci, and a circle is an ellipse whose two foci are in the same place. Gardeners mark out oval flower beds the same way, with two pegs and a rope, so it is called the gardener’s ellipse.'
-      ]
-    },
-    {
-      v: '1.385.0', title: 'Circle, ellipse, parabola or hyperbola?',
-      lines: [
-        'A new table, the cone slices board, stands south-west of the house, in the desert.',
-        'Each day three cards come up, like the path of a thrown ball, the path a planet takes round the Sun or a curve that comes in two separate pieces. Say which of the four curves you get by slicing a cone it is about.',
-        'Then that one comes to life in one of four windows, from a dot going round a circle to a comet swinging past the Sun. And there is a question about cone slices, each day.'
-      ]
     }
   ].concat([
+    '1.385.1 An ellipse board for your home',
+    '1.385.0 Circle, ellipse, parabola or hyperbola?',
     '1.384.1 A crow family mobile for your home',
     '1.384.0 Crow, raven, magpie or jay?',
     '1.383.1 A seahorse tank for your home',
