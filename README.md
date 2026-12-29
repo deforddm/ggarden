@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Geese over the garden (v1.428.1)** - after the water birds board, a V of
+  seven Canada geese flying over the garden twice a day, by day and in dry
+  weather (`GG.SkyGeese.at()`: from eight in the morning and from one in the
+  afternoon, for half an hour of the garden's clock, about 15 seconds), one
+  way in the morning and back the other way after noon
+  (`GG.SkyGeese.dir()`), the first at the point of the V and the rest behind
+  it in two lines (`GG.SkyGeese.spot(p, vw, vh, i, dir)`), their wings
+  beating, still for less motion. They are drawn over everything after the
+  balloon, before the light of the hour (`GG.FX.drawSkyGeese`,
+  `src/render/fx.js`), at times of day that keep clear of the balloon's. The
+  first time she watches them go over, a note says why they fly that way
+  (`seenSkyGeese` in the save). From Wikipedia on the V formation (thought
+  by some to save energy, as each bird behind can take the lift from the air
+  rising off the wingtip of the one in front, and it may help them see each
+  other) and the Canada goose. What's new now keeps only the names of
+  1.426.0 and 1.426.1 (their words are in `HISTORY.md`). Test:
+  `tests28700/skygeese.js` (outside the repo).
+
 * **Swan, goose, mallard or eider? (v1.428)** - a water birds board, four
   birds of the duck family, `src/game/waterfowl.js` (`GG.Waterfowl`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

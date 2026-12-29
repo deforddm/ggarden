@@ -185,6 +185,38 @@
       return { x: x, y: vh * 0.2 + Math.sin(p * 7) * 6, sx: x + 90, sy: vh * 0.74 };
     }
   };
+  /* v1.428.1: after the water birds board, a V of Canada geese flying
+     over the garden, twice a day by day in dry weather (from eight in the
+     morning and from one in the afternoon, for half an hour of the garden's
+     clock, 15 seconds), going one way in the morning and back the other
+     way in the afternoon, their wings beating (still for less motion). The
+     first time she watches them, for SG_TELL seconds, a note says why they
+     fly that way (Wikipedia, V formation: thought by some to save energy,
+     as each bird behind can take the lift from the air rising off the
+     wingtip of the one in front, and it may help them see each other;
+     Canada goose: they fly in a V). It is drawn over everything, after the
+     balloon, before the light of the hour (draw). */
+  var SG_FROM = [480, 780], SG_CROSS = 30, SG_TELL = 3, SG_N = 7;
+  GG.SkyGeese = {
+    N: SG_N,
+    /* how far across they are, 0 to 1, or null when they are not flying over */
+    at: function () {
+      var T = GG.Time;
+      if (!T || T.rain || T.snow || T.isDark()) return null;
+      var m = +T.minutes || 0;
+      for (var i = 0; i < SG_FROM.length; i++) { var k = m - SG_FROM[i]; if (k >= 0 && k < SG_CROSS) return k / SG_CROSS; }
+      return null;
+    },
+    /* which way they go: 1 to the right in the morning, -1 back to the left after noon */
+    dir: function () { var T = GG.Time; return T && (+T.minutes || 0) >= 720 ? -1 : 1; },
+    /* where goose i is on the screen, p of the way across: the first at the point of the V, the rest behind it in two lines */
+    spot: function (p, vw, vh, i, dir) {
+      var d = dir || 1, x0 = -150 + (vw + 300) * p, y0 = vh * 0.15 + Math.sin(p * 5) * 5;
+      if (d < 0) x0 = vw - x0;
+      var r = Math.ceil((i || 0) / 2), side = (i || 0) % 2 ? -1 : 1;
+      return { x: x0 - d * r * 26, y: y0 + side * r * 13 };
+    }
+  };
   GG.Kingfisher = {
     PERIOD: KF_PERIOD, SIT: KF_SIT, FLY: KF_FLY, UP: KF_UP,
     /* its two branches: where each reaches out from the bank, and the tip
@@ -379,6 +411,8 @@
     kfT: 0,            // v1.411.1: how far through its round the kingfisher is, in seconds
     kfSeen: 0,         // and how long she has been looking at it, by day
     sbSeen: 0,         // v1.414.1: how long she has watched the balloon in the sky
+    sgSeen: 0,         // v1.428.1: how long she has watched the geese fly over
+    sgClock: 0,        // and their wingbeats' clock, in seconds
     pdT: 0,            // and how long she has stood by them, by day
     fcT: 0,            // v1.416.1: how long she has stood by the floral clock, by day
     _turbineClock: 0,
@@ -485,6 +519,16 @@
         GG.UI.toast('A hot-air balloon! The air in its big bag is warmed, so it is lighter than the cooler air around it, and up it goes. It cannot really be steered, so it drifts wherever the wind takes it.', 7000);
       }
     },
+    sgUpdate: function (dt) {
+      this.sgClock += +dt || 0;
+      var S = GG.Save, p = GG.SkyGeese.at();
+      if (p == null || p < 0.12 || p > 0.88 || !S || !S.data || S.data.seenSkyGeese) { this.sgSeen = 0; return; }
+      this.sgSeen += dt;
+      if (this.sgSeen >= SG_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenSkyGeese = true; S.save();
+        GG.UI.toast('Canada geese, flying over in a V! Each one flies just behind and to the side of the one in front, where the air rising off its wingtip may help to lift it, and from there they can all see each other.', 7200);
+      }
+    },
     /* the balloon high in the sky: a round envelope in green and white
        stripes, its ropes and a wicker basket, and its soft shadow far below */
     drawSkyBalloon: function (c, vw, vh) {
@@ -504,6 +548,29 @@
       pen(c, x - 5 * k, y + r + 9 * k); c.lineTo(x - 4 * k, y + r + 14 * k); c.moveTo(x + 5 * k, y + r + 9 * k); c.lineTo(x + 4 * k, y + r + 14 * k); c.stroke();
       c.fillStyle = '#b4874a'; c.fillRect(x - 5 * k, y + r + 14 * k, 10 * k, 7 * k);
       c.fillStyle = '#8a6232'; c.fillRect(x - 5 * k, y + r + 17 * k, 10 * k, 1.2);
+      c.restore();
+    },
+    /* the geese high over the garden in their V: brown bodies, black necks
+       and heads with white cheeks, their wings beating */
+    drawSkyGeese: function (c, vw, vh) {
+      var p = GG.SkyGeese.at();
+      if (p == null) return;
+      var d = GG.SkyGeese.dir(), calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced()), i, k = 1.5;
+      c.save();
+      for (i = 0; i < SG_N; i++) {
+        var P = GG.SkyGeese.spot(p, vw, vh, i, d), up = calm ? 0.6 : Math.sin(this.sgClock * 7 + i * 0.9);
+        c.save(); c.translate(P.x, P.y); c.scale(d * k, k);
+        c.fillStyle = '#6a4e36'; c.beginPath(); c.moveTo(-2, -1); c.lineTo(-10, -2 - up * 9); c.lineTo(-4, -1 - up * 9); c.lineTo(4, -1); c.closePath(); c.fill();
+        c.fillStyle = '#8a6a4a'; c.beginPath(); c.ellipse(0, 0, 9, 3.4, 0, 0, TAU); c.fill();
+        c.fillStyle = '#d8ccb4'; c.beginPath(); c.ellipse(4, 0.6, 3.6, 2.2, 0, 0, TAU); c.fill();
+        nib(c, '#26262a', 1.8); c.beginPath(); c.moveTo(7, -0.6); c.lineTo(14, -1.6); c.stroke();
+        c.fillStyle = '#26262a'; c.beginPath(); c.arc(15, -1.8, 2, 0, TAU); c.fill();
+        c.beginPath(); c.moveTo(16.4, -2.6); c.lineTo(19, -1.8); c.lineTo(16.4, -0.9); c.closePath(); c.fill();
+        c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(14.3, -0.5, 1.7, 0.8, -0.35, 0, TAU); c.fill();
+        c.fillStyle = '#26262a'; c.beginPath(); c.moveTo(-9, -0.6); c.lineTo(-13, -1.8); c.lineTo(-12, 1); c.lineTo(-9, 0.8); c.closePath(); c.fill();
+        c.fillStyle = '#7a5a3e'; c.beginPath(); c.moveTo(-1, 0); c.lineTo(-7, 1 + up * 6); c.lineTo(-2, 1.2 + up * 5); c.lineTo(4, 0.5); c.closePath(); c.fill();
+        c.restore();
+      }
       c.restore();
     },
     /* the kingfisher's two bare branches, and the bird, by day: sitting
@@ -995,6 +1062,7 @@
       this.kiteUpdate(dt);   // v1.426.1
       this.kfUpdate(dt, cam, vw, vh, night);   // v1.411.1
       this.sbUpdate(dt);   // v1.414.1
+      this.sgUpdate(dt);   // v1.428.1
       this.pdUpdate(dt, night);   // v1.375.1
       this.fcUpdate(dt, night);   // v1.416.1
       if (rain && splashes < 14) {
@@ -1175,6 +1243,7 @@
       }
       c.globalAlpha = 1;
       this.drawSkyBalloon(c, vw, vh);   // v1.414.1
+      this.drawSkyGeese(c, vw, vh);   // v1.428.1
     },
 
     /* After the light of the hour has been laid over the world: the
@@ -1228,7 +1297,7 @@
       this.ship = null; this.shipT = 0;
       this.turtle = null; this.turtleT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0; this.kiteT = 0;
+      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0; this.kiteT = 0; this.sgSeen = 0;
     }
   };
 })(window.GG = window.GG || {});

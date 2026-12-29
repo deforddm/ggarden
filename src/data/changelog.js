@@ -30,9 +30,16 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.428.0';
+  GG.VERSION = '1.428.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.428.1', title: 'Geese over the garden',
+      lines: [
+        'Twice a day, in the morning and after lunch, a V of seven Canada geese now flies over the garden when it is dry, going one way in the morning and back the other way in the afternoon.',
+        'Watch them go over to find out why geese fly in a V.'
+      ]
+    },
     {
       v: '1.428.0', title: 'Swan, goose, mallard or eider?',
       lines: [
@@ -58,25 +65,10 @@
         'On the board, the one you are looking for comes to life: a lamp goes off, then on, eight little lights fill a row and make the letter A, a thousand little squares fill up, and a floppy disk fills as a million bytes are saved.',
         'After the three cards, there is a question a day about bits and bytes, and twelve facts for your notebook, under Numbers and data.'
       ]
-    },
-    {
-      v: '1.426.1', title: 'A kite of your own',
-      lines: [
-        'Outside the fence, down from the gate and to the left, there is now a little post with a reel of line, and on it flies a red and yellow diamond kite of your own.',
-        'By day, when it is dry, it flies high over the garden in the same wind as the wind turbine, higher when the wind blows harder, its tail waving. At night, and in rain or snow, it rests on the grass by its post.',
-        'Stand by it while it flies to find out how a kite stays up.'
-      ]
-    },
-    {
-      v: '1.426.0', title: 'Diamond, box, delta or tetrahedral kite?',
-      lines: [
-        'A new table, the kites board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four kinds of kite: the diamond kite, the box kite, the delta kite and the tetrahedral kite. Say which kite each card is about.',
-        'On the board, the one you are looking for comes to life: a diamond kite sways in the wind with its tail waving, a box kite climbs up its line, a delta kite rides up on rising warm air, and a tetrahedral kite is built up, cell by cell.',
-        'After the three cards, there is a question a day about kites, and twelve facts for your notebook, under Forces and magnets.'
-      ]
     }
   ].concat([
+    '1.426.1 A kite of your own',
+    '1.426.0 Diamond, box, delta or tetrahedral kite?',
     '1.425.1 A dot painting for your home',
     '1.425.0 Monet, Vermeer, Seurat or O’Keeffe?',
     '1.424.1 A Black Forest hat to wear',
