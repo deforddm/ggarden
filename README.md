@@ -4921,6 +4921,29 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **An ant farm for your home (v1.421.1)** - after the famous tunnels
+  board, an ant farm for her cottage, in Things for 25 sparkles (`antfarm`
+  in `src/data/homedecor.js`, `grows: 10`): two panes of glass in a little
+  wooden frame on a stand, with sand between them and a little colony of
+  ants inside. Each day for ten days from the day she gets it
+  (`Save.data.home.since.antfarm`, as for the redwood sapling), the ants
+  dig their tunnels and rooms a little further, twelve tunnels and five
+  rooms in all (`GG.HomeArt.ANTFARM`, `GG.HomeArt.antFarmDays()`,
+  `GG.HomeArt.antFarmDug(n)`); they walk down the tunnels they have dug
+  and back up, carrying tiny bits of sand to the top, where a little hill
+  grows by the way in, and two walk to and fro on the top
+  (`GG.HomeArt.antFarmAnt(i, t, dug)`); still for less motion. The frame,
+  glass and sand are painted once (`ITEM.antfarm` in
+  `src/render/homeart.js`); the tunnels, the hill and the ants are drawn
+  live (`GG.HomeArt.antFarmLive`). From Wikipedia on the formicarium: an
+  ant farm is made for watching ant colonies and how ants behave, thin
+  enough that the tunnels and hollows the ants make can be seen; Charles
+  Janet, a French entomologist, came up with it, a nest between two panes
+  of glass, and showed it in Paris in 1900; and on the ant colony: workers
+  carry tiny bits of dirt and pebbles near the way out, and pile sand or
+  soil outside the entrance into a mound. What's new now keeps only the
+  names of 1.419.0 and 1.419.1 (their words are in `HISTORY.md`). Test:
+  `tests28420/antfarm.js` (outside the repo).
 * **Channel, Gotthard, Seikan or Thames Tunnel? (v1.421)** - a famous
   tunnels board, four tunnels that each did something no tunnel had done
   before, `src/game/tunnels.js` (`GG.Tunnels`, on `GG.pickTable` with its

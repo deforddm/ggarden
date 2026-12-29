@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.421.0';
+  GG.VERSION = '1.421.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.421.1', title: 'An ant farm for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now an ant farm for your home: two panes of glass with sand between them, and a little colony of ants inside.',
+        'Each day for ten days from the day you get it, the ants dig their tunnels and rooms a little further. Watch them carry tiny bits of sand up to the top, where a little hill grows by the way in.',
+        'An ant farm is made thin, so that the tunnels can be seen. Charles Janet, a French scientist who studied insects, came up with it, and showed one in Paris in 1900.'
+      ]
+    },
     {
       v: '1.421.0', title: 'Channel, Gotthard, Seikan or Thames Tunnel?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: two prize medals come one after the other, the gaps in a table of the elements fill in, a jar changes colour on scales that stay level, and two atoms come together.',
         'After the three cards, there is a question a day about chemists, and twelve facts for your notebook, under Materials.'
       ]
-    },
-    {
-      v: '1.419.1', title: 'A leatherback at sea',
-      lines: [
-        'By day, out at sea, a leatherback sea turtle now and then swims slowly by, just under the water. Watch it come up for a breath before it dives again.',
-        'Leatherbacks are the biggest turtles in the world. They make heat in their own bodies, so they can swim in cold seas, as far north as Alaska and Norway.',
-        'Look for one from the beach in spring, summer and autumn. In winter, the sea belongs to the grey whales.'
-      ]
-    },
-    {
-      v: '1.419.0', title: 'Leatherback, green, loggerhead or hawksbill?',
-      lines: [
-        'A new table, the sea turtles board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four of the seven kinds of sea turtle: the leatherback, the green sea turtle, the loggerhead and the hawksbill. Say which turtle each card is about.',
-        'On the board, the one you are looking for comes to life: a leatherback dives down into the deep, a green turtle comes up out of the sea onto the warm sand, a loggerhead swims across the ocean, and a hawksbill glows on a reef at night.',
-        'After the three cards, there is a question a day about sea turtles, and twelve facts for your notebook, under Animals.'
-      ]
     }
   ].concat([
+    '1.419.1 A leatherback at sea',
+    '1.419.0 Leatherback, green, loggerhead or hawksbill?',
     '1.418.1 A pot of tulips for your home',
     '1.418.0 Kew, Versailles, Keukenhof or Butchart?',
     '1.417.1 A knotted plant hanger for your home',

@@ -5474,6 +5474,94 @@
     if (M.z > 1) lit(M.z - 1, 1 - M.fade);
     lit(M.z, Math.min(1, 0.3 + M.fade * 2));
   };
+  /* v1.421.1: after the famous tunnels board, an ant farm for her
+     cottage: two panes of glass in a little wooden frame on a stand, with
+     sand between them and a little colony of ants inside. Each day for
+     ANT.days days from the day she gets it, the ants dig their tunnels and
+     rooms a little further (A.antFarmDays, as the sapling grows); they walk
+     along the tunnels they have dug, and carry tiny bits of sand up to the
+     top, where a little hill grows by the way in; still for less motion
+     (Wikipedia, Formicarium: an ant farm, made for watching ant colonies
+     and how ants behave; it is made thin enough that the tunnels and
+     hollows the ants make can be seen; Charles Janet, a French
+     entomologist, came up with it, a nest between two panes of glass, and
+     showed it at the Exposition Universelle in Paris in 1900; Ant colony:
+     workers carry tiny bits of dirt and pebbles in their mandibles and put
+     them near the way out, and pile sand or soil outside the entrance into
+     a mound). The frame, glass and sand are painted once (ITEM.antfarm);
+     the tunnels, the hill and the ants are drawn live (A.antFarmLive). */
+  var ANT = { days: 10, sand: '#e6cc92', sandD: '#d2b47a', tun: '#8a6440', room: '#7a5636', wood: '#a8784a', woodD: '#7a5432', glass: 'rgba(210,235,255,0.14)', ant: '#2a1e1a',
+    top: -32, door: 4,
+    /* the tunnels, in the order they are dug: each a line [x0, y0, x1, y1], and some end in a room */
+    segs: [[4, -32, 6, -27], [6, -27, 3, -22], [3, -22, -5, -20], [3, -22, 8, -17], [-5, -20, -10, -15], [8, -17, 12, -13], [8, -17, 2, -14], [-10, -15, -12, -10], [2, -14, -3, -11], [12, -13, 15, -9], [-3, -11, -5, -8], [-12, -10, -15, -8]],
+    rooms: { 2: [-8, -20, 3.2, 1.7], 5: [13, -12.5, 2.8, 1.6], 7: [-12.5, -9.5, 3, 1.6], 9: [15.5, -8.6, 2.6, 1.4], 10: [-6, -7.8, 3.2, 1.6] },
+    /* the ants' ways, from the way in down to a room: each a list of the tunnels they follow */
+    ways: [[0, 1, 2], [0, 1, 3, 5], [0, 1, 2, 4, 7], [0, 1, 3, 6, 8, 10], [0, 1, 3, 5, 9], [0, 1, 2, 4, 7, 11]], ants: 7 };
+  A.ANTFARM = ANT;
+  /* how many days the ants have dug since she got it, 0 to ANT.days, or null if she has not got one */
+  A.antFarmDays = function () {
+    var d = GG.Save && GG.Save.data, h = d && d.home, since = h && h.since && h.since.antfarm;
+    if (since == null || !GG.Time) return null;
+    var n = Math.floor((GG.Time.day || 0) - since);
+    return isFinite(n) ? Math.max(0, Math.min(ANT.days, n)) : 0;
+  };
+  /* how many of the tunnels are dug after n days: two on the first day, all of them after ANT.days */
+  A.antFarmDug = function (n) { var k = +n; if (!isFinite(k)) k = 0; k = Math.max(0, Math.min(ANT.days, k)); return Math.round(2 + (ANT.segs.length - 2) * k / ANT.days); };
+  /* where ant i is at time t, with dug tunnels dug: on a way that is all dug, going down and coming back up, or on the top */
+  A.antFarmAnt = function (i, t, dug) {
+    var S = ANT, u = +t || 0; if (!isFinite(u)) u = 0;
+    if (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced()) u = 0;
+    var open = S.ways.filter(function (w) { return w.every(function (s) { return s < dug; }); });
+    if (i >= S.ants - 2 || !open.length) {
+      /* walking to and fro on the top of the sand */
+      var q = ((u * 0.07 + i * 0.31) % 1 + 1) % 1, side = q < 0.5 ? q * 2 : 2 - q * 2;
+      return { x: -15 + side * 30, y: S.top, up: true, carry: false, dir: q < 0.5 ? 1 : -1 };
+    }
+    var way = open[i % open.length], len = 0, L = way.map(function (s) { var g = S.segs[s], l = Math.hypot(g[2] - g[0], g[3] - g[1]); len += l; return l; });
+    var p = ((u * 0.06 + i * 0.27) % 1 + 1) % 1, down = p < 0.5, along = (down ? p * 2 : 2 - p * 2) * len, k = 0;
+    while (k < way.length - 1 && along > L[k]) { along -= L[k]; k++; }
+    var g = S.segs[way[k]], f = L[k] ? Math.min(1, along / L[k]) : 0;
+    /* coming back up, it carries a bit of sand to the top */
+    return { x: g[0] + (g[2] - g[0]) * f, y: g[1] + (g[3] - g[1]) * f, up: false, carry: !down, dir: (g[2] - g[0]) * (down ? 1 : -1) >= 0 ? 1 : -1 };
+  };
+  ITEM.antfarm = function (c, x, y) {
+    var S = ANT;
+    shadow(c, x, y, 20, 3.4);
+    /* its stand and frame */
+    rect(c, S.woodD, x - 20, y - 4, 40, 4); rect(c, S.wood, x - 19, y - 5, 38, 2);
+    rect(c, S.woodD, x - 20, y - 40, 3, 36); rect(c, S.woodD, x + 17, y - 40, 3, 36); rect(c, S.wood, x - 20, y - 41, 40, 3);
+    /* the sand between the panes, a little darker lower down */
+    rect(c, S.sand, x - 17, y + S.top, 34, y - 5 - (y + S.top));
+    rect(c, S.sandD, x - 17, y - 14, 34, 9);
+    c.fillStyle = 'rgba(255,255,255,0.35)';
+    for (var i = 0; i < 18; i++) circ(c, x - 15 + (i * 37 % 31), y + S.top + 3 + (i * 23 % 24), 0.45);
+  };
+  A.antFarmLive = function (c, x, y, t, still) {
+    var S = ANT, n = still ? 5 : A.antFarmDays(); if (n == null) n = 0;
+    var dug = A.antFarmDug(n), i;
+    c.save(); c.lineCap = 'round';
+    /* the hill of sand by the way in, bigger as more is dug */
+    var hh = 0.8 + 0.28 * n;
+    c.fillStyle = S.sandD; c.beginPath(); c.moveTo(x + S.door - 6, y + S.top); c.quadraticCurveTo(x + S.door, y + S.top - hh * 2, x + S.door + 6, y + S.top); c.closePath(); c.fill();
+    /* the tunnels and rooms dug so far */
+    c.strokeStyle = S.tun; c.lineWidth = 2;
+    for (i = 0; i < dug; i++) { var g = S.segs[i]; c.beginPath(); c.moveTo(x + g[0], y + g[1]); c.lineTo(x + g[2], y + g[3]); c.stroke(); }
+    c.fillStyle = S.room;
+    Object.keys(S.rooms).forEach(function (k) { if (+k < dug) { var r = S.rooms[k]; c.beginPath(); c.ellipse(x + r[0], y + r[1], r[2], r[3], 0, 0, Math.PI * 2); c.fill(); } });
+    /* the ants */
+    for (i = 0; i < S.ants; i++) {
+      var m = A.antFarmAnt(i, still ? 0 : t, dug), ax = x + m.x, ay = y + m.y - (m.up ? 0.9 : 0);
+      c.fillStyle = S.ant;
+      circ(c, ax - m.dir * 1.1, ay, 0.62); circ(c, ax, ay, 0.45); circ(c, ax + m.dir * 0.9, ay, 0.5);
+      c.strokeStyle = S.ant; c.lineWidth = 0.3;
+      for (var k = -1; k <= 1; k++) { c.beginPath(); c.moveTo(ax + k * 0.4, ay); c.lineTo(ax + k * 0.6, ay + 0.9); c.stroke(); }
+      if (m.carry) { c.fillStyle = '#f4e0a8'; circ(c, ax + m.dir * 1.7, ay - 0.2, 0.45); }
+    }
+    /* the glass over it all */
+    c.fillStyle = S.glass; c.fillRect(x - 17, y - 38, 34, 33);
+    c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x - 15, y - 37, 1.4, 30);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5567,6 +5655,7 @@
     if (id === 'sapling') A.saplingLive(c, x, y, t || 0, still);   // in Things, half grown
     if (id === 'tulippot') A.tulipPotLive(c, x, y, t || 0, still);   // in Things, wide open
     if (id === 'ptable' && !still) A.ptableLive(c, x, y, t || 0);
+    if (id === 'antfarm') A.antFarmLive(c, x, y, t || 0, still);   // in Things, half dug
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

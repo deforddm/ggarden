@@ -355,7 +355,9 @@
       /* v1.418.1: after the famous gardens board, a pot of tulips whose flowers open wide in the warm of the day and close up again in the cool of the evening (drawn live: GG.HomeArt.tulipPotLive) */
       { id: 'tulippot', name: 'Pot of tulips', price: 25, fw: 32, fd: 14, ht: 46, fresh: 1 },
       /* v1.420.1: after the chemists board, a periodic table poster for the wall, all 118 elements coloured by block, where a soft light goes through them one by one in order of atomic number (drawn live: GG.HomeArt.ptableLive) */
-      { id: 'ptable', name: 'Periodic table poster', price: 25, wall: 1, fw: 58, ht: 44, fresh: 1 }
+      { id: 'ptable', name: 'Periodic table poster', price: 25, wall: 1, fw: 58, ht: 44, fresh: 1 },
+      /* v1.421.1: after the famous tunnels board, an ant farm, two panes of glass with sand between them, where the ants dig their tunnels a little further each day for ten days from the day she gets it (drawn live: GG.HomeArt.antFarmLive) */
+      { id: 'antfarm', name: 'Ant farm', price: 25, fw: 44, fd: 14, ht: 42, fresh: 1, grows: 10 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
