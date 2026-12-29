@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Leatherback, green, loggerhead or hawksbill? (v1.419)** - a sea turtles
+  board, four of the seven kinds of sea turtle, `src/game/seaturtles.js`
+  (`GG.SeaTurtles`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `seaturtles`, ids `wi-`), at the 346th table
+  slot, on the rules of all 14, west of the house at -4000,360 in the
+  badlands, about 4,020 px away. Three cards for each of four: the
+  leatherback (seven ridges along its back; one of the deepest-diving
+  animals in the sea, recorded to 1,280 metres; a body up to 18 degrees
+  warmer than the water round it, so it swims as far north as Norway), the
+  green sea turtle (a name that does not come from its shell, which is olive
+  to black; groups basking on warm beaches in Hawaii; five plates down the
+  middle of its shell and four pairs along the sides), the loggerhead
+  (Adelita, who swam about 14,500 km from Mexico across the Pacific, the
+  first animal tracked across a whole ocean; more than 100 kinds of animals
+  and 37 kinds of algae that can live on its shell; the world's largest
+  hard-shelled turtle) and the hawksbill (the first reptile recorded to be
+  biofluorescent, in 2015; overlapping shell plates with a jagged back edge,
+  like a saw; resting each day in caves and ledges in coral reefs). The
+  pictures share one turtle seen from above and one from the side, each
+  drawn for its kind (`turtle`, `side`, with their shells, plates, heads and
+  flippers in `PAL`), corals, bubbles and a palm. The board is four little
+  windows, and the card's one lights up in gold and comes to life: a
+  leatherback dives down into the deep (`GG.SeaTurtles.diving(f)`), a green
+  turtle comes up out of the sea onto the warm sand (`basking`), a
+  loggerhead swims across the ocean from one coast to the other
+  (`crossing`), and a hawksbill glows on a reef at night (`glowing`). Eight
+  questions, one a day, and twelve facts in the notebook under Animals.
+  Facts from Wikipedia on sea turtles, the leatherback, green, loggerhead
+  and hawksbill sea turtles. Test: `tests28320/seaturtles.js` (outside the
+  repo).
 * **A pot of tulips for your home (v1.418.1)** - after the famous gardens
   board, in Things, for 25 sparkles, a pot of tulips for her cottage
   (`tulippot`): a white pot with a blue pattern, and five tulips, red,

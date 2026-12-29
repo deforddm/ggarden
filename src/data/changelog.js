@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.418.1';
+  GG.VERSION = '1.419.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.419.0', title: 'Leatherback, green, loggerhead or hawksbill?',
+      lines: [
+        'A new table, the sea turtles board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four of the seven kinds of sea turtle: the leatherback, the green sea turtle, the loggerhead and the hawksbill. Say which turtle each card is about.',
+        'On the board, the one you are looking for comes to life: a leatherback dives down into the deep, a green turtle comes up out of the sea onto the warm sand, a loggerhead swims across the ocean, and a hawksbill glows on a reef at night.',
+        'After the three cards, there is a question a day about sea turtles, and twelve facts for your notebook, under Animals.'
+      ]
+    },
     {
       v: '1.418.1', title: 'A pot of tulips for your home',
       lines: [
