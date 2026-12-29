@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.418.0';
+  GG.VERSION = '1.418.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.418.1', title: 'A pot of tulips for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a pot of tulips for your home, red, yellow, pink, orange and purple.',
+        'As the day warms up in the morning, the flowers open wide. In the cool of the evening they close up again, and they stay shut all night.',
+        'Some tulips really do this, opening as it gets warmer and closing as it gets cooler. Look inside an open one: each tulip flower has six stamens.'
+      ]
+    },
     {
       v: '1.418.0', title: 'Kew, Versailles, Keukenhof or Butchart?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: two loops of rope slide into each other and lock on a bundle of sticks, a rabbit comes up out of its hole, goes round the tree and back down the hole, a rope goes twice round a post, and a rope is pulled up until its knot stops it.',
         'After the three cards, there is a question a day about knots, and twelve facts for your notebook, under Forces and magnets.'
       ]
-    },
-    {
-      v: '1.416.1', title: 'A floral clock by the gate',
-      lines: [
-        'Out through the garden gate, down on the grass to the right, there is now a floral clock: a round bed of flowers made into a clock face.',
-        'Its two hands, of low green hedge, turn round to show the time in your garden, the short one for the hours and the long one for the minutes.',
-        'Stand by it on a sunny day for a note about it. The first floral clock was planted in Edinburgh in 1903.'
-      ]
-    },
-    {
-      v: '1.416.0', title: 'Darwin, Linnaeus, Mendel or Merian?',
-      lines: [
-        'A new table, the naturalists board, stands west of the house, in the savanna.',
-        'Each day three cards come up about four naturalists, people who studied living things: Charles Darwin, Carl Linnaeus, Gregor Mendel and Maria Sibylla Merian. Say who each card is about.',
-        'On the board, the one you are looking for comes to life: the Beagle sails across the sea, living things are sorted into their groups, a pea pod opens to show three yellow peas and one green, and a caterpillar turns into a pupa and then a butterfly.',
-        'After the three cards, there is a question a day about naturalists, and twelve facts for your notebook, under Animals.'
-      ]
     }
   ].concat([
+    '1.416.1 A floral clock by the gate',
+    '1.416.0 Darwin, Linnaeus, Mendel or Merian?',
     '1.415.1 A bean machine for your home',
     '1.415.0 Eiffel, Pisa, CN Tower or Burj Khalifa?',
     '1.414.1 A hot-air balloon over the garden',

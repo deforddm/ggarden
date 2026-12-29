@@ -351,7 +351,9 @@
       /* v1.415.1: after the chances board, a bean machine, where beads drop through rows of pegs, bouncing left or right, and pile up into a hump in the slots at the bottom */
       { id: 'beanmachine', name: 'Bean machine', price: 25, fw: 46, fd: 14, ht: 64, fresh: 1 },
       /* v1.417.1: after the knots board, a knotted plant hanger for the wall, a little pot plant held in cords tied in rows of square knots, which sways gently (drawn live: GG.HomeArt.plantHangerLive) */
-      { id: 'planthanger', name: 'Knotted plant hanger', price: 25, wall: 1, fw: 48, ht: 70, fresh: 1 }
+      { id: 'planthanger', name: 'Knotted plant hanger', price: 25, wall: 1, fw: 48, ht: 70, fresh: 1 },
+      /* v1.418.1: after the famous gardens board, a pot of tulips whose flowers open wide in the warm of the day and close up again in the cool of the evening (drawn live: GG.HomeArt.tulipPotLive) */
+      { id: 'tulippot', name: 'Pot of tulips', price: 25, fw: 32, fd: 14, ht: 46, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

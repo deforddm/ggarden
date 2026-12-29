@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A pot of tulips for your home (v1.418.1)** - after the famous gardens
+  board, in Things, for 25 sparkles, a pot of tulips for her cottage
+  (`tulippot`): a white pot with a blue pattern, and five tulips, red,
+  yellow, pink, orange and purple, among their long leaves. Through the
+  morning, from 7 to 10, as the day warms, the flowers open wide and show
+  their six stamens; through the evening, from half past 4 to half past 7,
+  as it cools, they close up into tight cups again, and they stay shut all
+  night (`GG.HomeArt.tulipPotOpen(minutes)`, from 0 shut to 1 wide open,
+  by the garden's own clock). They sway a touch, still for less motion.
+  The pot is painted once (`ITEM.tulippot`); the tulips are drawn live
+  (`GG.HomeArt.tulipPotLive`, from `House.drawEntry`), wide open in
+  Things. From Wikipedia on thermonasty, a plant's movement in answer to
+  warmth: flower opening in certain crocus and tulip species is
+  thermonastic, a signal for opening and closing as it gets warmer and
+  cooler; and on the tulip: six tepals and six stamens, and tulips bloom
+  in spring. What's new now keeps only the names of 1.416.0 and 1.416.1
+  (their words are in `HISTORY.md`). Test: `tests28300/tulippot.js`
+  (outside the repo).
 * **Kew, Versailles, Keukenhof or Butchart? (v1.418)** - a famous gardens
   board, four of the world's best-known gardens,
   `src/game/famousgardens.js` (`GG.FamousGardens`, on `GG.pickTable` with

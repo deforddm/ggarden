@@ -5334,6 +5334,77 @@
     for (i = -3; i <= 3; i++) cordLine(c, [[x + i * 0.4, gy + 2.2], [x + i * 0.75, y - 1.2]]);
     c.restore();
   };
+  /* v1.418.1: after the famous gardens board, a pot of tulips for her
+     cottage: a white pot with a blue pattern, and five tulips, red, yellow,
+     pink, orange and purple, among their long leaves. Through the morning,
+     as the day warms, the flowers open wide, showing the dark middle and
+     its six stamens; through the evening, as it cools, they close up again
+     into tight cups, and stay shut all night; and they sway a touch (still
+     for less motion). Some tulips really open and close with the warmth
+     (Wikipedia, Thermonasty: flower opening in certain crocus and tulip
+     species is thermonastic, a signal for opening and closing with rising
+     and falling temperatures; Tulipa: a tulip flower has six tepals and
+     six stamens, and tulips bloom in spring). The pot is painted once
+     (ITEM.tulippot); the tulips are drawn live (A.tulipPotLive), as open
+     as A.tulipPotOpen says for the garden's time. */
+  var TUL = { pot: '#f6f4ee', potD: '#d8d8e0', blue: '#3a5ab8', stem: '#3a8a3a', leaf: '#4a9a3a', leafL: '#6ab85a', mid: '#3a2a3a', anther: '#2a2028',
+    flowers: [{ dx: -7, h: 16, col: '#e84a5a', d: '#b82a3a' }, { dx: -3, h: 22, col: '#f0d23a', d: '#c8a82a' }, { dx: 1, h: 19, col: '#e87ab8', d: '#c0508e' }, { dx: 5, h: 23, col: '#f08a3a', d: '#c8682a' }, { dx: 8.5, h: 15, col: '#9a6ad8', d: '#7448b0' }] };
+  A.TULIP_POT = TUL;
+  /* how open the tulips are, from 0 (shut) to 1 (wide open), at m minutes
+     past midnight: they open from 7 to 10 in the morning, stay open, close
+     from half past 4 to half past 7 in the evening, and stay shut at night */
+  A.tulipPotOpen = function (m) {
+    var mm = +m; if (!isFinite(mm)) mm = 12 * 60;
+    mm = ((mm % 1440) + 1440) % 1440;
+    var s = function (u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+    if (mm < 420 || mm >= 1170) return 0;
+    if (mm < 600) return s((mm - 420) / 180);
+    if (mm < 990) return 1;
+    return 1 - s((mm - 990) / 180);
+  };
+  ITEM.tulippot = function (c, x, y) {
+    shadow(c, x, y, 12, 3);
+    var S = TUL;
+    c.fillStyle = S.pot; pen(c, x - 9, y - 16); c.lineTo(x + 9, y - 16); c.lineTo(x + 7, y - 1); c.quadraticCurveTo(x, y + 1, x - 7, y - 1); shut(c);
+    c.fillStyle = S.potD; pen(c, x + 5, y - 16); c.lineTo(x + 9, y - 16); c.lineTo(x + 7, y - 1); c.lineTo(x + 4, y - 0.5); shut(c);
+    c.fillStyle = S.pot; rr(c, x - 10.5, y - 18, 21, 3.4, 1.4);
+    /* its blue pattern: a band with little flowers round it */
+    c.fillStyle = S.blue; c.fillRect(x - 8.6, y - 13.6, 17.2, 1.2); c.fillRect(x - 7.6, y - 4.4, 15.2, 1);
+    for (var i = -1; i <= 1; i++) { c.fillStyle = S.blue; circ(c, x + i * 5, y - 9, 1.6); c.fillStyle = S.pot; circ(c, x + i * 5, y - 9, 0.6); }
+  };
+  /* one tulip flower, its foot at (x, y), opened by o (0 to 1) */
+  function tulipHead(c, x, y, F, o) {
+    var w = 2.6 + o * 3.4, h = 5.6 - o * 1.8, sp = o * 0.9;
+    /* the back tepals, then the middle when open, then the front ones */
+    c.fillStyle = F.d;
+    c.save(); c.translate(x, y); c.rotate(-sp * 0.5); ell(c, -w * 0.35, -h * 0.55, w * 0.42, h * 0.6, -sp * 0.6); c.restore();
+    c.save(); c.translate(x, y); c.rotate(sp * 0.5); ell(c, w * 0.35, -h * 0.55, w * 0.42, h * 0.6, sp * 0.6); c.restore();
+    if (o > 0.25) {
+      c.fillStyle = '#f6e27a'; c.globalAlpha *= Math.min(1, (o - 0.25) / 0.4); ell(c, x, y - h * 0.62, w * 0.42, h * 0.26);
+      c.fillStyle = TUL.anther; for (var k = 0; k < 6; k++) { var a = Math.PI + k * Math.PI / 5; circ(c, x + Math.cos(a) * w * 0.3, y - h * 0.62 + Math.sin(a) * h * 0.16, 0.34); }
+      c.globalAlpha /= Math.min(1, (o - 0.25) / 0.4);
+    }
+    c.fillStyle = F.col;
+    c.save(); c.translate(x, y); c.rotate(-sp); ell(c, -w * 0.3, -h * 0.4, w * 0.36, h * 0.52, -sp * 0.4); c.restore();
+    c.save(); c.translate(x, y); c.rotate(sp); ell(c, w * 0.3, -h * 0.4, w * 0.36, h * 0.52, sp * 0.4); c.restore();
+    if (o < 0.6) { ell(c, x, -0 + y - h * 0.46, w * 0.36 * (1 - o), h * 0.5); }
+  }
+  A.tulipPotLive = function (c, x, y, t, still) {
+    var S = TUL, o = still ? 1 : A.tulipPotOpen(GG.Time ? GG.Time.minutes : 720);
+    var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+    var sway = still || calm ? 0 : Math.sin((+t || 0) * 1.1) * 0.7, top = y - 17;
+    c.save(); c.lineCap = 'round';
+    /* the long leaves, from the pot */
+    var LV = [[-6, -10, 11, -0.5], [6, 10, 10, 0.5], [-2, -6, 13, -0.2], [3, 7, 12, 0.25]];
+    for (var i = 0; i < LV.length; i++) { var L = LV[i]; c.fillStyle = i % 2 ? S.leafL : S.leaf; pen(c, x + L[0] - 1.6, top); c.quadraticCurveTo(x + L[1] * 0.6, top - L[2] * 0.6, x + L[1] + sway * 0.5, top - L[2]); c.quadraticCurveTo(x + L[1] * 0.4, top - L[2] * 0.4, x + L[0] + 1.6, top); shut(c); }
+    /* the stems and their flowers */
+    for (i = 0; i < S.flowers.length; i++) {
+      var F = S.flowers[i], fx = x + F.dx + sway * (F.h / 30), fy = top - F.h;
+      nib(c, S.stem, 1.1); pen(c, x + F.dx * 0.6, top); c.quadraticCurveTo(x + F.dx * 0.8, top - F.h * 0.6, fx, fy); c.stroke();
+      tulipHead(c, fx, fy + 0.5, F, o);
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5425,6 +5496,7 @@
     if (id === 'thaumatrope') A.thaumatropeLive(c, x, y, t || 0);
     if (id === 'modeljunk') A.modelJunkLive(c, x, y, still ? MJK.rise + 1 : t || 0);   // in Things, with its sails up
     if (id === 'sapling') A.saplingLive(c, x, y, t || 0, still);   // in Things, half grown
+    if (id === 'tulippot') A.tulipPotLive(c, x, y, t || 0, still);   // in Things, wide open
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
