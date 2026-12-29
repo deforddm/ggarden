@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.409 brought, as the game's What's new card said it at the time. From 1.409 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.410 brought, as the game's What's new card said it at the time. From 1.410 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.409.1: A cup anemometer by the gate
+
+- A cup anemometer now stands outside the fence, left of the gate. The wind blows its three cups round, faster when it gusts and faster still in rain or snow, in the same wind as the wind turbine.
+- The faster the wind, the faster the cups turn, so counting their turns tells you how fast the wind is blowing. The first time you stand by it, by day, a note tells you how fast the wind is blowing just then, in knots.
+- Its name comes from Greek words for wind and measure. Thomas Romney Robinson made a cup anemometer with four cups in 1845, and John Patterson, from Canada, made one with three in 1926.
+
+## 1.409.0: Knot, mph, km/h or Mach?
+
+- A new table, the speed units board, stands west of the house, in the badlands.
+- Each day three cards come up, like a 30-second sand-glass, fast balls or warmer air. Say which speed unit it is about: the knot, miles per hour, kilometres per hour or the Mach number.
+- On the board, the one you are looking for comes to life: ties in a rope run out behind a ship while a little sand-glass empties, a car drives past a 30 sign, a speedometer’s needle climbs, and a plane flies so fast that the rings of its sound fall behind it.
+- After the three cards, there is a question a day about speed units, and twelve facts for your notebook, under Shapes and measures.
 
 ## 1.408.1: A thaumatrope for your home
 

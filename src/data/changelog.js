@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.411.0';
+  GG.VERSION = '1.411.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.411.1', title: 'A kingfisher at the Lily Pond',
+      lines: [
+        'By day, a kingfisher now sits on a bare branch over the Lily Pond. Every so often it darts fast and low across the water to another branch, sits there a while, then darts back.',
+        'It is blue on top and orange underneath, with a long beak, and as it flies it calls a short, sharp whistle: chee, chee. The first time you see it, a note tells you what it is.',
+        'One kind of Shinkansen, the bullet train, has a front shaped like a kingfisher’s beak, which helps it use less energy and make less noise.'
+      ]
+    },
     {
       v: '1.411.0', title: 'Rocket, Flying Scotsman, Mallard or Shinkansen?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a dhow sails along, its sail full of wind, a junk’s battened sail goes up one panel at a time, an outrigger canoe rocks on the waves while its float keeps it steady, and a coracle is paddled across a river.',
         'After the three cards, there is a question a day about boats from round the world, and twelve facts for your notebook, under Rivers and oceans.'
       ]
-    },
-    {
-      v: '1.409.1', title: 'A cup anemometer by the gate',
-      lines: [
-        'A cup anemometer now stands outside the fence, left of the gate. The wind blows its three cups round, faster when it gusts and faster still in rain or snow, in the same wind as the wind turbine.',
-        'The faster the wind, the faster the cups turn, so counting their turns tells you how fast the wind is blowing. The first time you stand by it, by day, a note tells you how fast the wind is blowing just then, in knots.',
-        'Its name comes from Greek words for wind and measure. Thomas Romney Robinson made a cup anemometer with four cups in 1845, and John Patterson, from Canada, made one with three in 1926.'
-      ]
-    },
-    {
-      v: '1.409.0', title: 'Knot, mph, km/h or Mach?',
-      lines: [
-        'A new table, the speed units board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like a 30-second sand-glass, fast balls or warmer air. Say which speed unit it is about: the knot, miles per hour, kilometres per hour or the Mach number.',
-        'On the board, the one you are looking for comes to life: ties in a rope run out behind a ship while a little sand-glass empties, a car drives past a 30 sign, a speedometer’s needle climbs, and a plane flies so fast that the rings of its sound fall behind it.',
-        'After the three cards, there is a question a day about speed units, and twelve facts for your notebook, under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.409.1 A cup anemometer by the gate',
+    '1.409.0 Knot, mph, km/h or Mach?',
     '1.408.1 A thaumatrope for your home',
     '1.408.0 Spinning top, yo-yo, diabolo or gyroscope?',
     '1.407.1 A music box for your home',

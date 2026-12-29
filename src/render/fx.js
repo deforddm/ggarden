@@ -132,6 +132,43 @@
      Canadian meteorologist, one with three in 1926; and Gauges, from the
      Met Office: wind speed is measured in knots) */
   var ANEMO_NEAR = 100, ANEMO_TELL = 1.5;
+  /* v1.411.1: and, after the famous trains board, a kingfisher at the
+     Lily Pond, by day: it sits on a bare branch over the water at the west
+     side, then darts fast and low across the pond to another branch at the
+     north-east side, sits there a while, and darts back, once every
+     KF_PERIOD seconds (it stays on its first branch for less motion, and
+     is away at night). The first time she sees it, for KF_TELL seconds, a
+     note says what it is (Wikipedia, Common kingfisher: blue upperparts,
+     orange underparts and a long bill; its flight is fast, direct and
+     usually low over water; its flight call is a short, sharp whistle,
+     chee, two or three times; and 500 Series Shinkansen: its front was
+     shaped like a kingfisher's beak). Its branches and the bird are drawn
+     on the water, under everything that stands up (drawSea). */
+  var KF_PERIOD = 24, KF_SIT = 9.8, KF_FLY = 2.2, KF_TELL = 2, KF_UP = 15;
+  GG.Kingfisher = {
+    PERIOD: KF_PERIOD, SIT: KF_SIT, FLY: KF_FLY, UP: KF_UP,
+    /* its two branches: where each reaches out from the bank, and the tip
+       it sits on, over the water */
+    perches: function () {
+      var P = GG.World && GG.World.pond; if (!P) return null;
+      return [{ x0: P.cx - P.rx * 1.02, y0: P.cy - P.ry * 0.2, x: P.cx - P.rx * 0.86, y: P.cy - P.ry * 0.22, dir: 1 },
+        { x0: P.cx + P.rx * 0.62, y0: P.cy - P.ry * 0.74, x: P.cx + P.rx * 0.51, y: P.cy - P.ry * 0.61, dir: -1 }];
+    },
+    /* where it is t seconds into its round: x, y over the water (under the
+       bird), up (how high it is above the water, in px), dir (1 facing
+       right, -1 left), fly (how far across, 0 to 1, or -1 while it sits)
+       and flap (its wings, -1 to 1) */
+    at: function (t, calm) {
+      var B = this.perches(); if (!B) return null;
+      var p = ((+t || 0) % KF_PERIOD + KF_PERIOD) % KF_PERIOD; if (!isFinite(p)) p = 0;
+      if (calm) return { x: B[0].x, y: B[0].y, up: KF_UP, dir: B[0].dir, fly: -1, flap: 0 };
+      var half = KF_PERIOD / 2, from = p < half ? 0 : 1, q = p - from * half;
+      var A = B[from], Z = B[1 - from];
+      if (q < KF_SIT) return { x: A.x, y: A.y, up: KF_UP, dir: A.dir, fly: -1, flap: 0 };
+      var u = Math.min(1, (q - KF_SIT) / KF_FLY), e = u * u * (3 - 2 * u);
+      return { x: A.x + (Z.x - A.x) * e, y: A.y + (Z.y - A.y) * e, up: KF_UP - 10 * Math.sin(Math.PI * u), dir: Z.x > A.x ? 1 : -1, fly: u, flap: Math.sin(q * 38) };
+    }
+  };
   GG.Anemometer = {
     /* its cups turn this many times faster than the turbine's blades */
     CUPS: 2.4,
@@ -249,6 +286,8 @@
     pdClock: 0,        // v1.375.1: the prairie dogs' clock, for their waves
     anemoA: 0,         // v1.409.1: the anemometer's cups, in turns (0-1)
     anemoT: 0,         // and how long she has stood by it, by day
+    kfT: 0,            // v1.411.1: how far through its round the kingfisher is, in seconds
+    kfSeen: 0,         // and how long she has been looking at it, by day
     pdT: 0,            // and how long she has stood by them, by day
     _turbineClock: 0,
     raftSeen: 0,       // and how long she has been looking at it, by day
@@ -321,6 +360,64 @@
         S.data.seenAnemometer = true; S.save();
         GG.UI.toast('A cup anemometer! The wind blows its cups round, and the faster the wind, the faster they turn. Just now the wind is blowing at about ' + GG.Anemometer.knots(this._turbineClock, wet) + ' knots.', 6400);
       }
+    },
+    kfUpdate: function (dt, cam, vw, vh, night) {
+      this.kfT = (this.kfT + dt) % KF_PERIOD;
+      var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+      var K = GG.Kingfisher.at(this.kfT, calm), S = GG.Save;
+      if (!K || !cam) return;
+      var seen = K.x > cam.x + 30 && K.x < cam.x + vw - 30 && K.y - K.up > cam.y + 30 && K.y < cam.y + vh - 30;
+      if (!seen || night || !S || !S.data || S.data.seenKingfisher) { this.kfSeen = 0; return; }
+      this.kfSeen += dt;
+      if (this.kfSeen >= KF_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenKingfisher = true; S.save();
+        GG.UI.toast('A kingfisher! Blue on top and orange underneath, with a long beak, it flies fast and low over the water, calling a sharp chee, chee. One Shinkansen\u2019s nose is shaped like its beak.', 6800);
+      }
+    },
+    /* the kingfisher's two bare branches, and the bird, by day: sitting
+       on one, or darting low across the water, its wings a blur */
+    drawKingfisher: function (c, cam) {
+      var B = GG.Kingfisher.perches(); if (!B) return;
+      var cv = c.canvas, i, x, y;
+      c.save(); c.lineCap = 'round';
+      for (i = 0; i < 2; i++) {
+        x = B[i].x - cam.x; y = B[i].y - cam.y;
+        if (x < -80 || y < -80 || x > cv.width + 80 || y > cv.height + 80) continue;
+        var bx = B[i].x0 - cam.x, by = B[i].y0 - cam.y;
+        c.strokeStyle = '#6a4a2e'; c.lineWidth = 4; c.beginPath(); c.moveTo(bx, by + 4); c.quadraticCurveTo((bx + x) / 2, y - KF_UP - 6, x, y - KF_UP + 1); c.stroke();
+        c.lineWidth = 2; c.beginPath(); c.moveTo((bx * 2 + x) / 3, y - KF_UP - 2); c.lineTo((bx * 2 + x) / 3 + (x > bx ? 4 : -4), y - KF_UP - 9); c.stroke();
+        c.fillStyle = 'rgba(40,60,90,0.22)'; c.beginPath(); c.ellipse(x, y + 2, 10, 3, 0, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+      if (GG.Time && GG.Time.isDark && GG.Time.isDark()) return;
+      var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+      var K = GG.Kingfisher.at(this.kfT, calm);
+      if (!K) return;
+      x = K.x - cam.x; y = K.y - cam.y;
+      if (x < -40 || y < -60 || x > cv.width + 40 || y > cv.height + 40) return;
+      var d = K.dir, h = y - K.up;
+      c.save();
+      if (K.fly >= 0) { c.fillStyle = 'rgba(40,60,90,0.25)'; c.beginPath(); c.ellipse(x, y + 2, 8, 2.4, 0, 0, Math.PI * 2); c.fill(); }
+      c.translate(x, h); c.scale(d * 1.35, 1.35);
+      if (K.fly >= 0) {
+        /* flying: a long low body, beak first, and its wings beating */
+        c.fillStyle = '#e8782a'; c.beginPath(); c.ellipse(0, 1, 8, 3.2, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#1a8ac8'; c.beginPath(); c.ellipse(-1, -1, 8, 2.8, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#2aa8e8'; c.beginPath(); c.moveTo(-3, -1); c.lineTo(3, -1); c.lineTo(-1, -1 - 7 * K.flap); c.closePath(); c.fill();
+        c.fillStyle = '#1a8ac8'; c.beginPath(); c.arc(7, -1, 3, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#1e2228'; c.beginPath(); c.moveTo(9, -2); c.lineTo(17, -0.5); c.lineTo(9, 0.5); c.closePath(); c.fill();
+        c.fillStyle = '#1a6aa8'; c.beginPath(); c.moveTo(-8, -1); c.lineTo(-13, -3); c.lineTo(-13, 1); c.closePath(); c.fill();
+      } else {
+        /* sitting: upright, orange front, blue back and cap, its beak out over the water */
+        c.fillStyle = '#1a6aa8'; c.beginPath(); c.moveTo(-3, 3); c.lineTo(-6, 10); c.lineTo(-1, 8); c.closePath(); c.fill();
+        c.fillStyle = '#e8782a'; c.beginPath(); c.ellipse(0.5, 0, 4.2, 5.4, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#1a8ac8'; c.beginPath(); c.ellipse(-1.6, -0.6, 3.2, 5.2, 0.3, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(1.2, -6.4, 3.4, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#ffffff'; c.beginPath(); c.arc(2.6, -4.4, 1.1, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#1e2228'; c.beginPath(); c.moveTo(4, -7.4); c.lineTo(12, -6); c.lineTo(4, -5.2); c.closePath(); c.fill();
+        c.fillStyle = '#e8782a'; c.fillRect(-0.6, 5, 1, 2); c.fillRect(1.4, 5, 1, 2);
+      }
+      c.restore();
     },
     pdUpdate: function (dt, night) {
       this.pdClock += dt;
@@ -548,6 +645,7 @@
     /* drawn over the water and under everything that stands up */
     drawSea: function (c, cam, t) {
       this.drawRaft(c, cam);   // v1.350.1
+      this.drawKingfisher(c, cam);   // v1.411.1
       this.drawShip(c, cam);
       this.drawSeal(c, cam);
       var wh = this.whale;
@@ -666,6 +764,7 @@
       this.raftUpdate(dt, cam, vw, vh, night);   // v1.350.1
       this.turbineUpdate(dt, night, rain || snowy);   // v1.353.1
       this.anemoUpdate(dt, night, rain || snowy);   // v1.409.1
+      this.kfUpdate(dt, cam, vw, vh, night);   // v1.411.1
       this.pdUpdate(dt, night);   // v1.375.1
       if (rain && splashes < 14) {
         var want = dt * 22;
@@ -895,7 +994,7 @@
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0;
+      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0;
     }
   };
 })(window.GG = window.GG || {});

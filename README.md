@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A kingfisher at the Lily Pond (v1.411.1)** - after the famous trains
+  board, a kingfisher at the Lily Pond, by day: it sits on a bare branch
+  over the water at the west side of the pond, then darts fast and low
+  across it to another bare branch at the north-east side, sits there a
+  while, and darts back, once every 24 seconds (`GG.Kingfisher.at(t,
+  calm)`, its branches from `GG.Kingfisher.perches()`, its round in
+  `GG.FX.kfT`); it stays on its first branch for less motion, and is away
+  at night, when only its branches are left. The bird and its branches are
+  drawn on the water, under everything that stands up
+  (`GG.FX.drawKingfisher`, from `drawSea`). The first time she sees it, by
+  day, for two seconds, a note says what it is (`GG.FX.kfUpdate`, saved as
+  `seenKingfisher`). From Wikipedia on the common kingfisher (blue
+  upperparts, orange underparts and a long bill; its flight is fast,
+  direct and usually low over water; its flight call is a short, sharp
+  whistle, chee, repeated two or three times) and the 500 Series
+  Shinkansen (its front shaped like a kingfisher's beak, which lowered its
+  energy use and noise). What's new keeps only the names of 1.409.0 and
+  1.409.1 (their lines are in `HISTORY.md`). Test:
+  `tests28000/kingfisher.js` (outside the repo).
 * **Rocket, Flying Scotsman, Mallard or Shinkansen? (v1.411)** - a famous
   trains board, four trains that made railway history,
   `src/game/famoustrains.js` (`GG.FamousTrains`, on `GG.pickTable` with
