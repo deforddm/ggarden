@@ -69,6 +69,20 @@
      Challenger, a ship like it, sailed round the world for 1,000 days in
      the 1870s to learn about the sea (NOAA Ocean Exploration). */
   var SHIP_FIRST = 20, SHIP_EVERY = 120, SHIP_LIFE = 26, SHIP_SPEED = 12, SHIP_OUT = 70;
+  /* v1.419.1: and, after the sea turtles board, a leatherback sea turtle
+     now and then swims slowly across, a little nearer the shore than the
+     seals, just under the water; it comes up for a breath and dives
+     again. By day in spring, summer and autumn, and only when no whale,
+     seal or ship is in sight (and they wait for it in turn): the first
+     after TURTLE_FIRST seconds of looking at the sea, then one every
+     TURTLE_EVERY seconds, each in sight for TURTLE_LIFE seconds, up for
+     its breath from TURTLE_UP0 to TURTLE_UP1 s. The first time, a note
+     says what it is (Wikipedia on the leatherback sea turtle: the largest
+     living turtle; its body can be up to 18 degrees warmer than the water
+     round it, from heat its own body makes, and it is found as far north
+     as Alaska and Norway). It is drawn by the sea turtles board's own
+     turtle (GG.SeaTurtles.turtleArt). */
+  var TURTLE_FIRST = 25, TURTLE_EVERY = 100, TURTLE_LIFE = 18, TURTLE_SPEED = 7, TURTLE_IN = 34, TURTLE_UP0 = 6, TURTLE_UP1 = 9;
   /* v1.346.1: and, after the breezes board, on the beach (within BREEZE_NEAR
      of the sea, in cells of the water mask) pale wisps of the breeze drift
      across: in from the sea by day (the sea breeze), and out to sea at
@@ -317,6 +331,9 @@
     sealT: 0,          // v1.337.1: time spent looking at the open sea, by day
     seal: null,        // the seal looking about now: { x, y, life, look }
     seals: 0,          // how many have come up this visit
+    turtleT: 0,        // v1.419.1: time spent looking at the open sea, by day, since the last leatherback
+    turtle: null,      // the leatherback going by now: { x, y, dir, life, told }
+    turtles: 0,        // how many have gone by this visit
     whales: 0,         // how many have passed this visit
     shipT: 0,          // v1.340.1: time spent looking at the open sea, by day
     ship: null,        // the tall ship sailing past now: { x, y, dir, life }
@@ -589,6 +606,7 @@
       if (this._seaCheck <= 0) { this._seaCheck = 0.5; this._spot = day ? this.seaSpot(cam, vw, vh) : null; }
       this.sealUpdate(dt, winter);
       this.shipUpdate(dt, winter, cam, vh);
+      this.turtleUpdate(dt, winter);
       var wh = this.whale;
       if (wh) {
         wh.life += dt; wh.x += wh.dir * WHALE_SPEED * dt;
@@ -626,6 +644,7 @@
       this.sealT += dt;
       var due = this.seals === 0 && !(GG.Save && GG.Save.data && GG.Save.data.seenSeal) ? SEAL_FIRST : SEAL_EVERY;
       if (this.sealT < due) return;
+      if (this.turtle) return;   // v1.419.1: it waits while a leatherback goes by
       /* a little to one side of the middle of the sea in view, if that is sea too */
       var K = GG.World.KIND, sx = this._spot[0] + (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 80), sy = this._spot[1];
       if (GG.World.waterKind(sx, sy) !== K.SEA) sx = this._spot[0];
@@ -648,6 +667,7 @@
       this.shipT += dt;
       var due = this.ships === 0 && !(GG.Save && GG.Save.data && GG.Save.data.seenTallShip) ? SHIP_FIRST : SHIP_EVERY;
       if (this.shipT < due) return;
+      if (this.turtle) return;   // v1.419.1: it waits while a leatherback goes by
       var K = GG.World.KIND, dir = Math.random() < 0.5 ? -1 : 1, run = SHIP_SPEED * SHIP_LIFE;
       /* further out than the seals if that is still in view, or else a little nearer the shore */
       var sy = this._spot[1] + SHIP_OUT, sx = this._spot[0] - dir * run / 2;
@@ -659,6 +679,63 @@
       }
       this.ship = { x: sx, y: sy, dir: dir, life: 0, told: false };
       this.shipT = 0; this.ships++;
+    },
+    /* v1.419.1: the leatherback: slowly across, up for a breath, and down again */
+    turtleUpdate: function (dt, winter) {
+      var tu = this.turtle;
+      if (tu) {
+        tu.life += dt; tu.x += tu.dir * TURTLE_SPEED * dt;
+        if (tu.life >= TURTLE_UP0 + 0.5 && !tu.told && GG.Save && GG.Save.data && !GG.Save.data.seenLeatherback && GG.UI && GG.UI.toast) {
+          tu.told = true; GG.Save.data.seenLeatherback = true; GG.Save.save();
+          GG.UI.toast('A leatherback sea turtle has come up for a breath. It is the biggest turtle in the world, and it makes heat in its own body, so it can swim in cold seas.', 6200);
+        }
+        if (tu.life >= TURTLE_LIFE) this.turtle = null;
+        return;
+      }
+      if (!this._spot || winter) return;
+      this.turtleT += dt;
+      var due = this.turtles === 0 && !(GG.Save && GG.Save.data && GG.Save.data.seenLeatherback) ? TURTLE_FIRST : TURTLE_EVERY;
+      if (this.turtleT < due) return;
+      if (this.whale || this.seal || this.ship) return;   // it waits for the sea to be clear
+      var K = GG.World.KIND, dir = Math.random() < 0.5 ? -1 : 1, run = TURTLE_SPEED * TURTLE_LIFE, sy, sx, k, tries = [-TURTLE_IN, TURTLE_IN];
+      var sea = function (x) { return GG.World.waterKind(x, sy) === K.SEA && GG.World.waterKind(x, sy - 24) === K.SEA && GG.World.waterKind(x, sy + 24) === K.SEA; };
+      for (k = 0; k < 4; k++) {
+        sy = this._spot[1] + tries[k % 2]; if (k === 2) dir = -dir;
+        sx = this._spot[0] - dir * run / 2;
+        if (sea(sx) && sea(sx + dir * run) && sea(sx + dir * run / 2)) break;
+      }
+      if (k === 4) { this.turtleT = due - 5; return; }
+      this.turtle = { x: sx, y: sy, dir: dir, life: 0, told: false };
+      this.turtleT = 0; this.turtles++;
+    },
+    /* how far up it is for its breath, from 0 under the water to 1 */
+    turtleUp: function (L) {
+      return Math.min(1, Math.max(0, (L - TURTLE_UP0) / 0.6)) * Math.min(1, Math.max(0, (TURTLE_UP1 - L) / 0.6));
+    },
+    drawTurtle: function (c, cam) {
+      var tu = this.turtle, ST = GG.SeaTurtles;
+      if (!tu || !ST || !ST.turtleArt) return;
+      var L = tu.life, x = tu.x - cam.x, y = tu.y - cam.y, d = tu.dir, S = 1.1, i;
+      var a = Math.min(1, L / 2) * Math.min(1, Math.max(0, (TURTLE_LIFE - L) / 2.5)), up = this.turtleUp(L);
+      c.save();
+      c.lineCap = 'round';
+      /* a faint wake behind it */
+      c.globalAlpha = a * (0.4 + 0.6 * up);
+      c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 1.6;
+      for (i = 0; i < 2; i++) { var wx = x - d * (26 + i * 12) * S; c.beginPath(); c.moveTo(wx, y - (5 + i * 3) * S); c.lineTo(wx - d * 9 * S, y - (8 + i * 4) * S); c.moveTo(wx, y + (5 + i * 3) * S); c.lineTo(wx - d * 9 * S, y + (8 + i * 4) * S); c.stroke(); }
+      /* the turtle, seen from above, its front flippers slowly beating */
+      c.globalAlpha = a * (0.5 + 0.5 * up);
+      ST.turtleArt(c, x, y, S, d * Math.PI / 2, 'lea', L * 0.3);
+      /* under the water, the sea over it */
+      if (up < 1) { c.globalAlpha = a * (1 - up) * 0.4; c.fillStyle = '#3a8ac0'; c.beginPath(); c.ellipse(x, y, 30 * S, 36 * S, 0, 0, TAU); c.fill(); }
+      /* up for its breath: rings spread round its head */
+      if (up > 0) {
+        var hx = x + d * 22 * S, ring = ((L - TURTLE_UP0) * 0.9) % 1;
+        c.globalAlpha = a * up;
+        c.strokeStyle = 'rgba(255,255,255,' + (0.55 * (1 - ring)).toFixed(3) + ')'; c.lineWidth = 2;
+        c.beginPath(); c.ellipse(hx, y, (6 + ring * 12) * S, (4 + ring * 8) * S, 0, 0, TAU); c.stroke();
+      }
+      c.restore();
     },
     drawShip: function (c, cam) {
       var sh = this.ship;
@@ -733,6 +810,7 @@
       this.drawRaft(c, cam);   // v1.350.1
       this.drawKingfisher(c, cam);   // v1.411.1
       this.drawShip(c, cam);
+      this.drawTurtle(c, cam);   // v1.419.1
       this.drawSeal(c, cam);
       var wh = this.whale;
       if (!wh) return;
@@ -1082,6 +1160,7 @@
       this.whale = null; this.seaT = 0; this._spot = null; this._seaCheck = 0;
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
+      this.turtle = null; this.turtleT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
       this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0;
     }

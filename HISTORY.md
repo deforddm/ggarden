@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.417 brought, as the game's What's new card said it at the time. From 1.417 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.418 brought, as the game's What's new card said it at the time. From 1.418 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.417.1: A knotted plant hanger for your home
+
+- In Things, for 25 sparkles, there is now a knotted plant hanger for your wall: a little pot plant held up by cords tied in rows of knots, which sways gently on its nail.
+- Its knots are square knots, which is another name for the reef knot. Knotting cords like this is called macrame, and its main knots are the square knot and the half hitch.
+- Sailors made things this way while they were not busy at sea, and called it square knotting.
+
+## 1.417.0: Reef knot, bowline, clove hitch or figure-eight?
+
+- A new table, the knots board, stands west of the house, in the badlands.
+- Each day three cards come up about four knots that sailors and climbers use: the reef knot, the bowline, the clove hitch and the figure-eight knot. Say which knot each card is about.
+- On the board, the one you are looking for comes to life: two loops of rope slide into each other and lock on a bundle of sticks, a rabbit comes up out of its hole, goes round the tree and back down the hole, a rope goes twice round a post, and a rope is pulled up until its knot stops it.
+- After the three cards, there is a question a day about knots, and twelve facts for your notebook, under Forces and magnets.
 
 ## 1.416.1: A floral clock by the gate
 

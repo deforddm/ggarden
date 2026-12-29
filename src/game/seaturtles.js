@@ -489,6 +489,8 @@
   /* ------------------------------------------------------------------ */
   var SET = GG.SeaTurtles = GG.dr.kit('seaturtles', CARDS, KINDS, QS, RUN, HOLD, PER_DAY), order = SET.order, cardOf = SET.cardOf, kindOf = SET.kindOf;
   SET.beat = beat; SET.diving = diving; SET.basking = basking; SET.crossing = crossing; SET.glowing = glowing;
+  /* v1.419.1: its turtle, seen from above, for the leatherback at sea (GG.FX.drawTurtle) */
+  SET.turtleArt = turtle;
   GG.pickTable(SET, {
     key: 'seaturtles', pre: 'wi', per: PER_DAY, order: order, qs: QS, facts: GG.SEATURTLES_FACTS, next: 'nextCard',
     intro: 'The leatherback, the green sea turtle, the loggerhead and the hawksbill are four of the seven kinds of sea turtle.',

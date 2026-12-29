@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A leatherback at sea (v1.419.1)** - after the sea turtles board, by day
+  in spring, summer and autumn, where she can see the open sea, a
+  leatherback sea turtle now and then swims slowly across, a little nearer
+  the shore than the seals, just under the water (`GG.FX.turtleUpdate`,
+  `GG.FX.drawTurtle`, in `src/render/fx.js`). It comes right up for a breath
+  from 6 to 9 seconds, with rings spreading round its head
+  (`GG.FX.turtleUp(life)`), then dives away again; each is in sight for 18
+  seconds, the first after 25 seconds of looking at the sea, then one every
+  100 seconds. It only comes when no whale, seal or tall ship is in sight,
+  and they wait for it in turn. The first time, a note says what it is
+  (`seenLeatherback` in the save). It is drawn by the sea turtles board's
+  own turtle, seen from above (`GG.SeaTurtles.turtleArt`). From Wikipedia on
+  the leatherback sea turtle: the largest living turtle; its body can be up
+  to 18 degrees warmer than the water round it, from heat its own body
+  makes, and it is found as far north as Alaska and Norway. What's new now
+  keeps only the names of 1.417.0 and 1.417.1 (their words are in
+  `HISTORY.md`). Test: `tests28340/leatherback.js` (outside the repo).
 * **Leatherback, green, loggerhead or hawksbill? (v1.419)** - a sea turtles
   board, four of the seven kinds of sea turtle, `src/game/seaturtles.js`
   (`GG.SeaTurtles`, on `GG.pickTable` with its usual answers and buttons,

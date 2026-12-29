@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.419.0';
+  GG.VERSION = '1.419.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.419.1', title: 'A leatherback at sea',
+      lines: [
+        'By day, out at sea, a leatherback sea turtle now and then swims slowly by, just under the water. Watch it come up for a breath before it dives again.',
+        'Leatherbacks are the biggest turtles in the world. They make heat in their own bodies, so they can swim in cold seas, as far north as Alaska and Norway.',
+        'Look for one from the beach in spring, summer and autumn. In winter, the sea belongs to the grey whales.'
+      ]
+    },
     {
       v: '1.419.0', title: 'Leatherback, green, loggerhead or hawksbill?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: the ten storeys of a pagoda light up one by one, fountains leap up and fall back, tulips open row by row, and an old quarry fills with green and flowers.',
         'After the three cards, there is a question a day about famous gardens, and twelve facts for your notebook, under Plants and fungi.'
       ]
-    },
-    {
-      v: '1.417.1', title: 'A knotted plant hanger for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a knotted plant hanger for your wall: a little pot plant held up by cords tied in rows of knots, which sways gently on its nail.',
-        'Its knots are square knots, which is another name for the reef knot. Knotting cords like this is called macrame, and its main knots are the square knot and the half hitch.',
-        'Sailors made things this way while they were not busy at sea, and called it square knotting.'
-      ]
-    },
-    {
-      v: '1.417.0', title: 'Reef knot, bowline, clove hitch or figure-eight?',
-      lines: [
-        'A new table, the knots board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four knots that sailors and climbers use: the reef knot, the bowline, the clove hitch and the figure-eight knot. Say which knot each card is about.',
-        'On the board, the one you are looking for comes to life: two loops of rope slide into each other and lock on a bundle of sticks, a rabbit comes up out of its hole, goes round the tree and back down the hole, a rope goes twice round a post, and a rope is pulled up until its knot stops it.',
-        'After the three cards, there is a question a day about knots, and twelve facts for your notebook, under Forces and magnets.'
-      ]
     }
   ].concat([
+    '1.417.1 A knotted plant hanger for your home',
+    '1.417.0 Reef knot, bowline, clove hitch or figure-eight?',
     '1.416.1 A floral clock by the gate',
     '1.416.0 Darwin, Linnaeus, Mendel or Merian?',
     '1.415.1 A bean machine for your home',
