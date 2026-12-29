@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.413.1';
+  GG.VERSION = '1.414.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.414.0', title: 'Balloon, airship, glider or helicopter?',
+      lines: [
+        'A new table, the flying machines board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like goes with the wind, circling in thermals or flies backwards. Say which flying machine it is about: a hot-air balloon, an airship, a glider or a helicopter.',
+        'On the board, the one you are looking for comes to life: the balloon rises as warm air shimmers in it, the airship floats along with its propeller turning, the glider circles up in rising warm air, and the helicopter lifts straight up and hovers.',
+        'After the three cards, there is a question a day about flying machines, and twelve facts for your notebook, under Forces and magnets.'
+      ]
+    },
     {
       v: '1.413.1', title: 'The Space Station in your window',
       lines: [

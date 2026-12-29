@@ -4921,6 +4921,42 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Balloon, airship, glider or helicopter? (v1.414)** - a flying machines
+  board, four ways people fly, `src/game/flyingmachines.js`
+  (`GG.FlyingMachines`, on `GG.pickTable` with its usual answers and
+  buttons, save key, card and screen `flyingmachines`, ids `vv-`), at the
+  341st table slot, on the rules of all 14, west of the house at
+  -3800,-800 in the badlands, about 3,880 px away. Three cards for each of
+  four: the hot-air balloon (its big bag, the envelope, holds air warmed
+  by a propane burner, lighter than the cooler air outside; on 21 November
+  1783, over Paris, the first people flew free in one, a Montgolfier
+  brothers' balloon; it cannot really be steered, so its pilot goes higher
+  or lower to find a wind going the right way), the airship (it floats on
+  a gas lighter than air, usually helium, but has engines and a rudder; in
+  1852 Henri Giffard flew 27 km in one with a steam engine, the first time
+  a person flew with an engine; blimps keep their shape only by the
+  pressure of the gas inside; air bags inside, ballonets, are pumped full
+  to go down and let out to go up), the glider (no engine, so it is towed
+  up by a plane or a winch; it climbs by circling in thermals; in the
+  1890s Otto Lilienthal flew ones he had built, steering by swinging his
+  body) and the helicopter (it can hover and fly forwards, backwards and
+  sideways; a small tail rotor stops its body from turning; its name was
+  made up in 1861 from Greek words for spiral and wing). The pictures
+  share a striped balloon, an airship with its cabin and propeller, a
+  glider from above and from the side, a little tow plane, a helicopter
+  whose rotors turn, an 1890s glider with its pilot hanging underneath,
+  warm air rising, arrows and clouds (`balloon`, `airship`, `glider`,
+  `gliderSide`, `towplane`, `heli`, `batwing`, `warm`, `arrow`, `cloud`).
+  The board is four little windows, and the card's one lights up in gold
+  and comes to life (`GG.FlyingMachines.beat(t)`): the balloon rises as
+  warm air shimmers in it (`GG.FlyingMachines.rise(f)`); the airship
+  floats along, its propeller turning; the glider circles up in rising
+  warm air (`GG.FlyingMachines.circling(t)`); and the helicopter lifts
+  straight up and hovers (`GG.FlyingMachines.lift(f)`). Eight questions,
+  one a day, and twelve facts in the notebook under Forces and magnets.
+  Facts from Wikipedia on the hot air balloon, the airship, the glider
+  (sailplane) and the helicopter. Test: `tests28100/flyingmachines.js`
+  (outside the repo).
 * **The Space Station in your window (v1.413.1)** - after the famous
   spacecraft board, on a clear night (no rain or snow), just after dark
   and just before dawn, the International Space Station glides across the
