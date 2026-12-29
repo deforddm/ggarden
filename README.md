@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A wave bottle for your home (v1.400.1)** - after the ocean currents
+  board, a wave bottle in Things (`wavebottle`, for the floor): a glass
+  bottle lying on a little wooden rocker, half blue water and half clear
+  oil. The rocker rocks gently from side to side, and the water rolls from
+  end to end under the oil, like a wave, its line keeping nearly level and
+  lagging a little behind the bottle. The water line's height is worked
+  out each moment from the bottle's own shape (its round end, straight
+  part, shoulder and neck, `wvbHalf`), so that there is always the same
+  amount of water. The shadow is painted once (`ITEM.wavebottle` in
+  `src/render/homeart.js`); the rocker, the bottle and what is inside are
+  drawn live (`GG.HomeArt.waveBottleLive`, from `waveBottleAt(t)`). From
+  Wikipedia on miscibility (oil is not soluble in water, so the two are
+  immiscible) and on decantation (immiscible liquids with different
+  densities can be separated; when oil and water stand in a beaker, the
+  oil layer floats on top of the water layer). What's new keeps only the
+  names of 1.398.0 and 1.398.1 (their lines are in `HISTORY.md`). Test:
+  `tests27560/wavebottle.js` (outside the repo).
 * **Gulf Stream, Kuroshio, Humboldt or Circumpolar? (v1.400)** - an ocean
   currents board, four of the great currents of the sea,
   `src/game/oceancurrents.js` (`GG.OceanCurrents`, on `GG.pickTable` with

@@ -4440,6 +4440,99 @@
     });
     c.restore();
   };
+  /* v1.400.1: after the ocean currents board, a wave bottle for her
+     cottage: a glass bottle lying on a little wooden rocker, half blue
+     water and half clear oil; the rocker rocks gently from side to side,
+     and the water rolls from end to end under the oil, like a wave, its
+     line always coming back level (Wikipedia, Miscibility: oil is not
+     soluble in water, so the two are immiscible; Decantation: immiscible
+     liquids with different densities can be separated, as when oil and
+     water stand in a beaker, the oil layer floating on top of the water
+     layer). The rocker's shadow is painted once (ITEM.wavebottle); the
+     rocker, the bottle and what is inside it are drawn live
+     (A.waveBottleLive), from where they are at each moment
+     (A.waveBottleAt): water and oil never mix, the water stays the same
+     amount, and the line between them never reaches the glass. */
+  var WVB = { rock: 4, tilt: 0.16, lag: 0.45, wave: 2.4, H: 6, mid: 0.4, cy: -16, half: 22, r: 7,
+    wood: '#b8844e', woodD: '#8a5a32', woodL: '#d4a470', glass: 'rgba(214,236,246,0.55)', rim: '#8ab4c8',
+    oil: '#f6e7a2', oilL: '#fbf1c8', water: '#3a8ad8', waterD: '#2a6ab8', line: '#e8f6ff', cork: '#c89a5a' };
+  A.WAVEBOTTLE = WVB;
+  A.waveBottleRound = function () { return WVB.rock; };
+  /* where things are at time t: tilt (how far the rocker leans, radians, right end down when positive), and the line between
+     the water and the oil inside the bottle: y at each of 21 places along it (in the bottle's own frame, x from -L to L) */
+  /* how far the inside of the bottle reaches up and down from its middle line, at x along it: its round end, its straight
+     part, its shoulder and its neck */
+  function wvbHalf(x) {
+    if (x < -22.5 || x > 28) return 0;
+    if (x < -15) return Math.sqrt(Math.max(0, 56.25 - (x + 15) * (x + 15)));
+    if (x < 19) return 7.5;
+    if (x < 24) return 7.5 - (x - 19) * 0.9;
+    return 3;
+  }
+  function wvbY(P, x) { return P.c + P.slope * (x - 2.75) + P.wob * Math.sin(Math.PI * (x - 2.75) / 25.25); }
+  /* how much of the inside is water, below the line */
+  function wvbWater(P) {
+    var a = 0;
+    for (var x = -22.25; x < 28; x += 0.5) { var h = wvbHalf(x), top = Math.max(wvbY(P, x), -h); if (h - top > 0) a += (h - top) * 0.5; }
+    return a;
+  }
+  var WVB_FULL = wvbWater({ c: WVB.mid, slope: 0, wob: 0 });
+  /* where things are at time t: tilt (how far the rocker leans, radians, right end down when positive), the line between
+     the water and the oil (its height c, slope and wobble, in the bottle's own frame, with c set so that there is always
+     the same amount of water), 21 places along it over the bottle's straight part, and water (how much there is) */
+  A.waveBottleAt = function (t) {
+    var S = WVB, tt = +t || 0;
+    if (!isFinite(tt)) tt = 0;
+    var w = TAU / S.rock, tilt = S.tilt * Math.sin(w * tt), lagged = S.tilt * Math.sin(w * (tt - S.lag));
+    var P = { c: 0, slope: -Math.tan(lagged), wob: S.wave * Math.cos(w * tt) }, lo = -12, hi = 12;
+    for (var k = 0; k < 26; k++) { P.c = (lo + hi) / 2; if (wvbWater(P) > WVB_FULL) lo = P.c; else hi = P.c; }
+    P.c = (lo + hi) / 2;
+    var pts = [];
+    for (var i = 0; i <= 20; i++) { var x = -15 + i * 1.7; pts.push([x, wvbY(P, x)]); }
+    return { tilt: tilt, slope: P.slope, c: P.c, wob: P.wob, line: pts, water: wvbWater(P), y: function (x) { return wvbY(P, x); } };
+  };
+  ITEM.wavebottle = function (c, x, y) {
+    shadow(c, x, y + 0.5, 22, 3.5);
+  };
+  function wvbBottle(c, S) {
+    c.beginPath(); c.moveTo(-S.half + S.r, -S.H - 1.5); c.lineTo(S.half - 3, -S.H - 1.5); c.quadraticCurveTo(S.half + 1, -S.H - 1.5, S.half + 2, -3);
+    c.lineTo(S.half + 6, -3); c.lineTo(S.half + 6, 3); c.lineTo(S.half + 2, 3); c.quadraticCurveTo(S.half + 1, S.H + 1.5, S.half - 3, S.H + 1.5);
+    c.lineTo(-S.half + S.r, S.H + 1.5); c.arc(-S.half + S.r, 0, S.H + 1.5, Math.PI / 2, Math.PI * 1.5); c.closePath();
+  }
+  A.waveBottleLive = function (c, x, y, t) {
+    var S = WVB, W = A.waveBottleAt(t);
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.translate(x, y); c.rotate(W.tilt);
+    /* the rocker: a little wooden cradle with a curved bottom, and two cups that hold the bottle */
+    c.fillStyle = S.woodD; c.beginPath(); c.moveTo(-19, -7); c.lineTo(19, -7); c.quadraticCurveTo(0, 7, -19, -7); c.closePath(); c.fill();
+    c.fillStyle = S.wood; c.beginPath(); c.moveTo(-18, -7.5); c.lineTo(18, -7.5); c.quadraticCurveTo(0, 4.6, -18, -7.5); c.closePath(); c.fill();
+    rect(c, S.woodL, -18, -8, 36, 1.4);
+    /* the bottle, its inside clear oil above blue water */
+    c.save(); c.translate(0, S.cy);
+    c.save(); wvbBottle(c, S); c.clip();
+    c.fillStyle = S.oil; c.fillRect(-S.half - 2, -S.H - 3, 2 * S.half + 10, 2 * S.H + 6);
+    c.fillStyle = S.oilL; c.fillRect(-S.half - 2, -S.H - 3, 2 * S.half + 10, 2.4);
+    var xs = []; for (var q = -23; q <= 29; q += 0.5) xs.push(q);
+    c.fillStyle = S.water; c.beginPath(); c.moveTo(-23, S.H + 3);
+    xs.forEach(function (q) { c.lineTo(q, W.y(q)); });
+    c.lineTo(29, S.H + 3); c.closePath(); c.fill();
+    c.fillStyle = S.waterD; c.fillRect(-S.half - 2, S.H - 0.2, 2 * S.half + 10, 3);
+    nib(c, S.line, 0.9); c.beginPath(); xs.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q, W.y(q)); }); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.7)';
+    var tt = +t || 0; if (!isFinite(tt)) tt = 0;
+    for (var b = 0; b < 3; b++) { var bx = -12 + b * 11, ph = ((tt * 0.25 + b * 0.33) % 1 + 1) % 1, by = S.H - 1.5 - ph * 3.5; circ(c, bx + Math.sin(ph * 6 + b) * 0.6, by, 0.55); }
+    c.restore();
+    /* the glass over it, its rim, a shine and the cork */
+    c.fillStyle = 'rgba(255,255,255,0.12)'; wvbBottle(c, S); c.fill();
+    nib(c, S.rim, 0.9); wvbBottle(c, S); c.stroke();
+    nib(c, 'rgba(255,255,255,0.75)', 1.1); c.beginPath(); c.moveTo(-S.half + S.r - 2, -S.H + 0.2); c.lineTo(S.half - 6, -S.H + 0.2); c.stroke();
+    c.fillStyle = S.cork; c.fillRect(S.half + 5.5, -2.6, 3.4, 5.2);
+    c.restore();
+    /* the two cups of the cradle, in front of the bottle */
+    c.fillStyle = S.wood; c.fillRect(-13, -12.5, 3, 5); c.fillRect(10, -12.5, 3, 5);
+    c.fillStyle = S.woodD; c.fillRect(-13, -8.5, 3, 1); c.fillRect(10, -8.5, 3, 1);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4523,6 +4616,7 @@
     if (id === 'windhog') A.windHogLive(c, x, y, t || 0);
     if (id === 'carousel') A.carouselLive(c, x, y, t || 0);
     if (id === 'recordplayer') A.recordPlayerLive(c, x, y, t || 0);
+    if (id === 'wavebottle') A.waveBottleLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.398 brought, as the game's What's new card said it at the time. From 1.398 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.399 brought, as the game's What's new card said it at the time. From 1.399 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.398.1: A top bun for your character
+
+- In My character, under Hair, there is a new style for anyone: a top bun, with a hair tie in your accessory colour.
+- To make a bun, the hair is pulled back from the face, twisted or plaited, and wound round itself in a coil, on top of the head or at the back.
+- Buns are very old. Women in Athens, in ancient Greece, often wore a low bun at the back of the head, now called a chignon, from the French word for a bun.
+
+## 1.398.0: Hair, nail, eyelash or eyebrow?
+
+- A new table, the hair and nails board, stands south-west of the house, on the savanna.
+- Each day three cards come up, like a little white half-moon, a quick hello or a centimetre a month. Say which of the four grows from your skin there: the hair on your head, a nail, an eyelash or an eyebrow.
+- On the board, the one you are looking for comes to life: hair grows longer, a nail grows out from its base, an eye blinks when a speck of dust touches its lashes, and a face lifts its eyebrows to say hello.
+- After the three cards, there is a question a day about hair and nails, and twelve facts for your notebook, under Your body.
 
 ## 1.397.1: A sliding picture puzzle for your home
 

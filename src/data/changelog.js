@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.400.0';
+  GG.VERSION = '1.400.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.400.1', title: 'A wave bottle for your home',
+      lines: [
+        'Decorate my home has a wave bottle in Things, for 25 sparkles. It rocks gently on its little wooden stand, and the blue water inside rolls from end to end under the clear oil, like a wave.',
+        'Oil does not dissolve in water, so the two never mix into one: they are immiscible.',
+        'Left to stand, oil and water settle into two layers, with the oil floating on top of the water. That is why the oil always stays above the water in the bottle, however much it rocks.'
+      ]
+    },
     {
       v: '1.400.0', title: 'Gulf Stream, Kuroshio, Humboldt or Circumpolar?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a plucked string sounds through a speaker, a hand comes closer to a theremin and its note rises, a synthesiser smooths a wave, and an organ’s wheels go round.',
         'After the three cards, there is a question a day about electric music, and twelve facts for your notebook, under Electricity.'
       ]
-    },
-    {
-      v: '1.398.1', title: 'A top bun for your character',
-      lines: [
-        'In My character, under Hair, there is a new style for anyone: a top bun, with a hair tie in your accessory colour.',
-        'To make a bun, the hair is pulled back from the face, twisted or plaited, and wound round itself in a coil, on top of the head or at the back.',
-        'Buns are very old. Women in Athens, in ancient Greece, often wore a low bun at the back of the head, now called a chignon, from the French word for a bun.'
-      ]
-    },
-    {
-      v: '1.398.0', title: 'Hair, nail, eyelash or eyebrow?',
-      lines: [
-        'A new table, the hair and nails board, stands south-west of the house, on the savanna.',
-        'Each day three cards come up, like a little white half-moon, a quick hello or a centimetre a month. Say which of the four grows from your skin there: the hair on your head, a nail, an eyelash or an eyebrow.',
-        'On the board, the one you are looking for comes to life: hair grows longer, a nail grows out from its base, an eye blinks when a speck of dust touches its lashes, and a face lifts its eyebrows to say hello.',
-        'After the three cards, there is a question a day about hair and nails, and twelve facts for your notebook, under Your body.'
-      ]
     }
   ].concat([
+    '1.398.1 A top bun for your character',
+    '1.398.0 Hair, nail, eyelash or eyebrow?',
     '1.397.1 A sliding picture puzzle for your home',
     '1.397.0 Magic square, sudoku, tangram or jigsaw?',
     '1.396.1 A toy carousel for your home',
