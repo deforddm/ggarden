@@ -794,6 +794,7 @@
       if (e.id === 'rocktumbler') GG.HomeArt.rockTumblerLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.378.1: the barrel turns and its stones tumble
       if (e.id === 'galileothermo') GG.HomeArt.galileoThermoLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.379.1: its bulbs sink as the room warms and float up as it cools
       if (e.id === 'canallock') GG.HomeArt.canalLockLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.382.1: its boat goes up and down through the lock
+      if (e.id === 'seahorsetank') GG.HomeArt.seahorseTankLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.383.1: its seahorses swim from blade to blade
     },
     /* lamps glow at night (drawn over the night tint) */
     drawGlows: function (c, cam) {

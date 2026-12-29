@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.383.0';
+  GG.VERSION = '1.383.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.383.1', title: 'A seahorse tank for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a seahorse tank for your cottage: a glass tank on a wooden stand, with sand, a shell, four blades of seagrass and two seahorses.',
+        'Each seahorse holds on to the seagrass with its tail. Every few seconds one lets go and swims slowly across to a free blade, upright, with the little fin on its back fluttering so fast that it is a blur. Then it curls its tail round that one.',
+        'A seahorse is a fish. Its tail is square, not round, and it can curl it round seagrass or coral to keep from drifting away. Each of its eyes can look a different way at the same time.',
+        'And it is the seahorse dad who carries the eggs, in a pouch, until they hatch.'
+      ]
+    },
     {
       v: '1.383.0', title: 'Balance, swim, signal or grip?',
       lines: [
@@ -56,25 +65,10 @@
         'Each day three cards come up, like a canal whose Pacific end is further east than its Atlantic end, a canal with no locks at all or one with rock walls about 90 metres high. Say which of four famous canals it is about.',
         'Then that one comes to life in one of four windows, from a ship rising in a lock to a tug pulling a ship between cliffs. And there is a question about famous canals, each day.'
       ]
-    },
-    {
-      v: '1.381.1', title: 'A cyanometer for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a cyanometer for your wall: a round card with a ring of sixteen blue squares, from almost white to the darkest blue, and a needle in the middle.',
-        'The needle points to the square that matches the sky outside. On a clear day it points to a deep blue at midday and to paler blues in the morning and evening. When it rains or snows it points to almost white, and at night it rests at the top.',
-        'More than 200 years ago, the Swiss scientist de Saussure made cyanometers to measure how blue the sky is. His had 53 shades, from 0 for white to 52 for black, and he held it up to the sky to find the closest one.',
-        'High in the mountains near Mont Blanc, the sky was a deeper blue than down in Geneva, as there was less haze between him and the sky.'
-      ]
-    },
-    {
-      v: '1.381.0', title: 'Blue sky, sunset, white cloud or grey cloud?',
-      lines: [
-        'A new table, the sky or sunset board, stands west of the house, in the desert.',
-        'Each day three cards come up, like light that travels as shorter waves, a sky that turns blue-grey on Mars or a cloud so thick that little light gets through. Say which of four colours of the sky it is about, and find out why it is that colour.',
-        'Then that one comes to life in one of four windows, from blue light scattering to a cloud growing dark. And there is a question about the colours of the sky, each day.'
-      ]
     }
   ].concat([
+    '1.381.1 A cyanometer for your home',
+    '1.381.0 Blue sky, sunset, white cloud or grey cloud?',
     '1.380.1 A rain radar screen for your home',
     '1.380.0 Balloon, radar, satellite or buoy?',
     '1.379.1 A Galileo thermometer for your home',

@@ -2955,6 +2955,158 @@
     c.fillStyle = '#ffe08a'; for (i = 0; i < 3; i++) c.fillRect(bx - 3.6 + i * 3, by - 5.6, 1.4, 1.4);
     c.restore();
   };
+  /* v1.383.1: after the animal tails board, a seahorse tank for her
+     cottage. Two seahorses hold on to the seagrass with their tails, and
+     every few seconds one lets go and swims slowly across to a free blade,
+     upright, its little back fin a blur, then curls its tail round that one
+     (National Geographic: seahorses swim upright, getting around with fast
+     beats of a dorsal fin, and their prehensile tails grip things on the
+     sea floor to keep from drifting; Mark Tupper, University of
+     Portsmouth, in The Conversation: the tail is square in outline and can
+     wrap round seagrass, coral or sponges, and the eyes move independently;
+     the male carries the eggs in his brood pouch until they hatch). The
+     stand, the glass, the water and the sand are painted once
+     (ITEM.seahorsetank); the seagrass, the seahorses and the bubbles are
+     drawn live (A.seahorseTankLive). The two take turns: each step lasts 6
+     seconds, 4 of swimming and 2 of resting, and in eight steps (48
+     seconds) each has held every blade and both are back where they began,
+     never on the same blade at once. */
+  var SHT = { w: 26, top: -50, bed: -11, foot: -6, step: 6, swim: 4, s: 0.3, grip: 0.3,
+    blades: [[-17, 32], [-6, 27], [7, 35], [18, 29]],
+    /* which blade each holds at the start, and who swims where at each step */
+    start: [0, 3], moves: [[0, 2], [1, 1], [0, 3], [1, 0], [0, 1], [1, 2], [0, 0], [1, 3]],
+    cols: [['#f0b040', '#d88a24'], ['#e87a5a', '#c45a3e']],
+    wood: '#8a5f36', woodD: '#6a4526', water: 'rgba(90,170,220,0.42)', glass: 'rgba(220,240,252,0.5)',
+    sand: '#e8d4a0', sandD: '#cfb47a', grass: '#4a9a4a', grassD: '#3a7a3a' };
+  A.SEAHORSE_TANK = SHT;
+  /* the top of blade j (x from the tank's middle, y from its foot) at time t */
+  A.seahorseBladeAt = function (j, t) {
+    var S = SHT, b = S.blades[j], sw = Math.sin((+t || 0) * 0.9 + j * 1.7) * 1.6;
+    return { x: b[0], y: S.bed, tx: b[0] + sw * 1.6, ty: S.bed - b[1], sway: sw };
+  };
+  /* a point a fraction u of the way up blade j */
+  A.seahorseBladePoint = function (j, u, t) {
+    var B = A.seahorseBladeAt(j, t), m = 1 - u;
+    var cx = B.x + B.sway, cy = (B.y + B.ty) / 2;
+    return { x: m * m * B.x + 2 * m * u * cx + u * u * B.tx, y: m * m * B.y + 2 * m * u * cy + u * u * B.ty };
+  };
+  /* where both seahorses are at time t: the blade each holds (or -1 while
+     it swims), the blade it is swimming from and to, how far it has got,
+     which way it faces (1 right, -1 left), and the point its tail holds */
+  A.seahorseTankAt = function (t) {
+    var S = SHT, P = S.step * S.moves.length, tt = ((+t || 0) % P + P) % P;
+    var k = Math.floor(tt / S.step), f = tt - k * S.step, i, j;
+    var on = [S.start[0], S.start[1]];
+    for (i = 0; i < k; i++) on[S.moves[i][0]] = S.moves[i][1];
+    var out = [];
+    for (j = 0; j < 2; j++) {
+      var mv = S.moves[k], me = mv[0] === j && f < S.swim;
+      var r = { blade: on[j], from: on[j], to: on[j], swim: 0, swimming: false, face: 1 };
+      if (mv[0] === j && f >= S.swim) { r.blade = mv[1]; r.from = mv[1]; r.to = mv[1]; }
+      var gu = S.grip;
+      if (me) {
+        var u = f / S.swim; u = u * u * (3 - 2 * u);
+        r.blade = -1; r.to = mv[1]; r.swim = u; r.swimming = true;
+        var a = A.seahorseBladePoint(r.from, gu, t), b = A.seahorseBladePoint(r.to, gu, t);
+        r.gx = a.x + (b.x - a.x) * u;
+        /* up and over in a gentle arc, bobbing a little as the fin pushes it */
+        r.gy = a.y + (b.y - a.y) * u - Math.sin(u * Math.PI) * 4 + Math.sin(tt * 7) * 0.5;
+        r.face = b.x >= a.x ? 1 : -1;
+      } else {
+        var p = A.seahorseBladePoint(r.blade, gu, t);
+        r.gx = p.x; r.gy = p.y;
+        /* resting, each looks towards the middle of the tank */
+        r.face = S.blades[r.blade][0] < 0 ? 1 : -1;
+      }
+      out.push(r);
+    }
+    return out;
+  };
+  ITEM.seahorsetank = function (c, x, y) {
+    var S = SHT, W = S.w, i;
+    shadow(c, x, y, W + 4, 4);
+    /* the wooden stand */
+    c.fillStyle = S.woodD; rr(c, x - W - 3, y + S.foot - 1, 2 * W + 6, 7, 2);
+    c.fillStyle = S.wood; rr(c, x - W - 3, y + S.foot - 1, 2 * W + 6, 4, 2);
+    /* the glass, full of water */
+    c.fillStyle = S.glass; c.fillRect(x - W, y + S.top, 2 * W, S.foot - S.top);
+    c.fillStyle = S.water; c.fillRect(x - W, y + S.top + 4, 2 * W, S.foot - S.top - 4);
+    nib(c, 'rgba(255,255,255,0.75)', 0.8); sline(c, x - W, y + S.top + 4, x + W, y + S.top + 4);
+    /* the sand, with a few pebbles and a shell */
+    c.fillStyle = S.sand; c.fillRect(x - W, y + S.bed, 2 * W, S.foot - S.bed);
+    c.fillStyle = S.sandD;
+    var peb = [[-21, 1.6], [-11, 1.2], [2, 1.5], [13, 1.1], [22, 1.4]];
+    for (i = 0; i < peb.length; i++) ell(c, x + peb[i][0], y + S.bed + 2.4, peb[i][1] * 1.4, peb[i][1]);
+    c.fillStyle = '#f6e6dc'; pen(c, x + 10, y + S.bed + 3.6); c.lineTo(x + 12.5, y + S.bed + 0.4); c.lineTo(x + 15, y + S.bed + 3.6); shut(c);
+    nib(c, '#d8b8a8', 0.5); sline(c, x + 12.5, y + S.bed + 0.6, x + 11.4, y + S.bed + 3.4); sline(c, x + 12.5, y + S.bed + 0.6, x + 13.6, y + S.bed + 3.4);
+    /* the glass's frame */
+    nib(c, 'rgba(255,255,255,0.85)', 0.8); c.strokeRect(x - W, y + S.top, 2 * W, S.foot - S.top);
+    c.fillStyle = S.woodD; c.fillRect(x - W - 1.5, y + S.top - 1.5, 2 * W + 3, 2.5);
+  };
+  function seahorseShape(c, x, y, s, col, dark, face, hold, fin, t) {
+    /* x, y: the point its tail holds (or where its tail hangs, swimming) */
+    c.save(); c.translate(x, y); c.scale(face, 1);
+    var bx = -2 * s, by = -28 * s;
+    c.lineCap = 'round';
+    /* the tail, curled round the blade or hanging in a loose curl */
+    nib(c, col, 5 * s); c.beginPath(); c.moveTo(bx, by);
+    if (hold) {
+      c.quadraticCurveTo(bx + 2 * s, by + 18 * s, 4 * s, -2 * s); c.stroke();
+      nib(c, col, 3 * s); c.beginPath(); c.arc(0, 0, 4 * s, -0.3, Math.PI * 1.7); c.stroke();
+    } else {
+      var sw = Math.sin(t * 3) * 2 * s;
+      c.quadraticCurveTo(bx + 1 * s + sw, by + 16 * s, bx + 5 * s + sw, by + 24 * s); c.stroke();
+      nib(c, col, 3 * s); c.beginPath(); c.arc(bx + 5 * s + sw - 3 * s, by + 25 * s, 3 * s, -0.5, Math.PI * 1.3); c.stroke();
+    }
+    /* the body, the head and the long snout */
+    c.fillStyle = col; ell(c, bx, by - 8 * s, 8 * s, 14 * s, 0.15);
+    circ(c, bx + 1 * s, by - 26 * s, 6 * s);
+    pen(c, bx + 5 * s, by - 28 * s); c.lineTo(bx + 16 * s, by - 27 * s); c.lineTo(bx + 16 * s, by - 23 * s); c.lineTo(bx + 5 * s, by - 23 * s); shut(c);
+    /* the little crown on its head */
+    pen(c, bx - 3 * s, by - 30 * s); c.lineTo(bx - 1 * s, by - 36 * s); c.lineTo(bx + 3 * s, by - 31 * s); shut(c);
+    /* ridges round its belly */
+    nib(c, dark, 0.9 * s * 2);
+    for (var i = 0; i < 3; i++) sline(c, bx + 2 * s, by - 14 * s + i * 5 * s, bx + 7 * s, by - 13 * s + i * 5 * s);
+    /* the back fin: still when it rests, a flutter when it swims */
+    c.fillStyle = dark;
+    if (fin > 0) {
+      c.globalAlpha = 0.55 + 0.3 * Math.abs(Math.sin(t * 31));
+      ell(c, bx - 8.5 * s, by - 8 * s, (2.2 + 1.6 * Math.abs(Math.sin(t * 47))) * s, 6.5 * s, 0.2);
+      c.globalAlpha = 1;
+    } else {
+      ell(c, bx - 8 * s, by - 8 * s, 2.6 * s, 6 * s, 0.2);
+    }
+    c.fillStyle = '#ffffff'; circ(c, bx + 2.4 * s, by - 27 * s, Math.max(0.9, 1.9 * s));
+    c.fillStyle = '#1a1a1a'; circ(c, bx + 2.6 * s, by - 27 * s, Math.max(0.55, 1.1 * s));
+    c.restore();
+  }
+  A.seahorseTankLive = function (c, x, y, t) {
+    var S = SHT, W = S.w, tt = +t || 0, i, j;
+    c.save(); c.beginPath(); c.rect(x - W, y + S.top + 4, 2 * W, S.foot - S.top - 4); c.clip();
+    /* bubbles rising from the back corner */
+    c.fillStyle = 'rgba(255,255,255,0.8)';
+    for (i = 0; i < 4; i++) {
+      var u = ((tt * 0.35 + i / 4) % 1);
+      circ(c, x - W + 4 + Math.sin(tt * 2 + i * 2) * 1.2, y + S.bed - 1 - u * (S.bed - S.top - 6), 0.6 + u * 0.6);
+    }
+    /* the seagrass, swaying */
+    c.lineCap = 'round';
+    for (j = 0; j < S.blades.length; j++) {
+      var B = A.seahorseBladeAt(j, tt);
+      nib(c, j % 2 ? S.grassD : S.grass, 2.6);
+      c.beginPath(); c.moveTo(x + B.x, y + B.y); c.quadraticCurveTo(x + B.x + B.sway, y + (B.y + B.ty) / 2, x + B.tx, y + B.ty); c.stroke();
+    }
+    /* the seahorses, the one swimming in front */
+    var H = A.seahorseTankAt(tt), order = H[0].swimming ? [1, 0] : [0, 1];
+    for (i = 0; i < 2; i++) {
+      j = order[i];
+      var h = H[j];
+      seahorseShape(c, x + h.gx, y + h.gy, S.s, S.cols[j][0], S.cols[j][1], h.face, !h.swimming, h.swimming ? 1 : 0, tt + j);
+    }
+    c.restore();
+    /* a shine on the front of the glass */
+    nib(c, 'rgba(255,255,255,0.35)', 1.2); sline(c, x + W - 5, y + S.top + 7, x + W - 9, y + S.bed - 4);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -3023,6 +3175,7 @@
     if (id === 'rocktumbler') A.rockTumblerLive(c, x, y, t || 0);
     if (id === 'galileothermo') A.galileoThermoLive(c, x, y, t || 0);
     if (id === 'canallock') A.canalLockLive(c, x, y, t || 0);
+    if (id === 'seahorsetank') A.seahorseTankLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

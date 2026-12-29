@@ -4921,6 +4921,32 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A seahorse tank for your home (v1.383.1)** - after the animal tails
+  board, a seahorse tank for the cottage, in Decorate my home under
+  Things (`seahorsetank`, 25 sparkles, for the floor, with a New label):
+  a glass tank of water on a wooden stand, with sand, pebbles, a shell,
+  four swaying blades of seagrass and two seahorses, one yellow and one
+  coral. Each holds a blade with its tail curled round it, a little way
+  up; the two take turns, and every 6 seconds one lets go and swims
+  across to a free blade in 4 seconds, upright, in a gentle arc, its back
+  fin fluttering to a blur, its tail hanging in a loose curl, then curls
+  its tail round the new blade (`GG.HomeArt.seahorseTankAt(t)`). In
+  eight such steps (48 seconds) each has held all four blades and both
+  are back where they began; they are never on the same blade at once,
+  only one swims at a time, and a resting seahorse faces the middle of
+  the tank. From National Geographic on seahorses (they swim upright,
+  getting about with fast beats of a dorsal fin, and their prehensile
+  tails grip things on the sea floor to keep from drifting) and Mark
+  Tupper of the University of Portsmouth in The Conversation, 2021 (the
+  tail is square in outline and wraps round seagrass, coral or sponges;
+  the eyes move independently; the male carries the eggs in his brood
+  pouch until they hatch). The stand, the glass, the water and the sand
+  are painted once (`ITEM.seahorsetank`); the seagrass, the seahorses and
+  a few bubbles are drawn live (`GG.HomeArt.seahorseTankLive`, from
+  `A.drawItem` and the room's `drawEntry`). What's new keeps only the
+  names of 1.381.0 and 1.381.1 (their lines are in `HISTORY.md`). Test:
+  `tests26880/seahorsetank.js` (outside the repo).
+
 * **Balance, swim, signal or grip? (v1.383)** - an animal tails board,
   four things animals do with their tails, `src/game/animaltails.js`
   (`GG.AnimalTails`, on `GG.pickTable` with its usual answers and

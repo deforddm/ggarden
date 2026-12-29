@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.381 brought, as the game's What's new card said it at the time. From 1.381 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.382 brought, as the game's What's new card said it at the time. From 1.382 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.381.1: A cyanometer for your home
+
+- In Decorate my home, under Things, there is a cyanometer for your wall: a round card with a ring of sixteen blue squares, from almost white to the darkest blue, and a needle in the middle.
+- The needle points to the square that matches the sky outside. On a clear day it points to a deep blue at midday and to paler blues in the morning and evening. When it rains or snows it points to almost white, and at night it rests at the top.
+- More than 200 years ago, the Swiss scientist de Saussure made cyanometers to measure how blue the sky is. His had 53 shades, from 0 for white to 52 for black, and he held it up to the sky to find the closest one.
+- High in the mountains near Mont Blanc, the sky was a deeper blue than down in Geneva, as there was less haze between him and the sky.
+
+## 1.381.0: Blue sky, sunset, white cloud or grey cloud?
+
+- A new table, the sky or sunset board, stands west of the house, in the desert.
+- Each day three cards come up, like light that travels as shorter waves, a sky that turns blue-grey on Mars or a cloud so thick that little light gets through. Say which of four colours of the sky it is about, and find out why it is that colour.
+- Then that one comes to life in one of four windows, from blue light scattering to a cloud growing dark. And there is a question about the colours of the sky, each day.
 
 ## 1.380.1: A rain radar screen for your home
 
