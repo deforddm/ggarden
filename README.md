@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Curie, Mendeleev, Lavoisier or Dalton? (v1.420)** - a chemists board,
+  four people whose work on what things are made of changed chemistry,
+  `src/game/chemists.js` (`GG.Chemists`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `chemists`, ids `wm-`), at
+  the 347th table slot, on the rules of all 14, west of the house at
+  -3960,-840 in the badlands, about 4,050 px away. Three cards for each of
+  four: Marie Curie (the first woman to win a Nobel Prize, in 1903;
+  polonium, named after Poland, where she was born; the word radioactivity,
+  which she and Pierre Curie made up), Dmitri Mendeleev (who said he saw his
+  table of the elements in a dream; the gaps he left for elements nobody had
+  found yet; his mother taking him from Siberia to Moscow to study), Antoine
+  Lavoisier (weighing things in sealed glass jars, to show that the mass
+  stays the same in a chemical change; water made of two gases, hydrogen and
+  oxygen; helping to make the metric system) and John Dalton (a weather
+  diary kept for 57 years, with more than 200,000 notes; his own circles for
+  the atoms of each element; his table of six elements in 1805, with
+  hydrogen as 1). The pictures share a medal, element tiles, a person, a
+  glass jar, scales, Dalton's atoms, a book and little weather signs
+  (`medal`, `tile`, `person`, `jar`, `scales`, `atom`, `book`, `sunIcon`,
+  `cloudIcon`); his atoms are plain circles, with no dot in the middle, and
+  none crossed. The board is four little windows, and the card's one lights
+  up in gold and comes to life: Marie Curie's two Nobel Prize medals come
+  one after the other (`GG.Chemists.medals(f, which)`), the gaps in
+  Mendeleev's table fill in (`filling`), a sealed jar changes colour on
+  Lavoisier's scales while they stay level (`changing`), and two of Dalton's
+  atoms come together (`joining`). Eight questions, one a day, and twelve
+  facts in the notebook under Materials. Facts from Wikipedia on Marie
+  Curie, Dmitri Mendeleev, Antoine Lavoisier and John Dalton. Test:
+  `tests28360/chemists.js` (outside the repo).
 * **A leatherback at sea (v1.419.1)** - after the sea turtles board, by day
   in spring, summer and autumn, where she can see the open sea, a
   leatherback sea turtle now and then swims slowly across, a little nearer

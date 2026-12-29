@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.419.1';
+  GG.VERSION = '1.420.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.420.0', title: 'Curie, Mendeleev, Lavoisier or Dalton?',
+      lines: [
+        'A new table, the chemists board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four chemists who found out a great deal about what things are made of: Marie Curie, Dmitri Mendeleev, Antoine Lavoisier and John Dalton. Say which chemist each card is about.',
+        'On the board, the one you are looking for comes to life: two prize medals come one after the other, the gaps in a table of the elements fill in, a jar changes colour on scales that stay level, and two atoms come together.',
+        'After the three cards, there is a question a day about chemists, and twelve facts for your notebook, under Materials.'
+      ]
+    },
     {
       v: '1.419.1', title: 'A leatherback at sea',
       lines: [
