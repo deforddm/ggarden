@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.396 brought, as the game's What's new card said it at the time. From 1.396 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.397 brought, as the game's What's new card said it at the time. From 1.397 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.396.1: A toy carousel for your home
+
+- In Decorate my home, under Things, there is a toy carousel for your cottage, with four horses under a red and white striped canopy.
+- As it turns, its horses go round and round, rising and falling on their poles as if they were galloping.
+- Real carousels are also called merry-go-rounds, or gallopers in Britain, where they usually turn clockwise. In 1880 Frederick Savage gave them gears and cranks that move the horses up and down.
+
+## 1.396.0: Horse, donkey, zebra or mule?
+
+- A new table, the horse family board, stands north-west of the house, on the tundra.
+- Each day three cards come up, like hooves made of the same stuff as your fingernails, a cross on its back or a foal born brown and white. Say which of four animals of the horse family it is about.
+- Then that one comes to life in one of four windows, from a horse galloping along to a mule carrying a pack. And there is a question about the horse family, each day.
 
 ## 1.395.1: A wind-up hedgehog for your home
 

@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A top bun for your character (v1.398.1)** - after the hair and nails
+  board, a new hairstyle in My character, under Hair, for anyone
+  (`topbun`, in `GG.LOOKS.HAIRS` right after Afro): the hair wound into a
+  bun on top of the head, with a hair tie at its base in the accessory
+  colour, like the ties on pigtails, buns and braids. It is drawn from the
+  front, the side and behind (`STYLES.topbun` in
+  `src/render/playerart.js`, on the back layer from the front and the
+  side, so the hair on top covers its base, and over the hair from
+  behind), with its parted fringe (`FRINGE.topbun`). From Wikipedia on the
+  bun (the hair is pulled back from the face, twisted or plaited, and
+  wrapped in a circular coil around itself, typically on top or at the
+  back of the head; the chignon, a low bun at the nape of the neck, from
+  the French for a bun, can be traced back to ancient Greece, where
+  Athenian women commonly wore it). What's new keeps only the names of
+  1.396.0 and 1.396.1 (their lines are in `HISTORY.md`). Test:
+  `tests27480/topbun.js` (outside the repo).
 * **Hair, nail, eyelash or eyebrow? (v1.398)** - a hair and nails board,
   four things that grow from your skin, `src/game/hairnails.js`
   (`GG.HairNails`, on `GG.pickTable` with its usual answers and buttons,

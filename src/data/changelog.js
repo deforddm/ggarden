@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.398.0';
+  GG.VERSION = '1.398.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.398.1', title: 'A top bun for your character',
+      lines: [
+        'In My character, under Hair, there is a new style for anyone: a top bun, with a hair tie in your accessory colour.',
+        'To make a bun, the hair is pulled back from the face, twisted or plaited, and wound round itself in a coil, on top of the head or at the back.',
+        'Buns are very old. Women in Athens, in ancient Greece, often wore a low bun at the back of the head, now called a chignon, from the French word for a bun.'
+      ]
+    },
     {
       v: '1.398.0', title: 'Hair, nail, eyelash or eyebrow?',
       lines: [
@@ -57,24 +65,10 @@
         'Each day three cards come up, like a pattern on a turtle’s shell, a puzzle first printed as Number Place or maps cut up country by country. Say which of four kinds of puzzle it is about.',
         'Then that one comes to life in one of four windows, from the lines of a magic square adding up to 15 to the last piece of a jigsaw dropping in. And there is a question about puzzles, each day.'
       ]
-    },
-    {
-      v: '1.396.1', title: 'A toy carousel for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a toy carousel for your cottage, with four horses under a red and white striped canopy.',
-        'As it turns, its horses go round and round, rising and falling on their poles as if they were galloping.',
-        'Real carousels are also called merry-go-rounds, or gallopers in Britain, where they usually turn clockwise. In 1880 Frederick Savage gave them gears and cranks that move the horses up and down.'
-      ]
-    },
-    {
-      v: '1.396.0', title: 'Horse, donkey, zebra or mule?',
-      lines: [
-        'A new table, the horse family board, stands north-west of the house, on the tundra.',
-        'Each day three cards come up, like hooves made of the same stuff as your fingernails, a cross on its back or a foal born brown and white. Say which of four animals of the horse family it is about.',
-        'Then that one comes to life in one of four windows, from a horse galloping along to a mule carrying a pack. And there is a question about the horse family, each day.'
-      ]
     }
   ].concat([
+    '1.396.1 A toy carousel for your home',
+    '1.396.0 Horse, donkey, zebra or mule?',
     '1.395.1 A wind-up hedgehog for your home',
     '1.395.0 Hedgehog, porcupine, echidna or sea urchin?',
     '1.394.1 A walking spring toy for your home',

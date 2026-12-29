@@ -715,7 +715,7 @@
 
   var FRINGE = {
     pigtails: 'bangs', ponytail: 'part', long: 'part', bob: 'bangs', buns: 'part',
-    braids: 'part', curly: 'curly', puffs: 'part', afro: 'curly', short: 'short',
+    braids: 'part', curly: 'curly', puffs: 'part', afro: 'curly', topbun: 'part', short: 'short',
     spiky: 'spiky', swoop: 'side', curlyshort: 'curlyS', buzz: 'buzz'
   };
 
@@ -962,6 +962,24 @@
       if (layer === (v === 'up' ? 'over' : 'back')) {
         puff(c, R, v === 'right' ? -1.6 : 0, -29.4, 15.2, 16);
       }
+    },
+    /* v1.398.1: after the hair and nails board, a top bun: the hair pulled
+       back, twisted and wound round itself on top of the head, with a hair
+       tie at its base (Wikipedia, Bun (hairstyle): the hair is pulled back
+       from the face, twisted or plaited, and wrapped in a circular coil
+       around itself, typically on top or back of the head) */
+    topbun: function (c, R, v, layer) {
+      var bun = function (x, y, r) {
+        hairShape(c, R, function (c) { ell(c, x, y, r, r * 0.92); });
+        nib(c, R.hD, 0.6);
+        c.beginPath(); c.arc(x, y, r * 0.55, 0.3, 4.4); c.stroke();
+        c.beginPath(); c.arc(x + r * 0.1, y + r * 0.05, r * 0.25, 3.4, 6.4); c.stroke();
+        fillE(c, x - r * 0.35, y - r * 0.42, r * 0.28, r * 0.16, -0.4, 'rgba(255,255,255,0.28)');
+      };
+      if (v === 'down' && layer === 'back') bun(0, -40.6, 5.2);
+      else if (v === 'down' && layer === 'over') tie(c, R, 0, -37.6, 0, 4.6);
+      else if (v === 'right' && layer === 'back') { bun(-1.6, -40.8, 5.2); tie(c, R, -1.2, -37.4, -0.15, 4.4); }
+      else if (v === 'up' && layer === 'over') { bun(0, -40.4, 5.2); tie(c, R, 0, -37, 0, 4.6); }
     },
     short: function () {},
     buzz: function () {},

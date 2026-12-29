@@ -41,6 +41,7 @@
       { id: 'curly', name: 'Curly', group: 'girl' },
       { id: 'puffs', name: 'Puffs', group: 'both' },
       { id: 'afro', name: 'Afro', group: 'both' },
+      { id: 'topbun', name: 'Top bun', group: 'both' },   // v1.398.1
       { id: 'short', name: 'Short', group: 'boy' },
       { id: 'spiky', name: 'Spiky', group: 'boy' },
       { id: 'swoop', name: 'Swoop', group: 'boy' },
