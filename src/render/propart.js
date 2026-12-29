@@ -808,6 +808,36 @@
     c.fillStyle = '#9aa0aa'; ell(c, x, top, r * 0.1, r * 0.1);
   };
 
+  /* v1.409.1: the cup anemometer outside the fence: a slim pole on a
+     little base, and at its top a hub with three arms, each ending in a
+     cup, seen from a little above, turned to GG.FX.anemoA; the cups at
+     the back are drawn first, and each shows its open side or its round
+     back as it goes round */
+  P.anemometer = function (c, x, y, r) {
+    shadow(c, x, y, r * 0.4, r * 0.13);
+    var top = y - r * 2.9, L = r * 0.72, a0 = (GG.FX ? GG.FX.anemoA : 0) * Math.PI * 2, k, cups = [];
+    c.fillStyle = '#8a909a'; c.fillRect(x - r * 0.3, y - r * 0.14, r * 0.6, r * 0.14);
+    c.fillStyle = '#d8dce2'; c.fillRect(x - r * 0.06, top, r * 0.12, y - r * 0.12 - top);
+    nib(c, 'rgba(70,80,100,0.7)', 1); c.strokeRect(x - r * 0.06, top, r * 0.12, y - r * 0.12 - top);
+    for (k = 0; k < 3; k++) { var b = a0 + k * Math.PI * 2 / 3; cups.push({ b: b, z: Math.sin(b) }); }
+    cups.sort(function (p, q) { return p.z - q.z; });
+    var arm = function (C) { nib(c, '#6a707a', 1.4); c.beginPath(); c.moveTo(x, top); c.lineTo(x + Math.cos(C.b) * L, top + Math.sin(C.b) * L * 0.32); c.stroke(); };
+    var cup = function (C) {
+      /* a half sphere, its round back leading the way it goes, its open
+         rim showing when it faces her */
+      var cx = x + Math.cos(C.b) * L, cy = top + Math.sin(C.b) * L * 0.32, tx = -Math.sin(C.b), rc = r * 0.24, wc = rc * Math.max(0.35, Math.abs(tx));
+      c.save(); c.translate(cx, cy); c.scale(tx >= 0 ? 1 : -1, 1);
+      c.fillStyle = '#eef0f4'; c.beginPath(); c.moveTo(0, -rc); c.ellipse(0, 0, wc, rc, 0, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill();
+      nib(c, '#5a606a', 1); c.stroke();
+      var rim = -Math.cos(C.b);
+      if (rim > 0.15) { c.fillStyle = '#8a909a'; ell(c, 0, 0, rc * 0.4 * rim, rc * 0.92); }
+      c.restore();
+    };
+    cups.forEach(function (C) { if (C.z < 0) { arm(C); cup(C); } });
+    c.fillStyle = '#9aa0aa'; ell(c, x, top, r * 0.12, r * 0.08);
+    cups.forEach(function (C) { if (C.z >= 0) { arm(C); cup(C); } });
+  };
+
   /* v1.375.1: the prairie dogs' town outside the fence: three low mounds of
      earth, each with a burrow, and on each a black-tailed prairie dog
      sitting up; in its jump-yip one stretches up tall, its arms out and

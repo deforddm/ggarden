@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.409.0';
+  GG.VERSION = '1.409.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.409.1', title: 'A cup anemometer by the gate',
+      lines: [
+        'A cup anemometer now stands outside the fence, left of the gate. The wind blows its three cups round, faster when it gusts and faster still in rain or snow, in the same wind as the wind turbine.',
+        'The faster the wind, the faster the cups turn, so counting their turns tells you how fast the wind is blowing. The first time you stand by it, by day, a note tells you how fast the wind is blowing just then, in knots.',
+        'Its name comes from Greek words for wind and measure. Thomas Romney Robinson made a cup anemometer with four cups in 1845, and John Patterson, from Canada, made one with three in 1926.'
+      ]
+    },
     {
       v: '1.409.0', title: 'Knot, mph, km/h or Mach?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a top spins on its tip, a yo-yo runs down its string, sleeps and climbs back, a diabolo is tossed up from its string and caught again, and a gyroscope spins on its stand while its axle turns slowly round.',
         'After the three cards, there is a question a day about spinning things, and twelve facts for your notebook, under Forces and magnets.'
       ]
-    },
-    {
-      v: '1.407.1', title: 'A music box for your home',
-      lines: [
-        'Decorate my home has a music box in Things, for 25 sparkles. As its brass cylinder turns, little pins on it pluck the teeth of a steel comb, one after another, and a tune plays over and over.',
-        'Each tooth of the comb is tuned to its own note, so where the pins sit on the cylinder decides the tune. A wound-up spring turns the cylinder.',
-        'In 1796 a clockmaker from Geneva, Antoine Favre-Salomon, made one with a comb of tuned metal notes in place of a stack of little bells.'
-      ]
-    },
-    {
-      v: '1.407.0', title: 'Sitar, didgeridoo, bagpipes or steelpan?',
-      lines: [
-        'A new table, the world instruments board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up, like circular breathing, steady drones or oil drums. Say which instrument it is about: the sitar, the didgeridoo, bagpipes or the steelpan.',
-        'On the board, the one you are looking for comes to life: a pick plucks a sitar’s string and the strings under it ring along, sound rolls steadily out of a didgeridoo, a bagpipe’s bag fills with air and its drones sound, and sticks strike a steelpan’s notes in turn.',
-        'After the three cards, there is a question a day about instruments from around the world, and twelve facts for your notebook, under Light and sound.'
-      ]
     }
   ].concat([
+    '1.407.1 A music box for your home',
+    '1.407.0 Sitar, didgeridoo, bagpipes or steelpan?',
     '1.406.1 A bamboo water fountain for your home',
     '1.406.0 Cork, rubber, paper or bamboo?',
     '1.405.1 Ice spikes in the bird bath',

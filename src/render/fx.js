@@ -120,6 +120,26 @@
       return wet ? s * 1.7 : s;
     }
   };
+  /* v1.409.1: and, after the speed units board, a cup anemometer outside
+     the fence, left of the gate: three cups on arms at the top of a pole,
+     which the wind blows round, faster and slower as it gusts and faster
+     in rain and snow, in the same wind as the wind turbine; still for less
+     motion. The first time she stands by it, by day, a note says how it
+     works and how fast the wind is blowing just then, in knots (Wikipedia,
+     Anemometer: the wind turns the cups, and the rate of turning is
+     roughly proportional to the wind's speed; Thomas Romney Robinson made
+     a cup anemometer with four cups in 1845, and John Patterson, a
+     Canadian meteorologist, one with three in 1926; and Gauges, from the
+     Met Office: wind speed is measured in knots) */
+  var ANEMO_NEAR = 100, ANEMO_TELL = 1.5;
+  GG.Anemometer = {
+    /* its cups turn this many times faster than the turbine's blades */
+    CUPS: 2.4,
+    /* how fast its cups turn t seconds in, in turns a second */
+    spin: function (t, wet) { return GG.WindTurbine.spin(t, wet) * GG.Anemometer.CUPS; },
+    /* the wind's speed t seconds in, in whole knots */
+    knots: function (t, wet) { var k = Math.round(GG.WindTurbine.spin(+t || 0, wet) * 20); return isFinite(k) ? Math.max(1, k) : 8; }
+  };
   /* v1.375.1: and, after the prairie or steppe board, a little town of
      three black-tailed prairie dogs outside the fence, by the gate. Now
      and then one of them stretches up tall, throws its arms out and its
@@ -227,6 +247,8 @@
     turbineA: 0,       // v1.353.1: the wind turbine's blades, in turns (0-1)
     turbineT: 0,       // and how long she has stood by it, by day
     pdClock: 0,        // v1.375.1: the prairie dogs' clock, for their waves
+    anemoA: 0,         // v1.409.1: the anemometer's cups, in turns (0-1)
+    anemoT: 0,         // and how long she has stood by it, by day
     pdT: 0,            // and how long she has stood by them, by day
     _turbineClock: 0,
     raftSeen: 0,       // and how long she has been looking at it, by day
@@ -286,6 +308,18 @@
       if (this.turbineT >= TURBINE_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
         S.data.seenTurbine = true; S.save();
         GG.UI.toast('A little wind turbine! The moving air gives its blades lift, like a plane\u2019s wing, and as they turn they spin a generator that makes electricity.', 6400);
+      }
+    },
+    anemoUpdate: function (dt, night, wet) {
+      var calm = !!(GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced());
+      if (!calm) this.anemoA = (this.anemoA + GG.Anemometer.spin(this._turbineClock, wet) * dt) % 1;
+      var W = GG.World, P = GG.Player, D = W && W.anemometer, S = GG.Save;
+      if (!D || !P || !S || !S.data || S.data.seenAnemometer) return;
+      if (night || Math.hypot(P.x - D.x, P.y - D.y) > ANEMO_NEAR) { this.anemoT = 0; return; }
+      this.anemoT += dt;
+      if (this.anemoT >= ANEMO_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenAnemometer = true; S.save();
+        GG.UI.toast('A cup anemometer! The wind blows its cups round, and the faster the wind, the faster they turn. Just now the wind is blowing at about ' + GG.Anemometer.knots(this._turbineClock, wet) + ' knots.', 6400);
       }
     },
     pdUpdate: function (dt, night) {
@@ -631,6 +665,7 @@
       this.sundialUpdate(dt, rain || snowy);   // v1.348.1
       this.raftUpdate(dt, cam, vw, vh, night);   // v1.350.1
       this.turbineUpdate(dt, night, rain || snowy);   // v1.353.1
+      this.anemoUpdate(dt, night, rain || snowy);   // v1.409.1
       this.pdUpdate(dt, night);   // v1.375.1
       if (rain && splashes < 14) {
         var want = dt * 22;
@@ -860,7 +895,7 @@
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0;
+      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0;
     }
   };
 })(window.GG = window.GG || {});

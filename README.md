@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A cup anemometer by the gate (v1.409.1)** - after the speed units
+  board, a cup anemometer outside the fence, left of the gate
+  (`World.anemometer`, at the house -130,124, set down without rolling the
+  dice, so nothing else on the map moves; solid, so she walks round it): a
+  slim pole on a little base, with three arms at its top, each ending in a
+  cup, drawn as a half sphere whose round back leads the way it goes
+  (`GG.Props.anemometer`). Its cups turn in the same wind as the wind
+  turbine, 2.4 times as fast as its blades, faster and slower as the wind
+  gusts and faster in rain or snow (`GG.Anemometer.spin(t, wet)`,
+  `GG.FX.anemoA`), and they are still for less motion. The first time she
+  stands by it, by day, a note says how it works and how fast the wind is
+  blowing just then, in knots (`GG.Anemometer.knots(t, wet)`, saved as
+  `seenAnemometer`). From Wikipedia on the anemometer (its name is from
+  the Greek for wind and measure; the wind turns the cups, and the rate of
+  turning is roughly proportional to the wind's speed; Thomas Romney
+  Robinson made a cup anemometer with four cups in 1845, and John
+  Patterson, a Canadian meteorologist, one with three in 1926). What's new
+  keeps only the names of 1.407.0 and 1.407.1 (their lines are in
+  `HISTORY.md`). Test: `tests27920/anemometer.js` (outside the repo).
 * **Knot, mph, km/h or Mach? (v1.409)** - a speed units board, four ways
   of saying how fast something goes, `src/game/speedunits.js`
   (`GG.SpeedUnits`, on `GG.pickTable` with its usual answers and buttons,

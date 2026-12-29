@@ -1095,6 +1095,12 @@
          through a mound (GG.PrairieDogs, GG.FX.pdClock) */
       this.prairiedogs = { type: 'prairiedogs', x: HOUSE.x + 172, y: HOUSE.y + 196, r: 20, seed: 0.5, solid: false, rad: 0 };
       self.props.push(this.prairiedogs);
+      /* (v1.409.1) and, after the speed units board, a cup anemometer on a
+         pole outside the fence, left of the gate, set down the same way;
+         its cups spin live in the same wind as the turbine (GG.Anemometer,
+         GG.FX.anemoA) */
+      this.anemometer = { type: 'anemometer', x: HOUSE.x - 130, y: HOUSE.y + 124, r: 22, seed: 0.5, solid: true, rad: 5 };
+      self.props.push(this.anemometer); self._addSolid(this.anemometer);
 
       add('sign', 4180, 1660, 26, false, 0, { label: 'Meadow' });
       add('sign', 5400, 1860, 26, false, 0, { label: 'Woods' });

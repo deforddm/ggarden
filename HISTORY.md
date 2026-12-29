@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.407 brought, as the game's What's new card said it at the time. From 1.407 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.408 brought, as the game's What's new card said it at the time. From 1.408 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.407.1: A music box for your home
+
+- Decorate my home has a music box in Things, for 25 sparkles. As its brass cylinder turns, little pins on it pluck the teeth of a steel comb, one after another, and a tune plays over and over.
+- Each tooth of the comb is tuned to its own note, so where the pins sit on the cylinder decides the tune. A wound-up spring turns the cylinder.
+- In 1796 a clockmaker from Geneva, Antoine Favre-Salomon, made one with a comb of tuned metal notes in place of a stack of little bells.
+
+## 1.407.0: Sitar, didgeridoo, bagpipes or steelpan?
+
+- A new table, the world instruments board, stands north-west of the house, in the tundra.
+- Each day three cards come up, like circular breathing, steady drones or oil drums. Say which instrument it is about: the sitar, the didgeridoo, bagpipes or the steelpan.
+- On the board, the one you are looking for comes to life: a pick plucks a sitar’s string and the strings under it ring along, sound rolls steadily out of a didgeridoo, a bagpipe’s bag fills with air and its drones sound, and sticks strike a steelpan’s notes in turn.
+- After the three cards, there is a question a day about instruments from around the world, and twelve facts for your notebook, under Light and sound.
 
 ## 1.406.1: A bamboo water fountain for your home
 
