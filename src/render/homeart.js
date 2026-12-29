@@ -5780,6 +5780,75 @@
     }
     c.restore();
   };
+  /* v1.427.1: after the bits and bytes board, her name in lights: a little
+     wooden sign for her wall that spells out her name, one letter at a
+     time. For each letter a row of eight little lights shows its byte, a
+     bit at a time, and then the letter itself lights up below them, made of
+     tiny lights, five across and seven down. Only the plain letters A to Z
+     of her name are shown, in capitals; with none, it spells GUIN. Still,
+     on the first letter, for less motion (Wikipedia, Byte: a plain letter
+     of text takes one byte; ASCII, first published in 1963: a capital A is
+     65, a capital G 71, as seven bits, so with a 0 in front in a byte). The
+     frame is painted once (ITEM.namelights); the lights are drawn live
+     (A.nameLightsLive). */
+  var NML = { per: 2.4, fill: 0.8, show: 0.9, frame: '#a8764a', frameD: '#6a4a2e', frameL: '#d8a878', panel: '#22303a',
+    on: '#ffd84a', off: '#5a6a76', dim: '#2e3c46',
+    /* the letters, five lights across and seven down, each row a number from 0 to 31 */
+    font: { A: [14, 17, 17, 31, 17, 17, 17], B: [30, 17, 17, 30, 17, 17, 30], C: [14, 17, 16, 16, 16, 17, 14], D: [30, 17, 17, 17, 17, 17, 30],
+      E: [31, 16, 16, 30, 16, 16, 31], F: [31, 16, 16, 30, 16, 16, 16], G: [14, 17, 16, 23, 17, 17, 15], H: [17, 17, 17, 31, 17, 17, 17],
+      I: [14, 4, 4, 4, 4, 4, 14], J: [7, 2, 2, 2, 2, 18, 12], K: [17, 18, 20, 24, 20, 18, 17], L: [16, 16, 16, 16, 16, 16, 31],
+      M: [17, 27, 21, 21, 17, 17, 17], N: [17, 17, 25, 21, 19, 17, 17], O: [14, 17, 17, 17, 17, 17, 14], P: [30, 17, 17, 30, 16, 16, 16],
+      Q: [14, 17, 17, 17, 21, 18, 13], R: [30, 17, 17, 30, 20, 18, 17], S: [15, 16, 16, 14, 1, 1, 30], T: [31, 4, 4, 4, 4, 4, 4],
+      U: [17, 17, 17, 17, 17, 17, 14], V: [17, 17, 17, 17, 17, 10, 4], W: [17, 17, 17, 21, 21, 21, 10], X: [17, 17, 10, 4, 10, 17, 17],
+      Y: [17, 17, 10, 4, 4, 4, 4], Z: [31, 1, 2, 4, 8, 16, 31] } };
+  A.NAMELIGHTS = NML;
+  /* the letters it spells: the plain letters of her name, in capitals, or GUIN */
+  A.nameLightsWord = function (name) {
+    var n = name != null ? String(name) : (GG.playerName ? GG.playerName() : 'Guin');
+    var w = n.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 12);
+    return w || 'GUIN';
+  };
+  /* a letter's byte, as eight bits from the left: its ASCII number, with a 0 in front */
+  A.nameLightsBits = function (ch) {
+    var k = String(ch || 'A').charCodeAt(0), b = [], i;
+    if (!(k >= 65 && k <= 90)) k = 65;
+    for (i = 7; i >= 0; i--) b.push((k >> i) & 1);
+    return b;
+  };
+  /* what is lit at time t: which letter, how many of its bits are set (0 to 8) and whether the letter shows */
+  A.nameLightsAt = function (t, word, still) {
+    var w = word || A.nameLightsWord(), u = +t;
+    if (still || !isFinite(u) || u < 0) return { i: 0, ch: w[0], bits: 8, show: true };
+    var i = Math.floor(u / NML.per) % w.length, f = (u % NML.per) / NML.per;
+    return { i: i, ch: w[i], bits: Math.max(0, Math.min(8, Math.floor(f * NML.per / NML.fill * 8))), show: f >= NML.show / NML.per };
+  };
+  ITEM.namelights = function (c, x, y) {
+    var S = NML;
+    rect(c, 'rgba(0,0,0,0.12)', x - 26, y - 38, 56, 40);
+    rect(c, S.frameD, x - 28, y - 40, 56, 40);
+    rect(c, S.frame, x - 27, y - 39, 54, 38);
+    rect(c, S.frameL, x - 27, y - 39, 54, 1.4);
+    rect(c, S.panel, x - 24, y - 36, 48, 32);
+  };
+  A.nameLightsLive = function (c, x, y, t, still) {
+    var S = NML, u = still ? 0 : +t || 0;
+    if (!isFinite(u) || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) still = true;
+    var w = A.nameLightsWord(), at = A.nameLightsAt(u, w, still), B = A.nameLightsBits(at.ch), i, r, k;
+    /* the row of eight lights for its byte */
+    for (i = 0; i < 8; i++) {
+      var lit = i < at.bits;
+      rect(c, lit ? (B[i] ? S.on : S.off) : S.dim, x - 22.4 + i * 5.6, y - 34, 4.4, 4.4);
+    }
+    /* the letter, five lights across and seven down */
+    var F = S.font[at.ch] || S.font.A;
+    for (r = 0; r < 7; r++) for (k = 0; k < 5; k++) {
+      var on = at.show && ((F[r] >> (4 - k)) & 1);
+      rect(c, on ? S.on : S.dim, x - 6.2 + k * 2.6, y - 26.4 + r * 2.6, 2.1, 2.1);
+    }
+    /* a little dot under each letter of the name, the one now spelt lit */
+    var n = w.length, gap = Math.min(3.4, 40 / n);
+    for (i = 0; i < n; i++) rect(c, i === at.i ? S.on : S.off, x - (n - 1) * gap / 2 + i * gap - 0.8, y - 7, 1.6, 1.6);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5877,6 +5946,7 @@
     if (id === 'shipcompass') A.shipCompassLive(c, x, y, t || 0, still);   // in Things, on north
     if (id === 'seasonspic') A.seasonsPicLive(c, x, y, t || 0, still);   // in Things, still, in the season it is now
     if (id === 'dotpic') A.dotPicLive(c, x, y, t || 0, still);   // in Things, all its dots painted
+    if (id === 'namelights') A.nameLightsLive(c, x, y, t || 0, still);   // in Things, still, on her name's first letter
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

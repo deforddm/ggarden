@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.427.0';
+  GG.VERSION = '1.427.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.427.1', title: 'Your name in lights',
+      lines: [
+        'In Things, for 25 sparkles, there is now a little sign for your wall that spells out your name in lights, one letter at a time.',
+        'For each letter, a row of eight little lights shows its byte, the eight bits a computer keeps it as, and then the letter itself lights up below them, made of tiny lights.',
+        'A plain letter of text takes one byte. In the ASCII code, first published in 1963, a capital A is 65, which in a byte is 01000001.'
+      ]
+    },
     {
       v: '1.427.0', title: 'Bit, byte, kilobyte or megabyte?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a diamond kite sways in the wind with its tail waving, a box kite climbs up its line, a delta kite rides up on rising warm air, and a tetrahedral kite is built up, cell by cell.',
         'After the three cards, there is a question a day about kites, and twelve facts for your notebook, under Forces and magnets.'
       ]
-    },
-    {
-      v: '1.425.1', title: 'A dot painting for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a dot painting for your wall, in a gold frame. It is painted only with tiny dots of colour, side by side.',
-        'Each day for ten days from the day you get it, a few more dots are painted, until they make a little cottage with a red roof, a tree, a pond, flowers in the grass and the sun.',
-        'Georges Seurat painted this way, with dots that your eye blends together. His big picture of people by the river Seine took him from 1884 to 1886.'
-      ]
-    },
-    {
-      v: '1.425.0', title: 'Monet, Vermeer, Seurat or O’Keeffe?',
-      lines: [
-        'A new table, the painters board, stands west of the house, in the savanna.',
-        'Each day three cards come up about four famous painters: Claude Monet from France, Johannes Vermeer from the Netherlands, Georges Seurat from France and Georgia O’Keeffe from the United States. Say which painter each card is about.',
-        'On the board, the one you are looking for comes to life: water lilies open one by one under Monet’s green bridge, the light comes in through the window of one of Vermeer’s rooms, Seurat’s river picture is painted dot by dot, and one of O’Keeffe’s flowers grows until it fills the whole picture.',
-        'After the three cards, there is a question a day about famous painters, and twelve facts for your notebook, under Light and sound.'
-      ]
     }
   ].concat([
+    '1.425.1 A dot painting for your home',
+    '1.425.0 Monet, Vermeer, Seurat or O’Keeffe?',
     '1.424.1 A Black Forest hat to wear',
     '1.424.0 Amazon, Black Forest, Sherwood or Daintree?',
     '1.423.1 A four seasons picture for your home',

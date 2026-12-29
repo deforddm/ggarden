@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Your name in lights (v1.427.1)** - after the bits and bytes board, a
+  little wooden sign for her wall, in Things for 25 sparkles (`namelights`),
+  that spells out her name one letter at a time. For each letter a row of
+  eight little lights shows its byte, a bit at a time, and then the letter
+  itself lights up below them, made of tiny lights, five across and seven
+  down (`GG.HomeArt.nameLightsAt(t)`, `nameLightsBits(ch)`); a row of little
+  dots shows which letter of her name it is on. Only the plain letters A to
+  Z of her name are shown, in capitals (`nameLightsWord`, from
+  `GG.playerName()`); with none, it spells GUIN. Still, on the first letter,
+  for less motion. The frame is painted once (`ITEM.namelights`); the lights
+  are drawn live (`nameLightsLive`), on the wall and in Things. From
+  Wikipedia on the byte (a plain letter of text takes one byte) and ASCII
+  (first published in 1963; a capital A is 65, which in a byte is 01000001).
+  What's new now keeps only the names of 1.425.0 and 1.425.1 (their words
+  are in `HISTORY.md`). Test: `tests28660/namelights.js` (outside the repo).
+
 * **Bit, byte, kilobyte or megabyte? (v1.427)** - a bits and bytes board,
   four units for how much information a computer keeps,
   `src/game/dataunits.js` (`GG.DataUnits`, on `GG.pickTable` with its usual
