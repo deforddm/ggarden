@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.393.1';
+  GG.VERSION = '1.394.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.394.0', title: 'Compression, extension, torsion or leaf spring?',
+      lines: [
+        'A new table, the springs board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like the springs round a trampoline, a peg for hanging up washing or carriages in France in the 1600s. Say which of four kinds of spring it is about.',
+        'Then that one comes to life in one of four windows, from a spring being squashed to a stack of steel strips bending under a load. And there is a question about springs, each day.'
+      ]
+    },
     {
       v: '1.393.1', title: 'A pinhole camera box for your home',
       lines: [

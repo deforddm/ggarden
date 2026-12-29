@@ -4921,6 +4921,31 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Compression, extension, torsion or leaf spring? (v1.394)** - a springs
+  board, four kinds of spring, `src/game/springkinds.js`
+  (`GG.SpringKinds`, on `GG.pickTable` with its usual answers and buttons,
+  save key, card and screen `springkinds`, ids `uy-`), at the 321st table
+  slot, on the rules of all 14, west of the house at -3200,-1280 in the badlands, about
+  3,450 px away. Three cards for each of four: compression spring (made to
+  get shorter when pushed, with wide gaps between its coils; squashed as you
+  land on a pogo stick; a typical use is in car suspension), extension
+  spring (made to get longer when pulled, its coils side by side until
+  pulled, with a hook or loop at each end; round the edge of a trampoline,
+  and across the back of a wooden garden gate), torsion spring (works by
+  twisting; given to the clothes peg in 1853; big ones balance heavy garage
+  doors; Coulomb's torsion balance of 1777 measured tiny forces) and leaf
+  spring (a curved strip of steel, heavier ones with several leaves stacked
+  up; the earliest known on carriages in France in the mid-1600s; still
+  used in heavy vans, lorries and railway carriages). The board is four
+  little windows, and the card's one lights up in gold and comes to life,
+  pushed, pulled, twisted or loaded and then let go (`GG.SpringKinds.press(t)`):
+  a block squashes a spring, a weight stretches one until gaps open between
+  its coils, a torsion spring's arm is twisted round, and a stack of steel
+  leaves flattens under a load. Eight questions, one a day, and twelve
+  facts in the notebook under Forces and magnets. Facts from Wikipedia on
+  springs, coil springs, torsion springs, leaf springs, clothes pegs, pogo
+  sticks, trampolines and the Slinky, and RS Components' guide to extension
+  springs. Test: `tests27300/springkinds.js` (outside the repo).
 * **A pinhole camera box for your home (v1.393.1)** - after the looking
   tools board, a little wooden box on short legs for the cottage floor, in
   Decorate my home under Things (`pinbox`, 25 sparkles, with a New label),
