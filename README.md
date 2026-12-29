@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Ice spikes in the bird bath (v1.405.1)** - after the ice shapes board,
+  on about one frozen winter morning in four an ice spike stands up out of
+  the ice in the bird bath in Bird Town, like an icicle upside down, where
+  it stands, how tall it is and how far it leans the same all day and
+  different from day to day (`GG.WinterBath.spikeOf(p)`, drawn by
+  `GG.WinterBath.drawSpike`); the first time she comes within 150 px of
+  one, a card tells her how it grew, for 1 sparkle
+  (`GG.WinterBath.spikeHint`, saved as `Save.data.bath.spikeSeen`). Giving
+  the birds fresh water lifts it out with the rest of the ice. From
+  Wikipedia on ice spikes (they tend to form in containers such as bird
+  baths; the surface freezes over except for a small hole, the freezing
+  water below pushes the rest up through it, its edge freezes while its
+  middle stays liquid, and layer on layer a tube of ice grows upwards;
+  they have been reported as a rare natural phenomenon for decades).
+  What's new keeps only the names of 1.403.0 and 1.403.1 (their lines are
+  in `HISTORY.md`). Test: `tests27760/icespike.js` (outside the repo).
 * **Needle ice, hair ice, ice spike or frost flower? (v1.405)** - an ice
   shapes board, four surprising shapes that ice can grow into,
   `src/game/iceshapes.js` (`GG.IceShapes`, on `GG.pickTable` with its

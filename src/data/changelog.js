@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.405.0';
+  GG.VERSION = '1.405.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.405.1', title: 'Ice spikes in the bird bath',
+      lines: [
+        'On some frozen winter mornings, an ice spike now stands up out of the ice in the bird bath in Bird Town, like an icicle upside down.',
+        'As the water in the bath freezes, it pushes water up through a little hole left in the ice. The water freezes round the hole’s edge, and layer by layer a tube of ice grows upwards.',
+        'Ice spikes are rare. Go and look the next time the bird bath freezes, before you give the birds fresh water!'
+      ]
+    },
     {
       v: '1.405.0', title: 'Needle ice, hair ice, ice spike or frost flower?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: little iron clips slide over to a black lodestone, a fluorite crystal glows blue under an ultraviolet lamp, a block of ulexite slides over a star and shows it on its top, and tiny scraps jump up to a tourmaline crystal warming in the sun.',
         'After the three cards, there is a question a day about minerals with surprising powers, and twelve facts for your notebook, under Rocks and the Earth.'
       ]
-    },
-    {
-      v: '1.403.1', title: 'An amethyst geode for your home',
-      lines: [
-        'Decorate my home has an amethyst geode in Things, for 25 sparkles. It turns slowly on its little stand: rough rock on the outside, and inside, a hollow lined with sparkling purple crystals.',
-        'A geode is a hollow, roughly round rock with crystals inside. It can start as a gas bubble in rock that was once melted, and mineral-rich water slowly leaves crystals in the hole. Many have a band of agate too.',
-        'Purple quartz is called amethyst. The word geode comes from an Ancient Greek word meaning earthlike.'
-      ]
-    },
-    {
-      v: '1.403.0', title: 'Mammoth, Son Doong, Lascaux or Eisriesenwelt?',
-      lines: [
-        'A new table, the famous caves board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like fish with no eyes, trees growing inside a cave or a dog called Robot. Say which cave it is about: Mammoth Cave, Son Doong, Lascaux or Eisriesenwelt.',
-        'On the board, the one you are looking for comes to life: a lamp maps a long winding passage, trees grow in a sunbeam that falls through a hole in a cave’s roof, a horse is painted on a cave wall, and icicles grow as cold wind blows into an ice cave.',
-        'After the three cards, there is a question a day about famous caves, and twelve facts for your notebook, under Landscapes.'
-      ]
     }
   ].concat([
+    '1.403.1 An amethyst geode for your home',
+    '1.403.0 Mammoth, Son Doong, Lascaux or Eisriesenwelt?',
     '1.402.1 Glow-in-the-dark stars for your home',
     '1.402.0 Copernicus, Kepler, Herschel or Leavitt?',
     '1.401.1 A drawing pantograph for your home',

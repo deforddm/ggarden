@@ -40,16 +40,26 @@
      male "turns plain streaky brown with blackish wings", so the goldfinch
      at the bath is drawn in its winter colours.
 
-   Sparkles: 4 the first morning, 1 each new morning after, and 1 for each
-   kind of bird she first sees drinking there.
+   v1.405.1: after the ice shapes board, on about one frozen morning in
+   four an ice spike stands up out of the ice, like an icicle upside down,
+   and the first time she comes close to one a card tells her how it grew
+   (Wikipedia, Ice spike: spikes tend to form in containers such as bird
+   baths; the surface freezes over except for a small hole, the freezing
+   water below pushes the rest up through it, its edge freezes while its
+   middle stays liquid, and layer on layer a tube of ice grows upwards;
+   they have been reported as a rare natural phenomenon for decades).
+   Sparkles: 4 the first morning, 1 each new morning after, 1 for each
+   kind of bird she first sees drinking there, and 1 for her first ice
+   spike.
    Saved: Save.data.bath = { mornings, filled: { key: day }, seen: { id },
-   paidDay, hinted } (a new save has none until the first refill). */
+   paidDay, hinted, spikeSeen (the day she first saw an ice spike) } (a new
+   save has none until the first refill). */
 (function (GG) {
   'use strict';
   /* v1.156.1: drawing helpers shared from util.js (GG.dr) */
   var pen = GG.dr.pen, rect = GG.dr.rect, nib = GG.dr.nib, sline = GG.dr.sline;
   var COLD = 0.3;              // snow this deep, and the water freezes overnight
-  var REACH = 62, HINT = 360, WATCH = 430;
+  var REACH = 62, HINT = 360, WATCH = 430, SPIKE_SEE = 150;
   var FIRST_PAY = 4, PAY = 1, BIRD_PAY = 1;
   var CW = 600, CH = 300;
   var KINDS = [
@@ -108,6 +118,18 @@
       return !!(b && b.filled && b.filled[keyOf(p)] === GG.Time.day);
     },
     frozen: function (p) { return this.cold() && !this.filledToday(p); },
+    /* v1.405.1: on about one frozen morning in four, an ice spike stands up
+       out of the ice: where it stands (u, across the ice from -1 to 1), how
+       tall it is (as a share of the bath's size) and how far it leans. The
+       same all day, and different from day to day */
+    spikeOf: function (p) {
+      if (!p || !this.frozen(p)) return null;
+      var s = GG.Time.day + ':' + keyOf(p), h = 2166136261, i;
+      for (i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
+      h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0;
+      if (h % 4) return null;
+      return { u: ((h >>> 4) % 101) / 100 * 0.7 - 0.35, tall: 0.55 + ((h >>> 11) % 101) / 100 * 0.3, lean: ((h >>> 18) % 101) / 100 * 0.16 - 0.08 };
+    },
     near: function (P) {
       if (!this.cold()) return null;
       var L = this.baths(), best = null, bd = REACH * REACH;
@@ -160,6 +182,8 @@
         else if (d < HINT) frozenNear = p;
       }
       if (frozenNear) this.hint();
+      /* v1.405.1: the first time she comes close to an ice spike */
+      for (i = 0; i < L.length; i++) if (this.spikeOf(L[i]) && Math.hypot(P.x - L[i].x, P.y - L[i].y) < SPIKE_SEE) { this.spikeHint(); break; }
       if (!open) return;
       var ph = GG.Time.phase ? GG.Time.phase() : 'day';
       if (ph === 'night') return;   // birds drink by day
@@ -187,6 +211,16 @@
       if (!GG.UI.anyOpen()) GG.UI.toast((/^[aeiou]/i.test(name) ? 'An ' : 'A ') + name + ' came to drink!' + winter + ' \u2726 +' + BIRD_PAY, 3800);
       if (GG.Sfx.ding) GG.Sfx.ding(0.6);
     },
+    spikeHint: function () {
+      var D = this.data();
+      if (D.spikeSeen || GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
+      D.spikeSeen = GG.Time.day;
+      GG.Save.data.sparkles += 1;
+      GG.Save.save();
+      if (GG.UI.refreshHud) GG.UI.refreshHud();
+      GG.UI.toast('An ice spike! As the water in the bird bath froze, it pushed water up through a little hole in the ice. The water froze round the hole\u2019s edge, and layer by layer a tube of ice grew upwards. Ice spikes are rare. \u2726 +1', 8000);
+      if (GG.Sfx.ding) GG.Sfx.ding(0.7);
+    },
     hint: function () {
       var D = this.data();
       if (D.hinted || D.mornings > 0 || GG.UI.anyOpen() || (GG.UI.toastBusy && GG.UI.toastBusy())) return;
@@ -198,7 +232,12 @@
     /* ---- drawn with the bath itself, so it sits in the right place ---- */
     decorate: function (c, x, y, r, t, p) {
       if (!p || !this.cold()) return;
-      if (this.frozen(p)) { this.drawIce(c, x, y - r * 0.895, r * 0.72, r * 0.225); return; }
+      if (this.frozen(p)) {
+        this.drawIce(c, x, y - r * 0.895, r * 0.72, r * 0.225);
+        var S = this.spikeOf(p);   // v1.405.1
+        if (S) this.drawSpike(c, x + S.u * r * 0.72, y - r * 0.9, r, S);
+        return;
+      }
       this.drawStones(c, x, y, r);
       /* the ice she lifted out, lying in the snow beside the bath */
       c.fillStyle = 'rgba(214,234,246,0.92)';
@@ -222,6 +261,20 @@
       c.stroke();
       c.fillStyle = 'rgba(255,255,255,0.95)';
       c.beginPath(); c.ellipse(cx + rx * 0.45, cy - ry * 0.15, rx * 0.2, ry * 0.3, 0, 0, Math.PI * 2); c.fill();
+    },
+    /* v1.405.1: an ice spike standing up out of the ice, at (x,y), like an
+       icicle upside down: a little rim of ice round the hole it grew from,
+       then a tube of ice narrowing to its tip */
+    drawSpike: function (c, x, y, r, S) {
+      var h = r * S.tall, w = Math.max(2, r * 0.13), tx = x + S.lean * h;
+      c.fillStyle = 'rgba(160,196,220,0.9)';
+      c.beginPath(); c.ellipse(x, y + 0.5, w * 0.85, w * 0.32, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#c4e0f2';
+      c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(tx - w * 0.1, y - h); c.lineTo(tx + w * 0.1, y - h); c.lineTo(x + w / 2, y); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(255,255,255,0.95)';
+      c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(tx - w * 0.1, y - h); c.lineTo(tx, y - h); c.lineTo(x - w * 0.08, y); c.closePath(); c.fill();
+      c.fillStyle = '#9cc6e2';
+      c.beginPath(); c.ellipse(tx, y - h, w * 0.12, w * 0.06, 0, 0, Math.PI * 2); c.fill();
     },
     drawStones: function (c, x, y, r) {
       c.fillStyle = '#4b4641';

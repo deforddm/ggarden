@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.403 brought, as the game's What's new card said it at the time. From 1.403 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.404 brought, as the game's What's new card said it at the time. From 1.404 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.403.1: An amethyst geode for your home
+
+- Decorate my home has an amethyst geode in Things, for 25 sparkles. It turns slowly on its little stand: rough rock on the outside, and inside, a hollow lined with sparkling purple crystals.
+- A geode is a hollow, roughly round rock with crystals inside. It can start as a gas bubble in rock that was once melted, and mineral-rich water slowly leaves crystals in the hole. Many have a band of agate too.
+- Purple quartz is called amethyst. The word geode comes from an Ancient Greek word meaning earthlike.
+
+## 1.403.0: Mammoth, Son Doong, Lascaux or Eisriesenwelt?
+
+- A new table, the famous caves board, stands west of the house, in the badlands.
+- Each day three cards come up, like fish with no eyes, trees growing inside a cave or a dog called Robot. Say which cave it is about: Mammoth Cave, Son Doong, Lascaux or Eisriesenwelt.
+- On the board, the one you are looking for comes to life: a lamp maps a long winding passage, trees grow in a sunbeam that falls through a hole in a cave’s roof, a horse is painted on a cave wall, and icicles grow as cold wind blows into an ice cave.
+- After the three cards, there is a question a day about famous caves, and twelve facts for your notebook, under Landscapes.
 
 ## 1.402.1: Glow-in-the-dark stars for your home
 
