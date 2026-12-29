@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Light, temperature, motion or sound sensor? (v1.386)** - a sensors
+  board, four kinds of sensor that let machines notice the world,
+  `src/game/sensors.js` (`GG.Sensors`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `sensors`, ids `uq-`), at
+  the 313th table slot, on the rules of all 14, west of the house at -3120,1000 in the
+  badlands, about 3,280 px away. Three cards for each of four: light (street lamps that switch on at dusk, with a
+  light-dependent resistor whose resistance falls in daylight; a phone
+  screen that dims in the dark, which saves battery power; a night lamp
+  that glows once the room is dark), temperature (heating that a
+  thermostat switches on when the room is chilly; a strip of two metals
+  that grow by different amounts, so it bends as it warms and opens or
+  closes a switch; the word thermostat, from the Greek for hot and
+  standing), motion (shop doors that slide open as you walk up; a path
+  lamp whose passive infrared sensor notices the warmth of a body moving
+  past; a phone whose accelerometer turns its picture when it is turned)
+  and sound (a lamp on a Clapper, sold since 1984, that switches at a
+  clap; a baby monitor whose lights show how loud the baby is; a smart
+  speaker listening for its wake word). The board is four little
+  windows, and the card's one lights up in gold and comes to life: the sky
+  grows dark and a street lamp comes on (`GG.Sensors.dusk(t)`), a
+  thermometer rises and a fan starts (`GG.Sensors.warmth(t)`), someone
+  walks up and the doors slide open (`GG.Sensors.walk(t)`) and two hands
+  clap and a lamp comes on (`GG.Sensors.clap(t)`). Eight questions, one a
+  day, and seventeen facts in the notebook under Electricity. Facts from
+  Wikipedia on sensors, photoresistors, the iPhone's sensors,
+  thermostats, bimetallic strips, passive infrared sensors, automatic
+  doors, the Clapper, baby monitors and smart speakers, and NASA Science
+  on Perseverance's microphones and the sounds of Mars. Test:
+  `tests26980/sensors.js` (outside the repo).
+
 * **An ellipse board for your home (v1.385.1)** - after the cone slices
   board, a board for the cottage wall, in Decorate my home under Things
   (`ellipseboard`, 25 sparkles, for the wall, with a New label): a cork

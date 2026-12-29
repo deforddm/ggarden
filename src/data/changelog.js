@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.385.1';
+  GG.VERSION = '1.386.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.386.0', title: 'Light, temperature, motion or sound sensor?',
+      lines: [
+        'A new table, the sensors board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like street lamps that switch on at dusk, shop doors that open as you walk up or a lamp that switches on when you clap. Say which of four kinds of sensor it is about.',
+        'Then that one comes to life in one of four windows, from a lamp coming on as the sky goes dark to a lamp that hears a clap. And there is a question about sensors, each day.'
+      ]
+    },
     {
       v: '1.385.1', title: 'An ellipse board for your home',
       lines: [
