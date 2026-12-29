@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.417.1';
+  GG.VERSION = '1.418.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.418.0', title: 'Kew, Versailles, Keukenhof or Butchart?',
+      lines: [
+        'A new table, the famous gardens board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four of the most famous gardens in the world: Kew Gardens, the gardens of Versailles, Keukenhof and the Butchart Gardens. Say which garden each card is about.',
+        'On the board, the one you are looking for comes to life: the ten storeys of a pagoda light up one by one, fountains leap up and fall back, tulips open row by row, and an old quarry fills with green and flowers.',
+        'After the three cards, there is a question a day about famous gardens, and twelve facts for your notebook, under Plants and fungi.'
+      ]
+    },
     {
       v: '1.417.1', title: 'A knotted plant hanger for your home',
       lines: [

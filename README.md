@@ -4921,6 +4921,37 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Kew, Versailles, Keukenhof or Butchart? (v1.418)** - a famous gardens
+  board, four of the world's best-known gardens,
+  `src/game/famousgardens.js` (`GG.FamousGardens`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen
+  `famousgardens`, ids `we-`), at the 345th table slot, on the rules of
+  all 14, west of the house at -4000,200 in the badlands, about 4,000 px
+  away. Three cards for each of four: Kew Gardens (its Great Pagoda,
+  finished in 1762, ten storeys with eight gold dragons on each; the
+  Treetop Walkway, 18 metres up; the Temperate House, the largest
+  glasshouse left from Victorian times), the gardens of Versailles (the
+  Grand Canal, 1,500 metres long, dug from 1668 to 1671, for boating
+  parties; 55 fountains with 620 jets; orange trees kept in the Orangery
+  through the winter), Keukenhof (about 7 million bulbs planted each
+  autumn by 40 gardeners; open to everyone for eight weeks each spring for
+  its tulips; its name means kitchen garden, as it was a castle's kitchen
+  garden in the 1400s) and the Butchart Gardens (the Sunken Garden, made
+  in a worked-out limestone quarry and finished in 1921; a Rose Garden of
+  2,500 plants of 280 kinds; tennis courts made into an Italian garden in
+  1926). The pictures share a pagoda, a glasshouse, fountains, a gondola,
+  orange trees in boxes, tulips, bulbs, rose bushes and a quarry
+  (`pagoda`, `glasshouse`, `fountain`, `gondola`, `orangeTree`, `tulip`,
+  `bulb`, `roseBush`, `quarry`). The board is four little windows, and the
+  card's one lights up in gold and comes to life: the ten storeys of Kew's
+  pagoda light up one by one (`GG.FamousGardens.storeys(f)`), the
+  fountains of Versailles leap up and fall back by the Grand Canal
+  (`leaping`), Keukenhof's tulips open row by row (`opening`), and the
+  bare quarry at Butchart fills with green and flowers (`greening`). Eight
+  questions, one a day, and twelve facts in the notebook under Plants and
+  fungi. Facts from Wikipedia on Kew Gardens, the Royal Botanic Gardens,
+  Kew, the gardens of Versailles, Keukenhof and the Butchart Gardens.
+  Test: `tests28280/famousgardens.js` (outside the repo).
 * **A knotted plant hanger for your home (v1.417.1)** - after the knots
   board, in Things, for 25 sparkles, a knotted plant hanger for her wall
   (`planthanger`, `wall: 1`): a little wooden ring on a nail, four cream
