@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.422.0';
+  GG.VERSION = '1.422.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.422.1', title: 'A ship’s compass for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a ship’s compass for your home: a brass bowl in a little wooden box, with a compass card floating inside it.',
+        'Now and then its card swings round, then slows and settles back on north. The liquid in the bowl slows it down, and the ring it hangs in keeps it level.',
+        'On a ship, a compass like this stood in front of the person steering, in a stand called a binnacle. By 1860, Edward Samuel Ritchie had made the first liquid-filled ship’s compass that worked well.'
+      ]
+    },
     {
       v: '1.422.0', title: 'Compass, astrolabe, sextant or chronometer?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a train crosses under the sea to France as a boat sails over it, a red train runs straight through under the Alps, a bullet train dips down under the sea between two islands and up again, and people walk under the river Thames, then a train goes through.',
         'After the three cards, there is a question a day about famous tunnels, and twelve facts for your notebook, under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.420.1', title: 'A periodic table for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a periodic table poster for your wall, with all 118 elements as little coloured squares.',
-        'A soft light goes through the elements one by one, in order of their atomic number, along each row and on to the next. The two rows at the bottom belong in rows six and seven, but they are put below so the table is not too wide.',
-        'The colours show the four blocks: two columns on the left, ten in the middle, six on the right and fourteen below. Elements in the same column tend to behave alike.'
-      ]
-    },
-    {
-      v: '1.420.0', title: 'Curie, Mendeleev, Lavoisier or Dalton?',
-      lines: [
-        'A new table, the chemists board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four chemists who found out a great deal about what things are made of: Marie Curie, Dmitri Mendeleev, Antoine Lavoisier and John Dalton. Say which chemist each card is about.',
-        'On the board, the one you are looking for comes to life: two prize medals come one after the other, the gaps in a table of the elements fill in, a jar changes colour on scales that stay level, and two atoms come together.',
-        'After the three cards, there is a question a day about chemists, and twelve facts for your notebook, under Materials.'
-      ]
     }
   ].concat([
+    '1.420.1 A periodic table for your home',
+    '1.420.0 Curie, Mendeleev, Lavoisier or Dalton?',
     '1.419.1 A leatherback at sea',
     '1.419.0 Leatherback, green, loggerhead or hawksbill?',
     '1.418.1 A pot of tulips for your home',

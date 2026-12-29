@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.420 brought, as the game's What's new card said it at the time. From 1.420 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.421 brought, as the game's What's new card said it at the time. From 1.421 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.420.1: A periodic table for your home
+
+- In Things, for 25 sparkles, there is now a periodic table poster for your wall, with all 118 elements as little coloured squares.
+- A soft light goes through the elements one by one, in order of their atomic number, along each row and on to the next. The two rows at the bottom belong in rows six and seven, but they are put below so the table is not too wide.
+- The colours show the four blocks: two columns on the left, ten in the middle, six on the right and fourteen below. Elements in the same column tend to behave alike.
+
+## 1.420.0: Curie, Mendeleev, Lavoisier or Dalton?
+
+- A new table, the chemists board, stands west of the house, in the badlands.
+- Each day three cards come up about four chemists who found out a great deal about what things are made of: Marie Curie, Dmitri Mendeleev, Antoine Lavoisier and John Dalton. Say which chemist each card is about.
+- On the board, the one you are looking for comes to life: two prize medals come one after the other, the gaps in a table of the elements fill in, a jar changes colour on scales that stay level, and two atoms come together.
+- After the three cards, there is a question a day about chemists, and twelve facts for your notebook, under Materials.
 
 ## 1.419.1: A leatherback at sea
 

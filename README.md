@@ -4921,6 +4921,26 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A ship's compass for your home (v1.422.1)** - after the navigation
+  board, a ship's compass for her cottage, in Things for 25 sparkles
+  (`shipcompass` in `src/data/homedecor.js`): a brass bowl in a little
+  wooden box, hung in a gimbal ring on two pins so it stays level, with a
+  compass card floating in liquid inside, its eight points drawn in blue and
+  fawn, and north in red (`GG.HomeArt.SHIPCOMPASS`). Every 30 seconds the
+  card swings out and, slowed by the liquid, settles back on north, away
+  from her (`GG.HomeArt.shipCompassAngle(t)`); still for less motion. The
+  box, ring and bowl are painted once (`ITEM.shipcompass` in
+  `src/render/homeart.js`); the card, the liquid's shine and the little mark
+  at the front of the bowl are drawn live (`GG.HomeArt.shipCompassLive`).
+  From Wikipedia on Edward Samuel Ritchie: by 1860 he had a patent for the
+  first successful liquid-filled marine compass; the liquid damps the card,
+  and with its gimbals it stayed steady as the deck pitched and rolled; and
+  on the binnacle: the waist-high stand in front of the person steering that
+  holds a ship's compass, its name from the Latin for a little dwelling.
+  What's new now keeps only the names of 1.420.0 and 1.420.1 (their words
+  are in `HISTORY.md`). Test: `tests28460/shipcompass.js` (outside the
+  repo).
+
 * **Compass, astrolabe, sextant or chronometer? (v1.422)** - a navigation
   board, four tools that sailors used to find their way at sea,
   `src/game/navtools.js` (`GG.NavTools`, on `GG.pickTable` with its usual

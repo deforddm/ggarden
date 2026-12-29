@@ -357,7 +357,9 @@
       /* v1.420.1: after the chemists board, a periodic table poster for the wall, all 118 elements coloured by block, where a soft light goes through them one by one in order of atomic number (drawn live: GG.HomeArt.ptableLive) */
       { id: 'ptable', name: 'Periodic table poster', price: 25, wall: 1, fw: 58, ht: 44, fresh: 1 },
       /* v1.421.1: after the famous tunnels board, an ant farm, two panes of glass with sand between them, where the ants dig their tunnels a little further each day for ten days from the day she gets it (drawn live: GG.HomeArt.antFarmLive) */
-      { id: 'antfarm', name: 'Ant farm', price: 25, fw: 44, fd: 14, ht: 42, fresh: 1, grows: 10 }
+      { id: 'antfarm', name: 'Ant farm', price: 25, fw: 44, fd: 14, ht: 42, fresh: 1, grows: 10 },
+      /* v1.422.1: after the navigation board, a ship’s compass, a brass bowl hung in a gimbal ring in a little wooden box, its card floating in liquid; now and then the card swings and settles back on north (drawn live: GG.HomeArt.shipCompassLive) */
+      { id: 'shipcompass', name: 'Ship’s compass', price: 25, fw: 32, fd: 14, ht: 24, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

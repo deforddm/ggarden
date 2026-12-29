@@ -5562,6 +5562,69 @@
     c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x - 15, y - 37, 1.4, 30);
     c.restore();
   };
+  /* v1.422.1: after the navigation board, a ship's compass for her
+     cottage: a brass bowl in a little wooden box, hung in a gimbal ring so
+     it stays level, with a compass card floating in liquid inside, its
+     north point in red. Now and then the card swings and, slowed by the
+     liquid, settles back on north, away from her, the way north lies on
+     the garden map; still for less motion (Wikipedia, Edward Samuel
+     Ritchie: by 1860 he had a patent for the first successful liquid-filled
+     marine compass, the first big step forward for the compass in several
+     hundred years; the liquid damps the card, and with its gimbals it
+     stayed steady as the deck pitched and rolled; a floating card of
+     nearly the same weight as the liquid; it soon became a US Navy
+     standard; Binnacle: the waist-high stand on a ship's deck, in front of
+     the person steering, that holds the compass, mounted in gimbals to
+     keep it level while the ship pitched and rolled; the word comes,
+     through French, from the Latin habitaculum, a little dwelling). The
+     box, ring and bowl are painted once (ITEM.shipcompass); the card is
+     drawn live (A.shipCompassLive). */
+  var SHC = { wood: '#8a5a34', woodD: '#5e3c22', woodL: '#a8744a', brass: '#d4a640', brassD: '#9a7424', brassL: '#f0cc70', card: '#f6efd8', ink: '#4a5674', red: '#d23a3a',
+    cy: -15, rx: 10.5, ry: 4.2, every: 30 };
+  A.SHIPCOMPASS = SHC;
+  /* how far the card is turned from north, in radians, at time t: every
+     SHC.every seconds it swings out and the liquid slows it back to north */
+  A.shipCompassAngle = function (t) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    if (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced()) return 0;
+    var p = ((u % SHC.every) + SHC.every) % SHC.every;
+    return 0.9 * Math.exp(-p * 0.55) * Math.sin(p * 2.2);
+  };
+  /* a point on the card, at angle a round it (0 is north, away from her) and r out from its middle */
+  function shcAt(x, y, a, r) { return [x + Math.sin(a) * r * SHC.rx, y - Math.cos(a) * r * SHC.ry]; }
+  ITEM.shipcompass = function (c, x, y) {
+    var S = SHC, cy = y + S.cy;
+    shadow(c, x, y, 16, 3);
+    /* the box: its front, and its top going back */
+    c.fillStyle = S.woodD; c.fillRect(x - 15, y - 12, 30, 12);
+    c.fillStyle = S.wood; c.fillRect(x - 14, y - 11, 28, 10);
+    c.fillStyle = S.woodL; pen(c, x - 15, y - 12); c.lineTo(x + 15, y - 12); c.lineTo(x + 13, y - 19); c.lineTo(x - 13, y - 19); shut(c);
+    /* the gimbal ring, on its two pins, and the brass bowl hung in it */
+    c.fillStyle = S.brassD; c.fillRect(x - 15, cy - 1, 3, 2.4); c.fillRect(x + 12, cy - 1, 3, 2.4);
+    c.strokeStyle = S.brass; c.lineWidth = 1.6; c.beginPath(); c.ellipse(x, cy, S.rx + 2.4, S.ry + 1.4, 0, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = S.brassD; c.beginPath(); c.ellipse(x, cy + 0.6, S.rx + 0.8, S.ry + 0.9, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = S.brass; c.beginPath(); c.ellipse(x, cy, S.rx + 0.6, S.ry + 0.6, 0, 0, Math.PI * 2); c.fill();
+  };
+  A.shipCompassLive = function (c, x, y, t, still) {
+    var S = SHC, cy = y + S.cy, a = still ? 0 : A.shipCompassAngle(t), i, p, q, r;
+    c.save();
+    /* the card, floating in its bowl */
+    c.fillStyle = S.card; c.beginPath(); c.ellipse(x, cy, S.rx, S.ry, 0, 0, Math.PI * 2); c.fill();
+    /* its eight points, the four big ones in blue and north in red */
+    for (i = 7; i >= 0; i--) {
+      var pa = a + i * Math.PI / 4, L = i % 2 ? 0.55 : 0.9, w = 0.16;
+      p = shcAt(x, cy, pa, L); q = shcAt(x, cy, pa + Math.PI / 2, w); r = shcAt(x, cy, pa - Math.PI / 2, w);
+      c.fillStyle = i === 0 ? S.red : i % 2 ? '#c8b890' : S.ink;
+      pen(c, p[0], p[1]); c.lineTo(q[0], q[1]); c.lineTo(r[0], r[1]); shut(c);
+    }
+    c.fillStyle = S.brassL; circ(c, x, cy, 0.9);
+    /* the liquid's shine, and the glass over it */
+    c.fillStyle = 'rgba(200,230,255,0.18)'; c.beginPath(); c.ellipse(x, cy, S.rx, S.ry, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.45)'; c.beginPath(); c.ellipse(x - 4, cy - 2, 3.2, 0.8, -0.15, 0, Math.PI * 2); c.fill();
+    /* the little mark at the front of the bowl, the way the ship would go */
+    c.fillStyle = S.woodD; c.fillRect(x - 0.5, cy + S.ry - 1.4, 1, 1.8);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5656,6 +5719,7 @@
     if (id === 'tulippot') A.tulipPotLive(c, x, y, t || 0, still);   // in Things, wide open
     if (id === 'ptable' && !still) A.ptableLive(c, x, y, t || 0);
     if (id === 'antfarm') A.antFarmLive(c, x, y, t || 0, still);   // in Things, half dug
+    if (id === 'shipcompass') A.shipCompassLive(c, x, y, t || 0, still);   // in Things, on north
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
