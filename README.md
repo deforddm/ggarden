@@ -4921,6 +4921,28 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Hedgehog, porcupine, echidna or sea urchin? (v1.395)** - a spiny
+  animals board, four animals of four different kinds that are all covered
+  in spines, `src/game/spinyanimals.js` (`GG.SpinyAnimals`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `spinyanimals`, ids `uz-`), at the 322nd table slot, on the rules
+  of all 14, west of the house at -3440,280 in the badlands, about 3,450
+  px away. Three cards for each of four: hedgehog (its babies, hoglets,
+  are born with their spines covered by a soft skin; its spines are hollow
+  hairs that do not easily come out; its name came into use around 1450,
+  as it is often found in hedgerows), porcupine (its name means thorn pig;
+  the biggest kind is the third-largest rodent, after the capybara and the
+  beaver; it cannot throw its quills), echidna (a mother lays one leathery
+  egg straight into her pouch; the baby is a puggle; one in a zoo lived to
+  50) and sea urchin (it walks on tube feet; urchin is an old word for a
+  hedgehog; some red ones in Canada are about 200 years old). The board is
+  four little windows, and the card's one lights up in gold and comes to
+  life (`GG.SpinyAnimals.swell(t)`): a hedgehog rolls into a ball, a
+  porcupine raises its quills, an echidna digs itself in, and a sea urchin
+  walks along the sea floor (`GG.SpinyAnimals.beat(t)`). Eight questions,
+  one a day, and twelve facts in the notebook under Animals. Facts from
+  Wikipedia on hedgehogs, porcupines, echidnas and sea urchins. Test:
+  `tests27340/spinyanimals.js` (outside the repo).
 * **A walking spring toy for your home (v1.394.1)** - after the springs
   board, a little set of four wooden steps for the cottage floor, in
   Decorate my home under Things (`walkspring`, 25 sparkles, with a New

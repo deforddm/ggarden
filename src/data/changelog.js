@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.394.1';
+  GG.VERSION = '1.395.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.395.0', title: 'Hedgehog, porcupine, echidna or sea urchin?',
+      lines: [
+        'A new table, the spiny animals board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like babies called hoglets, a name meaning thorn pig or a leathery egg laid straight into a pouch. Say which of four spiny animals it is about.',
+        'Then that one comes to life in one of four windows, from a hedgehog rolling into a ball to a sea urchin walking along on its tube feet. And there is a question about spiny animals, each day.'
+      ]
+    },
     {
       v: '1.394.1', title: 'A walking spring toy for your home',
       lines: [
