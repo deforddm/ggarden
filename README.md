@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A toy carousel for your home (v1.396.1)** - after the horse family
+  board, a toy carousel for the cottage floor, in Decorate my home under
+  Things (`carousel`, 25 sparkles, with a New label). Its four horses go
+  round on their poles under a red and white striped canopy, turning
+  clockwise seen from above, and each rises and falls three times a turn,
+  as if galloping (`GG.HomeArt.carouselAt(t)`, a turn of
+  `GG.HomeArt.carouselRound()` seconds). The horses in front go right to
+  left and face the way they go, and turn side on as they go round the
+  ends. From Wikipedia on the carousel (a rotating circular platform with
+  horses on posts that move up and down to imitate galloping; called a
+  merry-go-round, and a galloper in British English; in the United Kingdom
+  carousels usually turn clockwise; in 1880 Frederick Savage added gears
+  and offset cranks so that the horses moved up and down). The platform is
+  painted once (`ITEM.carousel`), and the horses, poles, middle column and
+  canopy are drawn live (`GG.HomeArt.carouselLive`, from the room's
+  `drawEntry`). What's new keeps only the names of 1.394.0 and 1.394.1
+  (their lines are in `HISTORY.md`). Test: `tests27400/carousel.js`
+  (outside the repo).
 * **Horse, donkey, zebra or mule? (v1.396)** - a horse family board, four
   animals of the horse family, `src/game/horsefamily.js`
   (`GG.HorseFamily`, on `GG.pickTable` with its usual answers and buttons,

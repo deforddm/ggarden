@@ -4101,6 +4101,108 @@
     c.restore();
   };
 
+  /* v1.396.1: after the horse family board, a toy carousel for her
+     cottage: four horses on poles go round under a striped canopy, rising
+     and falling as they go, as if galloping (Wikipedia, Carousel: an
+     amusement ride with a rotating circular platform and seats, usually
+     horses on posts that move up and down to imitate galloping; called a
+     merry-go-round, and a galloper in British English; in the United
+     Kingdom carousels usually turn clockwise; in 1880 Frederick Savage
+     added gears and offset cranks so that the horses moved up and down).
+     The platform is painted once (ITEM.carousel); the horses, their poles,
+     the middle column and the canopy are drawn live (A.carouselLive),
+     from where they are at each moment (A.carouselAt). */
+  var CRS = { turn: 12, ups: 3, R: 17, dz: 4.5, lift: 4, base: 6, top: 38, peak: 50, s: 11,
+    deck: '#c8925a', deckD: '#8a5a32', pole: '#e0b040', poleD: '#a87a20', red: '#d84a4a', cream: '#fff4e4',
+    horse: '#f8f2e6', line: '#a89a84', mane: '#d8a838', saddles: ['#d84a6a', '#4a8ad8', '#4ab86a', '#8a5ac8'] };
+  A.CAROUSEL = CRS;
+  A.carouselRound = function () { return CRS.turn; };
+  /* where things are at time t: ang (how far it has turned, clockwise seen from above, in turns),
+     horses: for each, its angle round (phi, in radians from the back, clockwise), x (across), z (towards her, -1 to 1),
+     lift (how far it has risen, 0 to 1) and face (1 facing right, -1 facing left, shrinking as it turns side on) */
+  A.carouselAt = function (t) {
+    var S = CRS, tt = +t || 0;
+    if (!isFinite(tt)) tt = 0;
+    var u = tt / S.turn, ang = u - Math.floor(u), hs = [];
+    for (var i = 0; i < 4; i++) {
+      var phi = (ang + i / 4) * Math.PI * 2, cs = Math.cos(phi), f = Math.abs(cs) < 0.2 ? (cs < 0 ? -0.2 : 0.2) : cs;
+      hs.push({ phi: phi, x: S.R * Math.sin(phi), z: -cs, lift: 0.5 + 0.5 * Math.sin((u * S.ups + i / 4) * Math.PI * 2), face: f });
+    }
+    return { ang: ang, horses: hs };
+  };
+  ITEM.carousel = function (c, x, y) {
+    var S = CRS;
+    shadow(c, x, y + 0.5, 24, 4);
+    c.fillStyle = S.deckD; ell(c, x, y - S.base + 2.5, S.R + 5, S.dz + 1.5);
+    c.fillRect(x - S.R - 5, y - S.base - 0.5, (S.R + 5) * 2, 3);
+    c.fillStyle = S.deck; ell(c, x, y - S.base - 0.5, S.R + 5, S.dz + 1.5);
+    nib(c, '#e0b07a', 0.5); c.beginPath(); c.ellipse(x, y - S.base - 0.5, S.R + 3, S.dz + 0.6, 0, 0, Math.PI * 2); c.stroke();
+  };
+  /* a little carousel horse, its middle at (x,y) on its pole, s long; face scales it across (1 right, -1 left) */
+  function carouselHorse(c, x, y, s, face, saddle) {
+    var S = CRS;
+    c.save(); c.translate(x, y); c.scale(face * s / 10, s / 10); c.lineCap = 'round'; c.lineJoin = 'round';
+    nib(c, S.mane, 1.1); c.beginPath(); c.moveTo(-4.6, -1); c.quadraticCurveTo(-7, 0, -6.6, 3.4); c.stroke();
+    nib(c, S.line, 1.5); sline(c, -3.4, 1, -4.6, 5); sline(c, -2.2, 1.2, -1.8, 5.4);
+    nib(c, S.horse, 1); sline(c, -3.4, 1, -4.6, 5); sline(c, -2.2, 1.2, -1.8, 5.4);
+    nib(c, S.line, 1.5); c.beginPath(); c.moveTo(3, 1); c.lineTo(4.6, 2.8); c.lineTo(3.6, 4.4); c.stroke(); c.beginPath(); c.moveTo(2.2, 1.2); c.lineTo(4, 2.4); c.lineTo(5.6, 1.8); c.stroke();
+    nib(c, S.horse, 1); c.beginPath(); c.moveTo(3, 1); c.lineTo(4.6, 2.8); c.lineTo(3.6, 4.4); c.stroke(); c.beginPath(); c.moveTo(2.2, 1.2); c.lineTo(4, 2.4); c.lineTo(5.6, 1.8); c.stroke();
+    c.fillStyle = S.line; ell(c, 0, 0, 5.1, 2.6);
+    c.beginPath(); c.moveTo(2.1, -1.9); c.lineTo(4.8, 0.3); c.lineTo(7, -3.9); c.lineTo(5, -5.9); c.closePath(); c.fill();
+    ell(c, 6.9, -4.6, 2.5, 1.35, 0.6);
+    c.fillStyle = S.horse; ell(c, 0, 0, 4.8, 2.3);
+    c.beginPath(); c.moveTo(2.4, -1.6); c.lineTo(4.6, 0); c.lineTo(6.7, -3.9); c.lineTo(5.1, -5.5); c.closePath(); c.fill();
+    ell(c, 6.9, -4.6, 2.2, 1.1, 0.6);
+    nib(c, S.mane, 1.2); sline(c, 5, -5.6, 2.6, -2);
+    c.fillStyle = saddle; ell(c, -0.4, -2, 1.9, 0.9); c.fillRect(-1.4, -2, 2, 2.6);
+    nib(c, S.red, 0.5); sline(c, 6.2, -5.4, 8.1, -3.5);
+    c.fillStyle = '#2a2018'; circ(c, 6.6, -5, 0.45);
+    c.fillStyle = S.mane; ell(c, 5.5, -6.2, 0.5, 0.9, -0.3);
+    c.restore();
+  }
+  A.carouselLive = function (c, x, y, t) {
+    var S = CRS, W = A.carouselAt(t), py = y - S.base - 0.5, ty = y - S.top;
+    c.save(); c.lineCap = 'round';
+    function pole(h) {
+      var hx = x + h.x, by = py - S.dz * (-h.z), tyy = ty - S.dz * (-h.z);
+      nib(c, S.poleD, 1.4); sline(c, hx, by, hx, tyy);
+      nib(c, S.pole, 0.8); sline(c, hx, by, hx, tyy);
+      return { x: hx, y: (by + tyy) / 2 + 3 - h.lift * S.lift };
+    }
+    function horse(h, i) {
+      var p = pole(h), sc = 0.9 + 0.1 * h.z;
+      c.save(); if (h.z < 0) c.globalAlpha *= 0.85;
+      carouselHorse(c, p.x, p.y, S.s * sc, h.face, S.saddles[i]);
+      c.restore();
+    }
+    var order = W.horses.map(function (h, i) { return i; }).sort(function (a, b) { return W.horses[a].z - W.horses[b].z; });
+    order.forEach(function (i) { if (W.horses[i].z < 0) horse(W.horses[i], i); });
+    /* the middle column, with a mirror band */
+    c.fillStyle = S.poleD; c.fillRect(x - 3.5, ty, 7, py - ty);
+    c.fillStyle = S.pole; c.fillRect(x - 2.5, ty, 5, py - ty);
+    c.fillStyle = '#bfe0f4'; c.fillRect(x - 2.5, ty + 6, 5, 5);
+    order.forEach(function (i) { if (W.horses[i].z >= 0) horse(W.horses[i], i); });
+    /* the canopy: a striped cone, turning, with a scalloped edge and a little flag at its top */
+    var n = 16, rim = [], k;
+    for (k = 0; k <= n; k++) { var a = (W.ang + k / n) * Math.PI * 2; rim.push({ x: x + (S.R + 4) * Math.sin(a), y: ty - (S.dz + 1) * Math.cos(a), z: -Math.cos(a) }); }
+    var tris = []; for (k = 0; k < n; k++) tris.push(k);
+    tris.sort(function (a, b) { return (rim[a].z + rim[a + 1].z) - (rim[b].z + rim[b + 1].z); });
+    tris.forEach(function (k2) {
+      c.fillStyle = k2 % 2 ? S.cream : S.red;
+      c.beginPath(); c.moveTo(x, y - S.peak); c.lineTo(rim[k2].x, rim[k2].y); c.lineTo(rim[k2 + 1].x, rim[k2 + 1].y); c.closePath(); c.fill();
+    });
+    for (k = 0; k < n; k++) {
+      var m = { x: (rim[k].x + rim[k + 1].x) / 2, y: (rim[k].y + rim[k + 1].y) / 2, z: (rim[k].z + rim[k + 1].z) / 2 };
+      if (m.z < -0.05) continue;
+      c.fillStyle = k % 2 ? S.red : S.cream;
+      c.beginPath(); c.arc(m.x, m.y, 2.2, 0, Math.PI); c.fill();
+    }
+    nib(c, S.poleD, 0.8); sline(c, x, y - S.peak, x, y - S.peak - 3);
+    c.fillStyle = S.pole; circ(c, x, y - S.peak, 1.3);
+    c.fillStyle = S.red; c.beginPath(); c.moveTo(x, y - S.peak - 3); c.lineTo(x + 4, y - S.peak - 2.2); c.lineTo(x, y - S.peak - 1.4); c.closePath(); c.fill();
+    c.restore();
+  };
+
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -4181,6 +4283,7 @@
     if (id === 'pinbox') A.pinboxLive(c, x, y, t || 0);
     if (id === 'walkspring') A.walkSpringLive(c, x, y, t || 0);
     if (id === 'windhog') A.windHogLive(c, x, y, t || 0);
+    if (id === 'carousel') A.carouselLive(c, x, y, t || 0);
   };
 
   /* A thing drawn once to its own little canvas at the screen's resolution;

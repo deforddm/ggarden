@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.394 brought, as the game's What's new card said it at the time. From 1.394 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.395 brought, as the game's What's new card said it at the time. From 1.395 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.394.1: A walking spring toy for your home
+
+- In Decorate my home, under Things, there is a walking spring toy for your cottage: a soft, rainbow coil spring on a little set of wooden steps.
+- It walks down the steps by itself, end over end, one step at a time. Its top end swings over and lands on the step below, then the rest follows over. At the bottom it rests, then starts again at the top.
+- A toy spring like this, the Slinky, was first shown at a shop in Philadelphia on 27 November 1945, and the first 400 were sold in 90 minutes.
+
+## 1.394.0: Compression, extension, torsion or leaf spring?
+
+- A new table, the springs board, stands west of the house, in the badlands.
+- Each day three cards come up, like the springs round a trampoline, a peg for hanging up washing or carriages in France in the 1600s. Say which of four kinds of spring it is about.
+- Then that one comes to life in one of four windows, from a spring being squashed to a stack of steel strips bending under a load. And there is a question about springs, each day.
 
 ## 1.393.1: A pinhole camera box for your home
 

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.396.0';
+  GG.VERSION = '1.396.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.396.1', title: 'A toy carousel for your home',
+      lines: [
+        'In Decorate my home, under Things, there is a toy carousel for your cottage, with four horses under a red and white striped canopy.',
+        'As it turns, its horses go round and round, rising and falling on their poles as if they were galloping.',
+        'Real carousels are also called merry-go-rounds, or gallopers in Britain, where they usually turn clockwise. In 1880 Frederick Savage gave them gears and cranks that move the horses up and down.'
+      ]
+    },
     {
       v: '1.396.0', title: 'Horse, donkey, zebra or mule?',
       lines: [
@@ -56,24 +64,10 @@
         'Each day three cards come up, like babies called hoglets, a name meaning thorn pig or a leathery egg laid straight into a pouch. Say which of four spiny animals it is about.',
         'Then that one comes to life in one of four windows, from a hedgehog rolling into a ball to a sea urchin walking along on its tube feet. And there is a question about spiny animals, each day.'
       ]
-    },
-    {
-      v: '1.394.1', title: 'A walking spring toy for your home',
-      lines: [
-        'In Decorate my home, under Things, there is a walking spring toy for your cottage: a soft, rainbow coil spring on a little set of wooden steps.',
-        'It walks down the steps by itself, end over end, one step at a time. Its top end swings over and lands on the step below, then the rest follows over. At the bottom it rests, then starts again at the top.',
-        'A toy spring like this, the Slinky, was first shown at a shop in Philadelphia on 27 November 1945, and the first 400 were sold in 90 minutes.'
-      ]
-    },
-    {
-      v: '1.394.0', title: 'Compression, extension, torsion or leaf spring?',
-      lines: [
-        'A new table, the springs board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like the springs round a trampoline, a peg for hanging up washing or carriages in France in the 1600s. Say which of four kinds of spring it is about.',
-        'Then that one comes to life in one of four windows, from a spring being squashed to a stack of steel strips bending under a load. And there is a question about springs, each day.'
-      ]
     }
   ].concat([
+    '1.394.1 A walking spring toy for your home',
+    '1.394.0 Compression, extension, torsion or leaf spring?',
     '1.393.1 A pinhole camera box for your home',
     '1.393.0 Periscope, kaleidoscope, pinhole or binoculars?',
     '1.392.1 A little weaving loom for your home',
