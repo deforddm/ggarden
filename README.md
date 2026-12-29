@@ -4921,6 +4921,39 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Magnetite, fluorite, ulexite or tourmaline? (v1.404)** - a mineral
+  powers board, four minerals that do surprising things,
+  `src/game/mineralpowers.js` (`GG.MineralPowers`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen
+  `mineralpowers`, ids `vi-`), at the 331st table slot, on the rules of
+  all 14, west of the house at -3560,-840 in the badlands, about 3,660 px
+  away. Three cards for each of four: magnetite (the most magnetic mineral
+  found in nature; pieces of it that are magnets, lodestones, hung so they
+  could turn, were the first magnetic compasses; lodestone meant leading
+  stone in Middle English; the leading theory is that lightning turns them
+  into magnets), fluorite (called the most colourful mineral in the world;
+  George Gabriel Stokes named fluorescence after it in 1852; Blue John,
+  from caves in Derbyshire), ulexite (its fibres act like optical fibres,
+  so a piece cut across them shows a picture of whatever is under it, and
+  it is called TV rock; it forms small rounded masses like cotton balls;
+  mined mostly at Boron, in California) and tourmaline (the only common
+  mineral with three-sided crystals; warmed or cooled, it becomes
+  electrically charged, and Linnaeus called it the electric stone in 1747;
+  its crystals are often two colours or more). The pictures share a black
+  lodestone, a little iron clip, a cube of fluorite, a long three-sided
+  crystal, a block of ulexite with its fibres, a star and a soft glow
+  (`lodestone`, `clip`, `cube`, `prism`, `ulexBlock`, `star`, `halo`). The
+  board is four little windows, and the card's one lights up in gold and
+  comes to life (`GG.MineralPowers.beat(t)`, `GG.MineralPowers.swell(t)`):
+  little iron clips slide over to a black lodestone and hold on
+  (`GG.MineralPowers.clipAt(i, f)`); an ultraviolet lamp comes on and a
+  fluorite crystal glows blue; a block of ulexite slides over a star, and
+  the star shows on its top; and a tourmaline crystal warms in the sun as
+  tiny scraps jump up to it (`GG.MineralPowers.hopAt(i, f)`). Eight
+  questions, one a day, and twelve facts in the notebook under Rocks and
+  the Earth. Facts from Wikipedia on magnetite, lodestone, fluorite,
+  ulexite, tourmaline and pyroelectricity. Test:
+  `tests27700/mineralpowers.js` (outside the repo).
 * **An amethyst geode for your home (v1.403.1)** - after the famous caves
   board, an amethyst geode in Things (`geode`, for the floor): half of a
   round rock on a little wooden stand, which turns slowly round, once

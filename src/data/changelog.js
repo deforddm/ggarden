@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.403.1';
+  GG.VERSION = '1.404.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.404.0', title: 'Magnetite, fluorite, ulexite or tourmaline?',
+      lines: [
+        'A new table, the mineral powers board, stands west of the house, in the badlands.',
+        'Each day three cards come up, like TV rock, Blue John or the electric stone. Say which mineral it is about: magnetite, fluorite, ulexite or tourmaline.',
+        'On the board, the one you are looking for comes to life: little iron clips slide over to a black lodestone, a fluorite crystal glows blue under an ultraviolet lamp, a block of ulexite slides over a star and shows it on its top, and tiny scraps jump up to a tourmaline crystal warming in the sun.',
+        'After the three cards, there is a question a day about minerals with surprising powers, and twelve facts for your notebook, under Rocks and the Earth.'
+      ]
+    },
     {
       v: '1.403.1', title: 'An amethyst geode for your home',
       lines: [
