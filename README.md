@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Cutty Sark, Fram, Kon-Tiki or SS Great Britain? (v1.430)** - a famous
+  ships board, four famous ships, `src/game/famships.js` (`GG.FamShips`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `famships`, ids `xh-`), at the 357th table slot, on the rules of
+  all 14, west of the house at -4200,-440 in the badlands, about 4,220 px
+  away. Three cards for each of four: the Cutty Sark (back to Britain from
+  Australia in 73 days; in a dry dock at Greenwich, raised so visitors walk
+  under its hull; its name, from a poem by Robert Burns, a shirt far too
+  short), Fram (its name, meaning Forward; built wide and shallow so the ice
+  would push it up; Amundsen's expedition of 1910 to 1912, the first to
+  reach the South Pole), the Kon-Tiki (nine balsa logs tied with hemp; about
+  6,980 km across the Pacific from Peru in 101 days, in 1947; the film that
+  won an Academy Award in 1951) and the SS Great Britain (the first ship
+  with both an iron hull and a screw propeller; a steamship with six masts
+  too; the first iron steamship across the Atlantic, in 14 days in 1845).
+  The boats board already has the dhow, the junk, the outrigger and the
+  coracle, and the naturalists board names the Beagle, so those are left
+  out. The pictures share the four ships (`clipper`, `fram`, `raft`,
+  `greatBritain`), square sails, ice floes, a screw propeller and little
+  people (`squareSail`, `floe`, `propeller`, `person`). The board is four
+  little windows, and the card's one lights up in gold and comes to life:
+  the Cutty Sark sails across as its sails fill (`sailing`), the ice closes
+  in round Fram and lifts it (`lifting`), the Kon-Tiki drifts across
+  (`drifting`), and the SS Great Britain's screw propeller turns under the
+  water, with bubbles (`turning`). A question a day about famous ships, and
+  twelve facts in the notebook, under Rivers and oceans. From Wikipedia on
+  the Cutty Sark, Fram, the Kon-Tiki expedition and the SS Great Britain.
+  Test: `tests28760/famships.js` (outside the repo).
+
 * **A model Wright Flyer for your home (v1.429.1)** - after the famous
   aircraft board, a model of the Wright Flyer on a little wooden stand, in
   Things for 25 sparkles (`modelflyer` in `src/data/homedecor.js`): its two

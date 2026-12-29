@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.429.1';
+  GG.VERSION = '1.430.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.430.0', title: 'Cutty Sark, Fram, Kon-Tiki or SS Great Britain?',
+      lines: [
+        'A new table, the famous ships board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four famous ships: the Cutty Sark, Fram, the Kon-Tiki raft and the SS Great Britain. Say which ship each card is about.',
+        'On the board, the one you are looking for comes to life: the Cutty Sark’s sails fill as it races through the waves, the ice closes in round Fram and lifts it up, the Kon-Tiki drifts across the Pacific, and the SS Great Britain’s screw propeller turns under the water.',
+        'After the three cards, there is a question a day about famous ships, and twelve facts for your notebook, under Rivers and oceans.'
+      ]
+    },
     {
       v: '1.429.1', title: 'A model Wright Flyer for your home',
       lines: [
