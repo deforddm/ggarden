@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.410.0';
+  GG.VERSION = '1.410.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.410.1', title: 'A model junk for your home',
+      lines: [
+        'A model junk on a little wooden stand is new in Things, for 25 sparkles. Its two sails go up one panel at a time, stay up for a while, then drop back down onto the deck, over and over.',
+        'Strips of wood called battens run right across a junk’s sails and keep them from collapsing. To take in sail, the crew only have to let out the rope a little, and the sail drops down into the lines that hold it.',
+        'Junk sails are easy to handle and to look after, so some people sailing small boats across oceans still choose them today.'
+      ]
+    },
     {
       v: '1.410.0', title: 'Dhow, junk, outrigger or coracle?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: ties in a rope run out behind a ship while a little sand-glass empties, a car drives past a 30 sign, a speedometer’s needle climbs, and a plane flies so fast that the rings of its sound fall behind it.',
         'After the three cards, there is a question a day about speed units, and twelve facts for your notebook, under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.408.1', title: 'A thaumatrope for your home',
-      lines: [
-        'Decorate my home has a thaumatrope in Things, for 25 sparkles: a little disc on two strings, with a bare tree painted on one side and its leaves on the other.',
-        'As the strings twist and untwist, the disc twirls one way, slows down and twirls back. While it spins fast, the two pictures seem to blend into one: a tree in full leaf.',
-        'The first thaumatropes for sale came out in London in 1825. The name means something like wonder turner, from Greek words for wonder and turn.'
-      ]
-    },
-    {
-      v: '1.408.0', title: 'Spinning top, yo-yo, diabolo or gyroscope?',
-      lines: [
-        'A new table, the spinning things board, stands west of the house, in the badlands.',
-        'Each day three cards come up, like sleeping, a whistle or the Hubble Space Telescope. Say which spinning thing it is about: a spinning top, a yo-yo, a diabolo or a gyroscope.',
-        'On the board, the one you are looking for comes to life: a top spins on its tip, a yo-yo runs down its string, sleeps and climbs back, a diabolo is tossed up from its string and caught again, and a gyroscope spins on its stand while its axle turns slowly round.',
-        'After the three cards, there is a question a day about spinning things, and twelve facts for your notebook, under Forces and magnets.'
-      ]
     }
   ].concat([
+    '1.408.1 A thaumatrope for your home',
+    '1.408.0 Spinning top, yo-yo, diabolo or gyroscope?',
     '1.407.1 A music box for your home',
     '1.407.0 Sitar, didgeridoo, bagpipes or steelpan?',
     '1.406.1 A bamboo water fountain for your home',

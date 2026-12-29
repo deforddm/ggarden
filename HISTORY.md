@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.408 brought, as the game's What's new card said it at the time. From 1.408 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.409 brought, as the game's What's new card said it at the time. From 1.409 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.408.1: A thaumatrope for your home
+
+- Decorate my home has a thaumatrope in Things, for 25 sparkles: a little disc on two strings, with a bare tree painted on one side and its leaves on the other.
+- As the strings twist and untwist, the disc twirls one way, slows down and twirls back. While it spins fast, the two pictures seem to blend into one: a tree in full leaf.
+- The first thaumatropes for sale came out in London in 1825. The name means something like wonder turner, from Greek words for wonder and turn.
+
+## 1.408.0: Spinning top, yo-yo, diabolo or gyroscope?
+
+- A new table, the spinning things board, stands west of the house, in the badlands.
+- Each day three cards come up, like sleeping, a whistle or the Hubble Space Telescope. Say which spinning thing it is about: a spinning top, a yo-yo, a diabolo or a gyroscope.
+- On the board, the one you are looking for comes to life: a top spins on its tip, a yo-yo runs down its string, sleeps and climbs back, a diabolo is tossed up from its string and caught again, and a gyroscope spins on its stand while its axle turns slowly round.
+- After the three cards, there is a question a day about spinning things, and twelve facts for your notebook, under Forces and magnets.
 
 ## 1.407.1: A music box for your home
 

@@ -4921,6 +4921,21 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A model junk for your home (v1.410.1)** - after the world boats board,
+  a model junk in Things, for 25 sparkles, for the floor and marked new
+  (`modeljunk`, after the thaumatrope): a junk with a high stern on a
+  little wooden stand, with two masts (`ITEM.modeljunk`). Over and over,
+  its two sails are pulled up, their battens spreading out one panel at a
+  time, held up for a while, then let down again, dropping back into a
+  neat bundle on the deck (`GG.HomeArt.modelJunkAt(t)`,
+  `GG.HomeArt.modelJunkLive`, drawn live in the room by
+  `GG.House.drawEntry`). From Wikipedia on the junk rig (battens span the
+  full width of the sail and keep it from collapsing; reefing is very
+  easy, as all that is needed is to ease the halyard, and the sail drops
+  into its lazy jacks; the rig is easier to use and to look after for
+  blue-water cruisers). What's new keeps only the names of 1.408.0 and
+  1.408.1 (their lines are in `HISTORY.md`). Test:
+  `tests27960/modeljunk.js` (outside the repo).
 * **Dhow, junk, outrigger or coracle? (v1.410)** - a world boats board,
   four traditional boats from round the world, `src/game/worldboats.js`
   (`GG.WorldBoats`, on `GG.pickTable` with its usual answers and buttons,

@@ -343,7 +343,9 @@
       /* v1.407.1: after the world instruments board, a music box whose turning cylinder's pins pluck the teeth of a steel comb */
       { id: 'musicbox', name: 'Music box', price: 25, fw: 44, fd: 16, ht: 44, fresh: 1 },
       /* v1.408.1: after the spinning things board, a thaumatrope, a disc on two strings with a bare tree on one side and its leaves on the other, which blend into a tree in full leaf as it twirls */
-      { id: 'thaumatrope', name: 'Thaumatrope', price: 25, fw: 46, fd: 14, ht: 32, fresh: 1 }
+      { id: 'thaumatrope', name: 'Thaumatrope', price: 25, fw: 46, fd: 14, ht: 32, fresh: 1 },
+      /* v1.410.1: after the world boats board, a model junk on a stand, whose battened sails are pulled up one panel at a time, held up and let down again */
+      { id: 'modeljunk', name: 'Model junk', price: 25, fw: 52, fd: 16, ht: 58, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

@@ -5072,6 +5072,57 @@
     else { A.thaumatropeLeaves(c, 0, 0, r, 1); A.thaumatropeTree(c, 0, 0, r, W.blend * 0.85); }
     c.restore();
   };
+  /* v1.410.1: after the world boats board, a model junk for her cottage,
+     on a little wooden stand: over and over, its two sails are pulled up,
+     their battens spreading out one panel at a time, held up for a while,
+     then let down again, dropping back into a neat bundle on the deck
+     (Wikipedia, Junk rig: battens span the full width of the sail and keep
+     it from collapsing; reefing is very easy, as all that is needed is to
+     ease the halyard, and the sail drops down into its lazy jacks; one
+     writer, Paul Johnstone, thought the rig came from Austronesian peoples
+     in Indonesia, as woven mats stiffened with bamboo). The stand, the
+     hull and the masts are painted once (ITEM.modeljunk); the sails are
+     drawn live (A.modelJunkLive), as A.modelJunkAt says. */
+  var MJK = { period: 10, rise: 3, hold: 4.5, drop: 1.2, panels: 5,
+    masts: [{ x: -6, h: 40, w: 22 }, { x: 13, h: 30, w: 16 }],
+    wood: '#a8703f', woodD: '#7a4a26', hull: '#8a5a32', hullD: '#6a4022', sailA: '#c8703a', sailB: '#d8844c', batten: '#8a4222' };
+  A.MODELJUNK = MJK;
+  /* how far up its sails are at time t, from 0 (down on the deck) to 1 (all the way up) */
+  A.modelJunkAt = function (t) {
+    var S = MJK, tt = +t || 0; if (!isFinite(tt)) tt = 0;
+    var p = ((tt % S.period) + S.period) % S.period, e = function (v) { return v * v * (3 - 2 * v); };
+    if (p < S.rise) return { up: e(p / S.rise), phase: 'rise' };
+    p -= S.rise; if (p < S.hold) return { up: 1, phase: 'hold' };
+    p -= S.hold; if (p < S.drop) return { up: 1 - e(p / S.drop), phase: 'drop' };
+    return { up: 0, phase: 'down' };
+  };
+  ITEM.modeljunk = function (c, x, y) {
+    var S = MJK;
+    shadow(c, x, y, 24, 4);
+    /* the stand: a little plank with two cradles */
+    rect(c, S.woodD, x - 22, y - 5, 44, 5); rect(c, S.wood, x - 22, y - 5, 44, 3.4);
+    rect(c, S.woodD, x - 14, y - 10, 4, 6); rect(c, S.woodD, x + 10, y - 10, 4, 6);
+    /* the hull, high at the stern on the left */
+    c.fillStyle = S.hullD; c.beginPath(); c.moveTo(x - 24, y - 22); c.lineTo(x - 17, y - 16); c.lineTo(x + 20, y - 16); c.lineTo(x + 25, y - 20); c.lineTo(x + 18, y - 9); c.lineTo(x - 18, y - 9); c.closePath(); c.fill();
+    rect(c, S.hull, x - 17, y - 16, 37, 2.4);
+    /* the masts */
+    S.masts.forEach(function (M) { rect(c, S.hullD, x + M.x - 0.8, y - 16 - M.h, 1.6, M.h); });
+  };
+  A.modelJunkLive = function (c, x, y, t) {
+    var S = MJK, u = A.modelJunkAt(t).up, deck = y - 17;
+    S.masts.forEach(function (M) {
+      var mx = x + M.x, top = deck - 3 - (M.h - 5) * u, base = deck - 2, n = S.panels, ph = (base - top) / n, i;
+      for (i = 0; i < n; i++) {
+        var y0 = top + i * ph, fan = 0.9 + 0.1 * i / (n - 1), w = M.w * fan, x0 = mx - w * 0.32;
+        c.fillStyle = i % 2 ? S.sailA : S.sailB; c.fillRect(x0, y0, w, Math.max(0.6, ph));
+      }
+      /* the battens, from the top yard down to the bundle on the deck */
+      for (i = 0; i <= n; i++) {
+        var yb = top + i * ph, fb = 0.9 + 0.1 * Math.min(i, n - 1) / (n - 1), wb = M.w * fb;
+        rect(c, S.batten, mx - wb * 0.32, yb - 0.5, wb, 1);
+      }
+    });
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5161,6 +5212,7 @@
     if (id === 'bamboofount') A.bambooFountLive(c, x, y, t || 0);
     if (id === 'musicbox') A.musicBoxLive(c, x, y, t || 0);
     if (id === 'thaumatrope') A.thaumatropeLive(c, x, y, t || 0);
+    if (id === 'modeljunk') A.modelJunkLive(c, x, y, still ? MJK.rise + 1 : t || 0);   // in Things, with its sails up
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };
