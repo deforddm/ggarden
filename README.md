@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A plasma ball for your home (v1.435.1)** - after the static machines
+  board, a plasma ball for her cottage, in Things for 20 sparkles
+  (`plasmaball` in `src/data/homedecor.js`, with `glow`, so it glows at
+  night): a dark glass ball on a black stand, with a little ball in its
+  middle and seven tendrils of coloured light that wander slowly about
+  inside it (`GG.HomeArt.plasmaAngles`). When she comes close
+  (`GG.HomeArt.PLASMABALL.reach`), the tendril nearest her side reaches out
+  towards her, brighter and thinner, as one does to a fingertip on the
+  glass; still for less motion. The stand and the dark glass are painted
+  once (`ITEM.plasmaball`) and the light drawn live
+  (`GG.HomeArt.plasmaBallLive`, `src/render/homeart.js`), in her cottage
+  (`src/game/house.js`) and in Things. From Wikipedia on the plasma globe:
+  invented by Nikola Tesla, filled with noble gases such as neon round a
+  high-voltage electrode, and a fingertip on the glass makes one filament
+  brighter and thinner. What's new now keeps only the names of 1.433.0 and
+  1.433.1 (their words are in `HISTORY.md`). Test:
+  `tests28980/plasmaball.js` (outside the repo).
+
 * **Which static electricity machine? (v1.435)** - a static machines board,
   `src/game/staticmach.js` (`GG.StaticMach`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `staticmach`, ids

@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.433 brought, as the game's What's new card said it at the time. From 1.433 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.434 brought, as the game's What's new card said it at the time. From 1.434 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.433.1: A sticky note board for your home
+
+- In Things, for 20 sparkles, there is now a little cork board for your wall.
+- Each time you finish one of the things to do in the garden, a yellow sticky note comes and sticks on, up to twelve. Each morning the board is clear again, ready for a new day.
+- The glue on a real sticky note holds on only lightly, so it can be peeled off and stuck down again. The first ones were yellow by chance: the scrap paper in the lab next door was yellow.
+
+## 1.433.0: Bubble wrap, Post-it, Bakelite or Silly Putty?
+
+- A new table, the invented materials board, stands west of the house, in the savanna.
+- Each day three cards come up about four materials that people invented: bubble wrap, the Post-it note, Bakelite and Silly Putty. Say which one each card is about.
+- On the board, the one you are looking for comes to life: a fingertip pops bubble wrap’s little air pockets one by one, a yellow note sticks to a page, peels off and sticks again, a mould presses out a shiny Bakelite radio case, and a ball of Silly Putty bounces, then slowly spreads out flat.
+- After the three cards, there is a question a day about invented materials, and twelve facts for your notebook, under Materials.
 
 ## 1.432.1: A Mimosa for your home
 

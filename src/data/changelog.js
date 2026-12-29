@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.435.0';
+  GG.VERSION = '1.435.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.435.1', title: 'A plasma ball for your home',
+      lines: [
+        'In Things, for 20 sparkles, there is now a plasma ball for your cottage: a glass ball on a black stand, with tendrils of coloured light that wander slowly about inside it.',
+        'Walk up close, and one tendril reaches out to your side, brighter and thinner, just as one does to a fingertip on the glass. At night it glows.',
+        'Nikola Tesla invented the plasma lamp. The glass is filled with gases such as neon, round a little ball in the middle.'
+      ]
+    },
     {
       v: '1.435.0', title: 'Which static electricity machine?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for turns slowly round in the light, so you can see all its faces: four, eight, twelve or twenty of them.',
         'After the three cards, there is a question a day about the Platonic solids, and twelve facts for your notebook, under Shapes and measures.'
       ]
-    },
-    {
-      v: '1.433.1', title: 'A sticky note board for your home',
-      lines: [
-        'In Things, for 20 sparkles, there is now a little cork board for your wall.',
-        'Each time you finish one of the things to do in the garden, a yellow sticky note comes and sticks on, up to twelve. Each morning the board is clear again, ready for a new day.',
-        'The glue on a real sticky note holds on only lightly, so it can be peeled off and stuck down again. The first ones were yellow by chance: the scrap paper in the lab next door was yellow.'
-      ]
-    },
-    {
-      v: '1.433.0', title: 'Bubble wrap, Post-it, Bakelite or Silly Putty?',
-      lines: [
-        'A new table, the invented materials board, stands west of the house, in the savanna.',
-        'Each day three cards come up about four materials that people invented: bubble wrap, the Post-it note, Bakelite and Silly Putty. Say which one each card is about.',
-        'On the board, the one you are looking for comes to life: a fingertip pops bubble wrap’s little air pockets one by one, a yellow note sticks to a page, peels off and sticks again, a mould presses out a shiny Bakelite radio case, and a ball of Silly Putty bounces, then slowly spreads out flat.',
-        'After the three cards, there is a question a day about invented materials, and twelve facts for your notebook, under Materials.'
-      ]
     }
   ].concat([
+    '1.433.1 A sticky note board for your home',
+    '1.433.0 Bubble wrap, Post-it, Bakelite or Silly Putty?',
     '1.432.1 A Mimosa for your home',
     '1.432.0 Mimosa, prayer, telegraph or resurrection plant?',
     '1.431.1 A model Moon landing for your home',

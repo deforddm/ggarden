@@ -6281,6 +6281,79 @@
       A.solidShelfDraw(c, S.order[i], sx, sy, S.r, ang[i], 0.35);
     }
   };
+  /* v1.435.1: after the static machines board, a plasma ball for her
+     cottage: a glass ball on a black stand, with a little glowing ball in
+     its middle and tendrils of coloured light that wander slowly about
+     inside. When she comes close, one tendril reaches out to the side she
+     is on, brighter and thinner, as one does to a fingertip on the glass
+     (Wikipedia, Plasma globe: invented by Nikola Tesla; popular in the
+     1980s; filled with noble gases, usually neon, krypton and xenon, round
+     a high-voltage electrode in the middle; a fingertip on the glass makes
+     a single filament, from the inner ball to the fingertip, brighter and
+     thinner). For less motion its tendrils keep still. The stand and the
+     dark glass are painted once (ITEM.plasmaball); the light is drawn
+     live (A.plasmaBallLive). */
+  var PBA = { reach: 56, r: 15, cy: -29, n: 7, base: '#2a2a34', baseL: '#4a4a58', glass0: '#3a2a5e', glass1: '#160e2a',
+    fil: '#d890ff', filL: '#ffd8fa', glow: 'rgba(200,120,255,0.38)', core: '#fbf2ff' };
+  A.PLASMABALL = PBA;
+  /* the angle of each tendril at time t, in radians round the middle (0 to
+     the right, going clockwise on the screen); still keeps them still */
+  A.plasmaAngles = function (t, still) {
+    var u = +t || 0; if (!isFinite(u) || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) u = 0;
+    var out = [];
+    for (var i = 0; i < PBA.n; i++) out.push(i * Math.PI * 2 / PBA.n + 0.3 + 0.4 * Math.sin(u * 0.55 + i * 1.7) + 0.2 * Math.sin(u * 1.3 + i * 0.9));
+    return out;
+  };
+  ITEM.plasmaball = function (c, x, y) {
+    var P = PBA, cy = y + P.cy;
+    shadow(c, x, y, 15, 3.5);
+    /* the black stand, a little wider at the bottom */
+    c.fillStyle = P.base; pen(c, x - 13, y - 1); c.lineTo(x + 13, y - 1); c.lineTo(x + 9, y - 14); c.lineTo(x - 9, y - 14); shut(c);
+    c.fillStyle = P.baseL; c.fillRect(x - 9, y - 15, 18, 2); c.fillRect(x - 11, y - 6, 22, 1);
+    /* the dark glass ball */
+    var g = c.createRadialGradient(x - 4, cy - 4, 2, x, cy, P.r);
+    g.addColorStop(0, P.glass0); g.addColorStop(1, P.glass1);
+    c.fillStyle = g; circ(c, x, cy, P.r);
+    c.strokeStyle = 'rgba(200,190,230,0.55)'; c.lineWidth = 0.8; c.beginPath(); c.arc(x, cy, P.r, 0, Math.PI * 2); c.stroke();
+    /* the little ball in the middle, unlit */
+    c.fillStyle = '#8a8098'; circ(c, x, cy, 3.2);
+  };
+  /* one tendril from the middle out to the glass at angle a; k is how it
+     wiggles, bright whether it is the one reaching out to her */
+  function plasmaTendril(c, x, cy, a, k, t, bright) {
+    var P = PBA, ca = Math.cos(a), sa = Math.sin(a), pts = [];
+    for (var j = 0; j <= 8; j++) {
+      var d = 3 + (P.r - 4) * j / 8, w = (bright ? 0.5 : 1.6) * Math.sin(t * 6 + j * 1.9 + k * 2.3) * j / 8;
+      pts.push([x + ca * d - sa * w, cy + sa * d + ca * w]);
+    }
+    var line = function (col, wd) { c.strokeStyle = col; c.lineWidth = wd; c.beginPath(); pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke(); };
+    line(bright ? 'rgba(230,170,255,0.6)' : P.glow, bright ? 1.6 : 2.4);
+    line(bright ? '#ffffff' : P.filL, bright ? 0.7 : 0.9);
+    var e = pts[pts.length - 1];
+    c.fillStyle = bright ? 'rgba(255,240,255,0.95)' : 'rgba(255,170,240,0.8)'; circ(c, e[0], e[1], bright ? 1.6 : 1.1);
+  }
+  /* toward: the angle to her when she is close, or null */
+  A.plasmaBallLive = function (c, x, y, t, toward, still) {
+    var P = PBA, cy = y + P.cy, u = +t || 0, ang = A.plasmaAngles(u, still), i, near = -1;
+    if (!isFinite(u) || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) u = 0;
+    if (typeof toward === 'number' && isFinite(toward)) {
+      var best = 1e9;
+      for (i = 0; i < ang.length; i++) { var dd = Math.abs(Math.atan2(Math.sin(ang[i] - toward), Math.cos(ang[i] - toward))); if (dd < best) { best = dd; near = i; } }
+    }
+    c.save();
+    c.beginPath(); c.arc(x, cy, P.r - 0.4, 0, Math.PI * 2); c.clip();
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    for (i = 0; i < ang.length; i++) if (i !== near) plasmaTendril(c, x, cy, ang[i], i, u, false);
+    if (near >= 0) plasmaTendril(c, x, cy, toward, near, u, true);
+    /* the little ball in the middle, glowing */
+    var g = c.createRadialGradient(x, cy, 0.5, x, cy, 5);
+    g.addColorStop(0, P.core); g.addColorStop(0.5, P.fil); g.addColorStop(1, 'rgba(200,120,255,0)');
+    c.fillStyle = g; circ(c, x, cy, 5);
+    c.restore();
+    /* a shine on the glass */
+    c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 1.2; c.lineCap = 'round';
+    c.beginPath(); c.arc(x, cy, P.r - 2.5, Math.PI * 1.1, Math.PI * 1.4); c.stroke();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6385,6 +6458,7 @@
     if (id === 'mimosapot') A.mimosaPotLive(c, x, y, t || 0, 0);   // in Things, its leaves open
     if (id === 'noteboard' && !still) A.noteBoardLive(c, x, y, t || 0, 5);   // in Things, with a few notes on it
     if (id === 'solidshelf' && !still) A.solidShelfLive(c, x, y, 0, true);   // in Things, still
+    if (id === 'plasmaball' && !still) A.plasmaBallLive(c, x, y, t || 0, null);   // in Things, its tendrils of light
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

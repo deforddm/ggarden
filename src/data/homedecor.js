@@ -377,7 +377,9 @@
       /* v1.433.1: after the invented materials board, a little cork board for the wall, with a yellow sticky note on it for each thing she has done that day, up to twelve, clear again each morning (drawn live: GG.HomeArt.noteBoardLive) */
       { id: 'noteboard', name: 'Sticky note board', price: 20, wall: 1, fw: 64, ht: 46, fresh: 1 },
       /* v1.434.1: after the Platonic solids board, all five Platonic solids on a little wooden shelf for the wall, each turning slowly at its own pace (drawn live: GG.HomeArt.solidShelfLive) */
-      { id: 'solidshelf', name: 'Platonic solids shelf', price: 25, wall: 1, fw: 74, ht: 24, fresh: 1 }
+      { id: 'solidshelf', name: 'Platonic solids shelf', price: 25, wall: 1, fw: 74, ht: 24, fresh: 1 },
+      /* v1.435.1: after the static machines board, a plasma ball whose tendrils of light wander, and reach out towards her when she comes close (drawn live: GG.HomeArt.plasmaBallLive) */
+      { id: 'plasmaball', name: 'Plasma ball', price: 20, fw: 30, fd: 12, ht: 46, glow: 1, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
