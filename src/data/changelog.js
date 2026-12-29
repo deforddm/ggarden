@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.389.1';
+  GG.VERSION = '1.390.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.390.0', title: 'Orion, Plough, Cassiopeia or Southern Cross?',
+      lines: [
+        'A new table, the star patterns board, stands north-east of the house, out on the tundra.',
+        'Each day three cards come up, like three bright stars in a row, two stars that point to the North Star or a pattern on five countries’ flags. Say which of four star patterns it is about.',
+        'Then that one comes to life in one of four windows, from a belt pointing to Sirius to a W turning round. And there is a question about the stars, each day.'
+      ]
+    },
     {
       v: '1.389.1', title: 'A layered hill model for your home',
       lines: [

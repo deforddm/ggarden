@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Orion, Plough, Cassiopeia or Southern Cross? (v1.390)** - a star
+  patterns board, four of the easiest star patterns to know in the night
+  sky, `src/game/starpatterns.js` (`GG.StarPatterns`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen
+  `starpatterns`, ids `uu-`), at the 317th table slot, on the rules of
+  all 14, north-east of the house at 2600,-2120, out on the tundra, about
+  3,360 px away. Three cards for each of four: Orion (three bright stars in
+  a short row make its belt; follow the belt and you come to Sirius, the
+  brightest star in the night sky; below the belt, a fuzzy patch of
+  glowing gas where new stars are made), the Plough (two of its stars,
+  the Pointers, lead to the North Star; named after a farm tool in
+  Britain and called the Big Dipper in America; faint Alcor beside Mizar,
+  an old test of good eyesight), Cassiopeia (five bright stars make a W,
+  or an M the other way up; from Britain, Canada and the northern United
+  States it never sets; a rich part of the Milky Way runs through it) and
+  the Southern Cross (the smallest of all 88 constellations; its stars on
+  the flags of Australia, New Zealand, Brazil, Papua New Guinea and Samoa;
+  its long arm, followed about four and a half times its length, leads
+  close to the point in the sky above the South Pole). The board is four
+  little windows of night sky, and the card's one lights up in gold and
+  comes to life: a line grows from Orion's belt to Sirius
+  (`GG.StarPatterns.belt(t)`), the Plough's seven stars are joined up one
+  line at a time (`GG.StarPatterns.join(t)`), Cassiopeia's W turns round
+  (`GG.StarPatterns.turn(t)`) and a line grows from the cross towards the
+  pole (`GG.StarPatterns.point(t)`). Eight questions, one a day, and
+  fourteen facts in the notebook under Space. Facts from Wikipedia on the
+  IAU's 88 constellations, asterisms, the Big Dipper, Orion, Sirius,
+  Cassiopeia and Crux. Test: `tests27140/starpatterns.js` (outside the
+  repo).
+
 * **A layered hill model for your home (v1.389.1)** - after the hill
   shapes board, a model for the cottage, in Decorate my home under Things
   (`hillmodel`, 25 sparkles, for the floor, with a New label): five
