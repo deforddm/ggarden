@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.416.1';
+  GG.VERSION = '1.417.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.417.0', title: 'Reef knot, bowline, clove hitch or figure-eight?',
+      lines: [
+        'A new table, the knots board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four knots that sailors and climbers use: the reef knot, the bowline, the clove hitch and the figure-eight knot. Say which knot each card is about.',
+        'On the board, the one you are looking for comes to life: two loops of rope slide into each other and lock on a bundle of sticks, a rabbit comes up out of its hole, goes round the tree and back down the hole, a rope goes twice round a post, and a rope is pulled up until its knot stops it.',
+        'After the three cards, there is a question a day about knots, and twelve facts for your notebook, under Forces and magnets.'
+      ]
+    },
     {
       v: '1.416.1', title: 'A floral clock by the gate',
       lines: [

@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Reef knot, bowline, clove hitch or figure-eight? (v1.417)** - a knots
+  board, four knots sailors and climbers use, `src/game/knots.js`
+  (`GG.Knots`, on `GG.pickTable` with its usual answers and buttons, save
+  key, card and screen `knots`, ids `wj-`), at the 344th table slot, on
+  the rules of all 14, west of the house at -3920,520 in the badlands,
+  about 3,950 px away. Three cards for each of four: the reef knot (the
+  ancient Greeks called it the Hercules knot, and it is at least 4,000
+  years old; tied right over left, then left over right; with both ends
+  slipped, the knot for shoelaces), the bowline (sometimes called the king
+  of the knots; the rhyme of the rabbit that comes up its hole, goes round
+  the big tree and back down the hole; recommended in the USA for tying
+  down small planes), the clove hitch (two single hitches, one after the
+  other; good for tying the middle of a rope to a fence post; used by
+  Scouts to start and finish a lashing) and the figure-eight knot (its
+  name printed in a book on ships' ropes in London in 1808; a loop of it
+  is the knot climbers most often tie to their harness; much easier to
+  untie than an overhand knot, as it does not jam). The ropes are drawn
+  along smooth curves a little at a time, so a later part lies over an
+  earlier one where they cross (`spline`, `rope`), with the reef knot's
+  two locked loops, a figure-eight knot, a post, a pulley block, a rabbit,
+  a tree, a crown and a climber (`reefKnot`, `eightKnot`, `post`, `block`,
+  `rabbit`, `tree`, `crown`, `person`). The board is four little windows,
+  and the card's one lights up in gold and comes to life: two loops of
+  rope slide into each other and lock on top of a bundle of sticks
+  (`GG.Knots.locking(f)`), a rabbit comes up out of its hole, goes round
+  the tree and back down the hole, its rope behind it (`hopping`), a rope
+  goes twice round a post and crosses itself (`laying`), and a rope is
+  pulled up through a plank until its figure-eight knot stops it
+  (`pulled`). Eight questions, one a day, and twelve facts in the notebook
+  under Forces and magnets. Facts from Wikipedia on the reef knot, the
+  bowline, the clove hitch, the figure-eight knot and the Ashley Book of
+  Knots. Test: `tests28240/knots.js` (outside the repo).
 * **A floral clock by the gate (v1.416.1)** - after the naturalists board,
   a floral clock out through the garden gate, down on the grass to the
   right of the way out (`World.floralclock`, at the house +70,+206, set
