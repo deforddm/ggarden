@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Wright Flyer, Concorde, A380 or Solar Impulse? (v1.429)** - a famous
+  aircraft board, four famous aeroplanes, `src/game/aircraft.js`
+  (`GG.Aircraft`, on `GG.pickTable` with its usual answers and buttons, save
+  key, card and screen `aircraft`, ids `xg-`), at the 356th table slot, on
+  the rules of all 14, west of the house at -4120,-840 in the badlands,
+  about 4,200 px away. Three cards for each of four: the Wright Flyer (its
+  first flight, 12 seconds and 37 metres on 17 December 1903; its pilot
+  lying on the lower wing, steering with a hip cradle; bits of it taken to
+  the Moon on Apollo 11, and a scrap of its wing to Mars on Ingenuity),
+  Concorde (across the Atlantic in just under three and a half hours; its
+  nose lowered for take-off and landing; the whole plane growing up to 30 cm
+  longer as its skin warmed in fast flight), the Airbus A380 (the biggest
+  passenger airliner, allowed up to 853 people; parts flown to the factory
+  in the Beluga cargo plane; showers on board) and Solar Impulse 2 (right
+  round the world on the Sun's power alone; one seat, its two pilots taking
+  turns; almost five days and nights from Japan to Hawaii). The units of
+  speed board already says what supersonic means, so that is left out. The
+  pictures share the four aircraft (`flyer`, `concordeSide`, `concordeTop`,
+  `a380`, `solar`), the Beluga and the Ingenuity helicopter (`beluga`,
+  `ingenuity`), sand, sea, a runway and a night sky. The board is four
+  little windows, and the card's one lights up in gold and comes to life:
+  the Wright Flyer runs along its track and lifts up off the sand
+  (`liftoff`), Concorde lowers its nose to land and lifts it again
+  (`drooping`), the A380's windows light up, the lower deck first
+  (`filling`), and Solar Impulse flies on as the day turns to night and its
+  wingtip lights shine (`nightfall`). A question a day about famous
+  aircraft, and twelve facts in the notebook, under Forces and magnets. From
+  Wikipedia on the Wright Flyer, Concorde, the Airbus A380 and Solar
+  Impulse. Test: `tests28720/aircraft.js` (outside the repo).
+
 * **Geese over the garden (v1.428.1)** - after the water birds board, a V of
   seven Canada geese flying over the garden twice a day, by day and in dry
   weather (`GG.SkyGeese.at()`: from eight in the morning and from one in the

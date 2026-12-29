@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.428.1';
+  GG.VERSION = '1.429.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.429.0', title: 'Wright Flyer, Concorde, A380 or Solar Impulse?',
+      lines: [
+        'A new table, the famous aircraft board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four famous aeroplanes: the Wright Flyer, Concorde, the Airbus A380 and Solar Impulse 2. Say which aircraft each card is about.',
+        'On the board, the one you are looking for comes to life: the Wright Flyer lifts up off the sand, Concorde lowers its nose to land, the A380’s windows light up deck by deck, and Solar Impulse flies on through the day and the night.',
+        'After the three cards, there is a question a day about famous aircraft, and twelve facts for your notebook, under Forces and magnets.'
+      ]
+    },
     {
       v: '1.428.1', title: 'Geese over the garden',
       lines: [
