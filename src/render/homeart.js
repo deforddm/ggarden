@@ -4981,6 +4981,97 @@
       c.fillStyle = 'rgba(74,58,138,' + al.toFixed(2) + ')'; ell(c, nx, ny, 1.4, 1.05, -0.4); c.fillRect(nx + 0.9, ny - 4.6, 0.55, 4.6);
     }
   };
+  /* v1.408.1: after the spinning things board, a thaumatrope for her
+     cottage: a little card disc on two strings, strung between two wooden
+     posts, with a bare tree painted on one side and its leaves on the
+     other; the strings twist and untwist, so the disc twirls one way, slows,
+     stops and twirls back, and while it spins fast the two pictures seem to
+     blend into one, a tree in full leaf (Wikipedia, Thaumatrope: an optical
+     toy introduced in 1825, a small illustrated disk on strings; when the
+     strings are twirled quickly between the fingers, the pictures on either
+     side appear to blend into one image; one classic pair is a bare tree on
+     one side and its leaves on the other; the name means roughly wonder
+     turner, from Greek words for wonder and turn). The stand, the posts and
+     the strings are painted once (ITEM.thaumatrope); the disc and its
+     pictures are drawn live (A.thaumatropeLive), as A.thaumatropeAt says;
+     its top speed is set so that it comes to rest facing out each time. */
+  var THM = { period: 6, top: 4 * Math.PI * Math.PI, fast: 14, blur: 24, r: 9, cy: -19, post: 18,
+    wood: '#a8703f', woodD: '#7a4a26', woodL: '#c88a52', card: '#fbf3df', rim: '#d8a838', string: '#e8e2d2',
+    trunk: '#8a5a32', leaf: '#5aa84a', leafD: '#3f8a36' };
+  A.THAUMATROPE = THM;
+  /* how the disc stands at time t: its angle round the strings, how fast it
+     spins (turns a second, either way), how much of it faces out (0 to 1),
+     which side is out (1 the bare tree, -1 the leaves) and how far the two
+     pictures blend (0 to 1) */
+  A.thaumatropeAt = function (t) {
+    var S = THM, tt = +t || 0; if (!isFinite(tt)) tt = 0;
+    var ph = ((tt / S.period) % 1 + 1) % 1, w = S.top * Math.sin(ph * TAU),
+      ang = S.top * S.period / TAU * (1 - Math.cos(ph * TAU)), cs = Math.cos(ang);
+    var sp = Math.abs(w), blend = sp <= S.fast ? 0 : (sp >= S.blur ? 1 : (sp - S.fast) / (S.blur - S.fast));
+    return { ang: ang, spin: w, face: Math.abs(cs), side: cs >= 0 ? 1 : -1, blend: blend };
+  };
+  /* the bare tree, and the leaves for it, painted on a disc of radius r */
+  A.thaumatropeTree = function (c, x, y, r, al) {
+    if (al <= 0) return;
+    c.save(); c.globalAlpha *= al;
+    nib(c, THM.trunk, r * 0.16); c.lineCap = 'round';
+    sline(c, x, y + r * 0.72, x, y - r * 0.05);
+    nib(c, THM.trunk, r * 0.09);
+    sline(c, x, y + r * 0.05, x - r * 0.42, y - r * 0.38); sline(c, x, y + r * 0.05, x + r * 0.44, y - r * 0.34);
+    sline(c, x, y - r * 0.05, x - r * 0.1, y - r * 0.55); sline(c, x + r * 0.2, y - r * 0.15, x + r * 0.2, y - r * 0.5);
+    rect(c, '#9ac46a', x - r * 0.5, y + r * 0.7, r, r * 0.12);
+    c.restore();
+  };
+  A.thaumatropeLeaves = function (c, x, y, r, al) {
+    if (al <= 0) return;
+    c.save(); c.globalAlpha *= al;
+    c.fillStyle = THM.leafD; ell(c, x, y - r * 0.28, r * 0.62, r * 0.42);
+    c.fillStyle = THM.leaf;
+    circ(c, x - r * 0.32, y - r * 0.22, r * 0.3); circ(c, x + r * 0.32, y - r * 0.24, r * 0.3);
+    circ(c, x, y - r * 0.45, r * 0.32); circ(c, x - r * 0.05, y - r * 0.1, r * 0.26);
+    c.restore();
+  };
+  ITEM.thaumatrope = function (c, x, y) {
+    var S = THM, cy = y + S.cy;
+    shadow(c, x, y, 23, 4);
+    /* the wooden stand and its two posts */
+    rect(c, S.woodD, x - 22, y - 5, 44, 5); rect(c, S.wood, x - 22, y - 5, 44, 3.4); rect(c, S.woodL, x - 22, y - 5, 44, 1);
+    [-1, 1].forEach(function (k) {
+      var px = x + k * S.post;
+      rect(c, S.woodD, px - 1.6, cy - 6, 3.2, (y - 5) - (cy - 6)); rect(c, S.wood, px - 1.6, cy - 6, 2, (y - 5) - (cy - 6));
+      c.fillStyle = S.woodL; circ(c, px, cy - 6.5, 2.1);
+      /* the string, from the post across to the disc's edge */
+      nib(c, S.string, 0.8); sline(c, px - k * 1.2, cy, x + k * (S.r + 0.3), cy);
+    });
+  };
+  A.thaumatropeLive = function (c, x, y, t) {
+    var S = THM, W = A.thaumatropeAt(t), cy = y + S.cy, r = S.r;
+    /* little turns in the strings, running along them as they twist */
+    nib(c, 'rgba(150,130,100,0.7)', 0.7);
+    [-1, 1].forEach(function (k) {
+      for (var i = 0; i < 3; i++) {
+        var f = ((i / 3 + W.ang / 6) % 1 + 1) % 1, sx = x + k * (r + 1 + f * (S.post - r - 3));
+        sline(c, sx - 0.6, cy - 0.9, sx + 0.6, cy + 0.9);
+      }
+    });
+    if (W.blend >= 1) {
+      /* spinning fast: the whole disc, the two pictures as one */
+      c.fillStyle = S.rim; circ(c, x, cy, r + 0.6);
+      c.fillStyle = S.card; circ(c, x, cy, r - 0.4);
+      A.thaumatropeTree(c, x, cy, r, 0.85); A.thaumatropeLeaves(c, x, cy, r, 0.85);
+      c.fillStyle = 'rgba(255,255,255,0.25)'; ell(c, x, cy - r * 0.62, r * 0.7, r * 0.18);
+      return;
+    }
+    /* turning slowly: one side faces out, as wide as ever and as tall as
+       it is turned towards her; as it speeds up the other side shows through */
+    var h = Math.max(0.08, W.face);
+    c.save(); c.translate(x, cy); c.scale(1, h);
+    c.fillStyle = S.rim; circ(c, 0, 0, r + 0.6);
+    c.fillStyle = S.card; circ(c, 0, 0, r - 0.4);
+    if (W.side > 0) { A.thaumatropeTree(c, 0, 0, r, 1); A.thaumatropeLeaves(c, 0, 0, r, W.blend * 0.85); }
+    else { A.thaumatropeLeaves(c, 0, 0, r, 1); A.thaumatropeTree(c, 0, 0, r, W.blend * 0.85); }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -5069,6 +5160,7 @@
     if (id === 'magnettray') A.magnetTrayLive(c, x, y, t || 0);
     if (id === 'bamboofount') A.bambooFountLive(c, x, y, t || 0);
     if (id === 'musicbox') A.musicBoxLive(c, x, y, t || 0);
+    if (id === 'thaumatrope') A.thaumatropeLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
     if (id === 'glowstars' && !still && GG.Time) A.glowStarsGlow(c, x, y, GG.Time.minutes);
   };

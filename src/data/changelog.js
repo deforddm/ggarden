@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.408.0';
+  GG.VERSION = '1.408.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.408.1', title: 'A thaumatrope for your home',
+      lines: [
+        'Decorate my home has a thaumatrope in Things, for 25 sparkles: a little disc on two strings, with a bare tree painted on one side and its leaves on the other.',
+        'As the strings twist and untwist, the disc twirls one way, slows down and twirls back. While it spins fast, the two pictures seem to blend into one: a tree in full leaf.',
+        'The first thaumatropes for sale came out in London in 1825. The name means something like wonder turner, from Greek words for wonder and turn.'
+      ]
+    },
     {
       v: '1.408.0', title: 'Spinning top, yo-yo, diabolo or gyroscope?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a pick plucks a sitar’s string and the strings under it ring along, sound rolls steadily out of a didgeridoo, a bagpipe’s bag fills with air and its drones sound, and sticks strike a steelpan’s notes in turn.',
         'After the three cards, there is a question a day about instruments from around the world, and twelve facts for your notebook, under Light and sound.'
       ]
-    },
-    {
-      v: '1.406.1', title: 'A bamboo water fountain for your home',
-      lines: [
-        'Decorate my home has a bamboo water fountain in Things, for 25 sparkles. A trickle of water fills a bamboo tube until it tips, pours the water into a stone basin and swings back to strike a stone with a clack.',
-        'Fountains like this are used in Japanese gardens. The tube turns on a pivot that is not at its middle, so when it is empty its closed end rests down on the stone. As water fills its open end, that end grows heavier, until it tips.',
-        'A bamboo stem is hollow between its joints, so a piece cut next to a joint makes a tube that is closed at one end. Watch it fill, tip and clack again!'
-      ]
-    },
-    {
-      v: '1.406.0', title: 'Cork, rubber, paper or bamboo?',
-      lines: [
-        'A new table, the plant materials board, stands north-west of the house, in the badlands.',
-        'Each day three cards come up, like a shuttlecock, papyrus or 91 cm in a day. Say which material it is about: cork, rubber, paper or bamboo.',
-        'On the board, the one you are looking for comes to life: a cork drops into water and bobs up to float, a rubber rubs out a pencil line, a wire mesh lifts out of a tub of water with a new sheet of paper on it, and a bamboo shoot grows tall while the sun crosses the sky.',
-        'After the three cards, there is a question a day about useful materials that come from plants, and twelve facts for your notebook, under Materials.'
-      ]
     }
   ].concat([
+    '1.406.1 A bamboo water fountain for your home',
+    '1.406.0 Cork, rubber, paper or bamboo?',
     '1.405.1 Ice spikes in the bird bath',
     '1.405.0 Needle ice, hair ice, ice spike or frost flower?',
     '1.404.1 A magnetic field tray for your home',

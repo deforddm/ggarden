@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.406 brought, as the game's What's new card said it at the time. From 1.406 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.407 brought, as the game's What's new card said it at the time. From 1.407 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.406.1: A bamboo water fountain for your home
+
+- Decorate my home has a bamboo water fountain in Things, for 25 sparkles. A trickle of water fills a bamboo tube until it tips, pours the water into a stone basin and swings back to strike a stone with a clack.
+- Fountains like this are used in Japanese gardens. The tube turns on a pivot that is not at its middle, so when it is empty its closed end rests down on the stone. As water fills its open end, that end grows heavier, until it tips.
+- A bamboo stem is hollow between its joints, so a piece cut next to a joint makes a tube that is closed at one end. Watch it fill, tip and clack again!
+
+## 1.406.0: Cork, rubber, paper or bamboo?
+
+- A new table, the plant materials board, stands north-west of the house, in the badlands.
+- Each day three cards come up, like a shuttlecock, papyrus or 91 cm in a day. Say which material it is about: cork, rubber, paper or bamboo.
+- On the board, the one you are looking for comes to life: a cork drops into water and bobs up to float, a rubber rubs out a pencil line, a wire mesh lifts out of a tub of water with a new sheet of paper on it, and a bamboo shoot grows tall while the sun crosses the sky.
+- After the three cards, there is a question a day about useful materials that come from plants, and twelve facts for your notebook, under Materials.
 
 ## 1.405.1: Ice spikes in the bird bath
 

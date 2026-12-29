@@ -4921,6 +4921,27 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A thaumatrope for your home (v1.408.1)** - after the spinning things
+  board, a thaumatrope in Things (`thaumatrope`, for the floor): a little
+  card disc on two strings, strung between two wooden posts, with a bare
+  tree painted on one side and its leaves on the other. The strings twist
+  and untwist, so the disc twirls one way, slows, stops facing out and
+  twirls back, once every 6 seconds; while it spins fast the two pictures
+  blend into one, a tree in full leaf, and as it slows the other side
+  shows through less and less. The stand, the posts and the strings are
+  painted once (`ITEM.thaumatrope`); the disc, its pictures
+  (`GG.HomeArt.thaumatropeTree`, `GG.HomeArt.thaumatropeLeaves`) and the
+  little turns running along the strings are drawn live
+  (`GG.HomeArt.thaumatropeLive`), as `GG.HomeArt.thaumatropeAt(t)` says.
+  From Wikipedia on the thaumatrope (an optical toy introduced in 1825: a
+  small illustrated disc on strings, and when the strings are twirled
+  quickly between the fingers, the pictures on either side appear to blend
+  into one image; one classic pair is a bare tree on one side and its
+  leaves on the other; the first commercial version was published in
+  London in 1825; the name translates roughly as wonder turner, from Greek
+  words for wonder and turn). What's new keeps only the names of 1.406.0
+  and 1.406.1 (their lines are in `HISTORY.md`). Test:
+  `tests27880/thaumatrope.js` (outside the repo).
 * **Spinning top, yo-yo, diabolo or gyroscope? (v1.408)** - a spinning
   things board, four toys and tools that keep going by spinning,
   `src/game/spintoys.js` (`GG.SpinToys`, on `GG.pickTable` with its usual
