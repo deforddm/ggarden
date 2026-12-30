@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.438.1';
+  GG.VERSION = '1.439.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.439.0', title: 'Pingo, palsa, ice wedge or stone circle?',
+      lines: [
+        'A new table, the frozen ground board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four shapes that frost makes in cold places where the ground stays frozen: pingos, palsas, ice wedges and stone circles. Say which one each card is about.',
+        'On the board, the one you are looking for forms: ice grows under the ground and pushes up a hill, a mound of peat rises out of a bog, the frozen ground cracks and the crack fills with water that freezes, or freezing and thawing push the stones out into rings.',
+        'After the three cards, there is a question a day about frozen ground, and twelve facts for your notebook, under Landscapes.'
+      ]
+    },
     {
       v: '1.438.1', title: 'A little rock garden for your home',
       lines: [

@@ -4921,6 +4921,34 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Pingo, palsa, ice wedge or stone circle? (v1.439)** - a frozen ground
+  board, `src/game/frozenland.js` (`GG.FrozenLand`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `frozenland`, ids
+  `xc-`, the 366th spot, west of the house, in the badlands). Three cards
+  for each of four shapes that frost makes where the ground stays frozen:
+  pingos (hills of earth with a core of ice, 3 to 70 metres high; the word
+  is Inuvialuktun for a cone-shaped hill, first borrowed in 1938; Ibyuk, the
+  tallest in Canada, at least 1,000 years old and still growing about 2 cm a
+  year; 1,350 in the Tuktoyaktuk area), palsas (mounds of peat in a bog with
+  a core that stays frozen, up to 12 metres high; a Finnish word, from
+  Northern Sami; they start where thin snow lets the frost go deeper, and an
+  ice lens grows inside), ice wedges (cracks in the coldest weather, a few
+  centimetres wide, filled each spring by meltwater that freezes; some grow
+  as big as a swimming pool; together they make polygons) and stone circles
+  (fine soil in the middle and a ring of bigger stones round it, pushed up
+  and sorted by freezing and thawing, from a few centimetres to several
+  metres across; patterned ground is found in the Arctic and Antarctica and
+  seen on Mars). The pictures use pingos whole and cut in half (`pingo`,
+  `pingoCut`), mounds of peat in a bog (`palsa`, `bog`), wedges and cracks
+  in frozen ground (`wedge`, `crack`, `frozenGround`), ground split into
+  polygons (`polyNet`) and stone circles from above (`stoneNet`). The board
+  is four little windows, and the card's one lights up in gold and its shape
+  forms (`rising`, `mounding`, `cracking`, `sorting`). A question a day
+  about frozen ground, and twelve facts in the notebook, under Landscapes.
+  From Wikipedia on the pingo, the Pingo Canadian Landmark, the palsa, the
+  ice wedge and patterned ground. Test: `tests29120/frozenland.js` (outside
+  the repo).
+
 * **A little rock garden for your home (v1.438.1)** - after the rock marks
   board, a little rock garden for her cottage, in Things for 25 sparkles
   (`rockgarden` in `src/data/homedecor.js`): a low wooden tray of pale sand
