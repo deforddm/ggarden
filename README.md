@@ -4921,6 +4921,34 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Lenticular, cap cloud, hole punch or asperitas? (v1.440)** - an unusual
+  clouds board, `src/game/oddclouds.js` (`GG.OddClouds`, on `GG.pickTable`
+  with its usual answers and buttons, save key, card and screen `oddclouds`,
+  ids `xu-`, the 367th spot, west of the house, in the savanna). Three cards
+  for each of four unusual kinds of cloud: lenticular clouds (the Latin for
+  lentil-shaped, often like a lens or a saucer, and taken for flying
+  saucers; made where moist air flowing over mountains makes waves in the
+  air; they stay in one place, and glider pilots seek them out), cap clouds
+  (pileus, the Latin for cap, also called a scarf cloud: a small, flat cloud
+  on top of a growing cloud, lasting only a few minutes before the cloud
+  below rises into it, and sometimes shining with rainbow colours from tiny
+  drops), hole punch clouds (fallstreak holes: a big round or oval gap in a
+  thin layer of cloud, where drops colder than freezing suddenly freeze or
+  vanish, often started by a passing plane, with wispy streaks of ice below)
+  and asperitas (like a rough sea seen from below, its name meaning
+  roughness; put forward in 2009 by Gavin Pretor-Pinney of the Cloud
+  Appreciation Society and added to the International Cloud Atlas in 2017,
+  the first since 1951). The pictures use stacked lenses of cloud (`lens`),
+  mountains with the air flowing over them (`mountain`, `windLine`), heaped
+  clouds with caps (`cumulus`, `capCloud`), a thin dappled sheet with its
+  hole (`sheet`), a little plane (`plane`) and a rough underside
+  (`roughBase`). The board is four little windows, and the card's one lights
+  up in gold and its cloud forms (`lensing`, `capping`, `punching`,
+  `rolling`). A question a day about unusual clouds, and twelve facts in the
+  notebook, under Weather and ice. From Wikipedia on the lenticular cloud,
+  the pileus, the fallstreak hole and asperitas. Test:
+  `tests29160/oddclouds.js` (outside the repo).
+
 * **A northern lights lamp for your home (v1.439.1)** - after the frozen
   ground board, a northern lights lamp for her cottage, in Things for 25
   sparkles (`northlamp` in `src/data/homedecor.js`): a frosted dome with a

@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.439.1';
+  GG.VERSION = '1.440.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.440.0', title: 'Lenticular, cap cloud, hole punch or asperitas?',
+      lines: [
+        'A new table, the unusual clouds board, stands west of the house, in the savanna.',
+        'Each day three cards come up about four unusual kinds of cloud: lenticular clouds, cap clouds, hole punch clouds and asperitas. Say which one each card is about.',
+        'On the board, the one you are looking for forms: air flows over a hill and a smooth lens of cloud forms above it and stays put, a cap forms on top of a growing cloud, a plane crosses a thin sheet of cloud and a hole opens behind it, or the underside of a cloud rolls like a rough sea.',
+        'After the three cards, there is a question a day about unusual clouds, and twelve facts for your notebook, under Weather and ice.'
+      ]
+    },
     {
       v: '1.439.1', title: 'A northern lights lamp for your home',
       lines: [
