@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.435.1';
+  GG.VERSION = '1.436.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.436.0', title: 'Macaw, cockatoo, kea or budgerigar?',
+      lines: [
+        'A new table, the parrots board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four kinds of parrot: the macaw, the cockatoo, the kea and the budgerigar. Say which parrot each card is about.',
+        'On the board, the one you are looking for does something: the macaw flies in to its branch, the cockatoo raises its crest and bobs to a beat, the kea lifts a wing to show the orange beneath, or the budgerigar hops along its perch to ring a little bell.',
+        'After the three cards, there is a question a day about parrots, and twelve facts for your notebook, under Kinds of animal.'
+      ]
+    },
     {
       v: '1.435.1', title: 'A plasma ball for your home',
       lines: [

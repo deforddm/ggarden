@@ -4921,6 +4921,30 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Macaw, cockatoo, kea or budgerigar? (v1.436)** - a parrots board,
+  `src/game/parrots.js` (`GG.Parrots`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `parrots`, ids `xq-`, the
+  363rd spot, west of the house, in the badlands). Three cards for each of
+  four kinds of parrot: the macaw (a face pattern as unique as a
+  fingerprint; 19 kinds, the hyacinth, great green and green-winged the
+  biggest; a big beak and a long tail), the cockatoo (a crest raised when it
+  lands or is excited; Snowball, who moved in time to music in 2008; the
+  palm cockatoo, which drums on a branch with a stick), the kea (the clown
+  of the mountains, a group of which is a circus; it solves puzzles and uses
+  tools; Bird of the Year in 2017) and the budgerigar (a blue cere on males
+  and brown on females; Puck, who knew 1,728 words; green and yellow in the
+  wild, many colours as pets). The bird feet board has the parrot's toes,
+  and the garden's own budgie, cockatiel, macaw and grey parrot have facts
+  of their own, so those are left out. The parrots are drawn with the
+  garden's own parrot drawing (`GG.AnimalArt`, in each one's colours in
+  `ART`), with a cockatoo's crest that rises (`crest`) and a wing that lifts
+  (`wing`). The board is four little windows, and the card's one lights up
+  in gold and its parrot does something (`flying`, `cresting`, `hopping`,
+  `ringing`). A question a day about parrots, and twelve facts in the
+  notebook, under Kinds of animal. From Wikipedia on the macaw, the
+  cockatoo, the kea and the budgerigar. Test: `tests29000/parrots.js`
+  (outside the repo).
+
 * **A plasma ball for your home (v1.435.1)** - after the static machines
   board, a plasma ball for her cottage, in Things for 20 sparkles
   (`plasmaball` in `src/data/homedecor.js`, with `glow`, so it glows at
