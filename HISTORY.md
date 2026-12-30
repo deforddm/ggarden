@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.437 brought, as the game's What's new card said it at the time. From 1.437 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.438 brought, as the game's What's new card said it at the time. From 1.438 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.437.1: A fibre optic lamp for your home
+
+- In Things, for 20 sparkles, there is now a fibre optic lamp for your cottage: a fan of thin strands rising from a little base, branching out a bit like a nerve cell’s dendrites, with a dot of coloured light at the tip of each one.
+- Its colours drift slowly round the rainbow, and they shine brighter when you walk up close. It glows at night too.
+- Light goes in at the bottom of each strand and stays inside it, bouncing off its sides, until it shines out at the tip. Real optical fibres are made of glass or plastic, and some are about as thin as a hair.
+
+## 1.437.0: Dendrite, axon, myelin or synapse?
+
+- A new table, the nerve cells board, stands north-west of the house, in the taiga.
+- Each day three cards come up about four parts of a nerve cell, or neuron: its dendrites, its axon, the myelin wrapped round the axon, and the synapse where it meets the next cell. Say which part each card is about.
+- On the board, the one you are looking for does something: signals come in along the dendrites, a signal travels down the long axon, a signal jumps from gap to gap along the myelin, or little messengers cross the gap at a synapse and the next cell lights up.
+- After the three cards, there is a question a day about nerve cells, and twelve facts for your notebook, under Your body.
 
 ## 1.436.1: A budgerigar for your home
 

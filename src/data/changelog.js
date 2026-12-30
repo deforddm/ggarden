@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.439.0';
+  GG.VERSION = '1.439.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.439.1', title: 'A northern lights lamp for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a northern lights lamp for your cottage: a frosted dome on a little dark base.',
+        'Above it, soft curtains of green light, and a band of purple, ripple slowly. They glow brighter at night, and brighter still when you walk up close.',
+        'In the Arctic, the aurora is called the northern lights. It happens when tiny bits from the Sun bump into the air high up, and green is its most common colour.'
+      ]
+    },
     {
       v: '1.439.0', title: 'Pingo, palsa, ice wedge or stone circle?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for forms: water flows over sand and ripples grow, a puddle of mud dries out and cracks, sand slides down the steep side of a dune in slanting layers, or drops of rain fall on soft mud and leave little dents.',
         'After the three cards, there is a question a day about marks in rock, and twelve facts for your notebook, under Rocks and the Earth.'
       ]
-    },
-    {
-      v: '1.437.1', title: 'A fibre optic lamp for your home',
-      lines: [
-        'In Things, for 20 sparkles, there is now a fibre optic lamp for your cottage: a fan of thin strands rising from a little base, branching out a bit like a nerve cell’s dendrites, with a dot of coloured light at the tip of each one.',
-        'Its colours drift slowly round the rainbow, and they shine brighter when you walk up close. It glows at night too.',
-        'Light goes in at the bottom of each strand and stays inside it, bouncing off its sides, until it shines out at the tip. Real optical fibres are made of glass or plastic, and some are about as thin as a hair.'
-      ]
-    },
-    {
-      v: '1.437.0', title: 'Dendrite, axon, myelin or synapse?',
-      lines: [
-        'A new table, the nerve cells board, stands north-west of the house, in the taiga.',
-        'Each day three cards come up about four parts of a nerve cell, or neuron: its dendrites, its axon, the myelin wrapped round the axon, and the synapse where it meets the next cell. Say which part each card is about.',
-        'On the board, the one you are looking for does something: signals come in along the dendrites, a signal travels down the long axon, a signal jumps from gap to gap along the myelin, or little messengers cross the gap at a synapse and the next cell lights up.',
-        'After the three cards, there is a question a day about nerve cells, and twelve facts for your notebook, under Your body.'
-      ]
     }
   ].concat([
+    '1.437.1 A fibre optic lamp for your home',
+    '1.437.0 Dendrite, axon, myelin or synapse?',
     '1.436.1 A budgerigar for your home',
     '1.436.0 Macaw, cockatoo, kea or budgerigar?',
     '1.435.1 A plasma ball for your home',

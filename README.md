@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A northern lights lamp for your home (v1.439.1)** - after the frozen
+  ground board, a northern lights lamp for her cottage, in Things for 25
+  sparkles (`northlamp` in `src/data/homedecor.js`): a frosted dome with a
+  few faint stars on a little dark base, and above it three soft curtains of
+  light, two green and one purple, each brightest along its rippling lower
+  edge and fading upwards, rippling slowly (`GG.HomeArt.auroraWave`). They
+  glow brighter at night (`GG.Time.isDark`) and brighter still when she
+  comes close (`GG.HomeArt.NORTHLAMP.reach`), and the dome glows softly from
+  inside; for less motion they keep still. The dome and base are painted
+  once (`ITEM.northlamp`) and the curtains of light drawn live
+  (`GG.HomeArt.northLampLive`, `src/render/homeart.js`), in her cottage
+  (`src/game/house.js`) and in Things. From Wikipedia on the aurora: called
+  the northern lights in the Arctic, caused by charged particles from the
+  Sun colliding with atoms in the air, green its most common colour, and
+  nitrogen able to make blue or purple. What's new now keeps only the names
+  of 1.437.0 and 1.437.1 (their words are in `HISTORY.md`). Test:
+  `tests29140/northlamp.js` (outside the repo).
+
 * **Pingo, palsa, ice wedge or stone circle? (v1.439)** - a frozen ground
   board, `src/game/frozenland.js` (`GG.FrozenLand`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `frozenland`, ids

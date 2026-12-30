@@ -6548,6 +6548,62 @@
       c.beginPath(); c.moveTo(x + B.w - 0.8, y + (B.top + B.bot) / 2); c.lineTo(x + B.w + 4, y + B.top - 8); c.stroke();
     }
   };
+  /* v1.439.1: after the frozen ground board, a northern lights lamp for
+     her cottage: a frosted dome on a little dark base, with soft curtains
+     of green light, and a band of purple, rippling slowly above it. They
+     glow brighter at night, and brighter still when she walks up close
+     (Wikipedia, Aurora: a natural light display in the upper atmosphere,
+     caused by charged particles from the Sun colliding with atoms in the
+     air; in the Arctic it is called the northern lights; green is the most
+     common colour, and nitrogen can make blue or purple; it shows as
+     curtains, rays and spirals). For less motion the curtains keep still.
+     The dome and base are painted once (ITEM.northlamp); the curtains of
+     light are drawn live (A.northLampLive). */
+  var NLL = { reach: 60, w: 17, bands: [[-27, 9, '98,240,168'], [-36, 8, '74,216,192'], [-45, 6, '180,140,255']], speed: 0.9,
+    base: '#26304a', baseL: '#3a4666', dome: '#dfe8f6', domeD: '#b8c8e2' };
+  A.NORTHLAMP = NLL;
+  /* how far band k's lower edge sits above or below its line, at xx across
+     from the middle, at time t; still keeps it as it starts */
+  A.auroraWave = function (k, xx, t, still) {
+    var u = +t || 0; if (!isFinite(u) || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) u = 0;
+    return Math.sin(xx * 0.28 + k * 1.7 + u * NLL.speed * (1 + k * 0.2)) * 2.2 + Math.sin(xx * 0.11 - u * 0.6 + k) * 1.2;
+  };
+  ITEM.northlamp = function (c, x, y) {
+    var B = NLL;
+    shadow(c, x, y, 11, 3);
+    /* the base, then the frosted dome with a few faint stars on it */
+    c.fillStyle = B.base; pen(c, x - 9, y - 1); c.lineTo(x - 7.5, y - 6); c.lineTo(x + 7.5, y - 6); c.lineTo(x + 9, y - 1); shut(c);
+    c.fillStyle = B.baseL; ell(c, x, y - 1.2, 9, 2.2);
+    c.fillStyle = B.base; ell(c, x, y - 1.6, 8.6, 1.8);
+    c.fillStyle = B.domeD; c.beginPath(); c.ellipse(x, y - 6, 7.5, 9, 0, Math.PI, 0); c.fill();
+    c.fillStyle = B.dome; c.beginPath(); c.ellipse(x - 0.6, y - 6.3, 6.6, 8.2, 0, Math.PI, 0); c.fill();
+    c.fillStyle = '#9ab0d8'; [[-3, -10], [2, -12], [3.5, -8], [-1, -7.5], [0.5, -13.5]].forEach(function (q) { circ(c, x + q[0], y + q[1], 0.45); });
+    c.fillStyle = B.baseL; c.fillRect(x - 7.5, y - 6.6, 15, 1.4);
+  };
+  A.northLampLive = function (c, x, y, t, near, still, dark) {
+    var B = NLL, a0 = (dark ? 0.75 : 0.45) * (near ? 1.3 : 1);
+    for (var k = 0; k < B.bands.length; k++) {
+      var bd = B.bands[k], by = y + bd[0], H = bd[1], xx, top = [], bot = [];
+      for (xx = -B.w; xx <= B.w + 0.01; xx += 1) {
+        var taper = Math.sin(Math.PI * (xx + B.w) / (2 * B.w)), yb = by + A.auroraWave(k, xx, t, still);
+        bot.push([x + xx, yb]); top.push([x + xx, yb - H * taper]);
+      }
+      var g = c.createLinearGradient(0, by - H - 3, 0, by + 3);
+      g.addColorStop(0, 'rgba(' + bd[2] + ',0)'); g.addColorStop(0.75, 'rgba(' + bd[2] + ',' + (a0 * 0.7).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + bd[2] + ',' + Math.min(1, a0).toFixed(3) + ')');
+      c.fillStyle = g; c.beginPath();
+      top.forEach(function (p, i) { if (!i) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]); });
+      for (var i = bot.length - 1; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1]);
+      c.closePath(); c.fill();
+    }
+    /* a faint fan of light from the dome up to the curtains */
+    var gf = c.createLinearGradient(0, y - 15, 0, y - 30);
+    gf.addColorStop(0, 'rgba(160,250,210,' + (a0 * 0.3).toFixed(3) + ')'); gf.addColorStop(1, 'rgba(160,250,210,0)');
+    c.fillStyle = gf; pen(c, x - 4, y - 14); c.lineTo(x - 15, y - 30); c.lineTo(x + 15, y - 30); c.lineTo(x + 4, y - 14); shut(c);
+    /* the dome glows softly from inside */
+    var gd = c.createRadialGradient(x, y - 9, 0, x, y - 9, 9);
+    gd.addColorStop(0, 'rgba(160,250,210,' + (a0 * 0.5).toFixed(3) + ')'); gd.addColorStop(1, 'rgba(160,250,210,0)');
+    c.fillStyle = gd; circ(c, x, y - 9, 9);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6656,6 +6712,7 @@
     if (id === 'budgiestand' && !still) A.budgieStandLive(c, x, y, t || 0, null, true);   // in Things, its budgerigar sitting on its perch
     if (id === 'fibrelamp' && !still) A.fibreLampLive(c, x, y, t || 0, false, true);   // in Things, the lights at its tips
     if (id === 'rockgarden' && !still) A.rockGardenLive(c, x, y, t || 0, false, true);   // in Things, its rake resting at the side
+    if (id === 'northlamp' && !still) A.northLampLive(c, x, y, t || 0, false, true);   // in Things, its curtains of light, still
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

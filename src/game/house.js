@@ -910,6 +910,10 @@
         var Pr = GG.Player, rakeOn = !!(Pr && Math.hypot(Pr.x - e.x, Pr.y - e.y) < GG.HomeArt.ROCKGARDEN.reach);
         GG.HomeArt.rockGardenLive(c, e.x - cam.x, e.y - cam.y, t, rakeOn);
       }
+      if (e.id === 'northlamp') {   // v1.439.1: its curtains of light ripple above it, brighter at night and when she comes close
+        var Pn = GG.Player, nearN = !!(Pn && Math.hypot(Pn.x - e.x, Pn.y - e.y) < GG.HomeArt.NORTHLAMP.reach);
+        GG.HomeArt.northLampLive(c, e.x - cam.x, e.y - cam.y, t, nearN, false, !!(GG.Time && GG.Time.isDark && GG.Time.isDark()));
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;
