@@ -11,23 +11,15 @@
    browser may not have but atob, Uint8Array and TextDecoder. The style
    sheet, the fonts and the page's markup stay as they are, and so do the
    site and the files in dist/ (tests25080/packed.js unpacks it with zlib
-   and plays it against dist/artifact.html). */
+   and plays it against dist/artifact.html).
+   v1.450.1: the packing is packPage(page) now, which gives the packed
+   page (or null if it cannot find the page's script), so the build packs
+   the one-file page, dist/index.html, with it too; run on its own, this
+   file still packs a page as before (tests29580/packindex.js). */
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const ROOT = path.join(__dirname, '..');
-const args = process.argv.slice(2);
-const IN = args.length > 1 ? args[0] : path.join(ROOT, 'dist', 'artifact.html');
-const OUT = args.length > 1 ? args[1] : args[0];
-if (!OUT) { console.error('usage: node tests/pack.js [in] out'); process.exit(1); }
-
-const page = fs.readFileSync(IN, 'utf8');
-const open = '<script>\n', close = '\n</script>\n';
-const at = page.lastIndexOf(open), end = page.lastIndexOf(close);
-if (at < 0 || end <= at) { console.error('could not find the page\'s script'); process.exit(1); }
-const code = page.slice(at + open.length, end);
-const bytes = Buffer.from(code, 'utf8');
-const packed = zlib.deflateRawSync(bytes, { level: 9, memLevel: 9 }).toString('base64');
 
 /* the unpacking, short but plain: bits() reads n bits, low bit first;
    table() makes a lookup for a Huffman code from its lengths, so one look
@@ -71,8 +63,29 @@ s2.src=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));host.insert
 function fail(why){var p=document.createElement('p');p.style.cssText='font:18px sans-serif;padding:24px;text-align:center';
 p.textContent='Guin\\u2019s Garden could not unpack itself here ('+why+'). Please try opening it again.';(document.body||document.documentElement).appendChild(p);}
 })();`;
-if (/<\/script/i.test(loader)) { console.error('the loader may not hold </script'); process.exit(1); }
+if (/<\/script/i.test(loader)) throw new Error('the loader may not hold </script');
 
-const out = page.slice(0, at) + '<script type="text/plain" id="ggz" data-n="' + bytes.length + '">\n' + packed + '\n</script>\n<script>\n' + loader + '\n</script>\n' + page.slice(end + close.length);
-fs.writeFileSync(OUT, out);
-console.log('packed ' + Buffer.byteLength(page) + ' to ' + Buffer.byteLength(out) + ' bytes');
+/* the page with its last script packed: its text deflated and written in
+   base64, in a script the browser does not run, then the loader */
+function packPage(page) {
+  const open = '<script>\n', close = '\n</script>\n';
+  const at = page.lastIndexOf(open), end = page.lastIndexOf(close);
+  if (at < 0 || end <= at) return null;
+  const code = page.slice(at + open.length, end);
+  const bytes = Buffer.from(code, 'utf8');
+  const packed = zlib.deflateRawSync(bytes, { level: 9, memLevel: 9 }).toString('base64');
+  return page.slice(0, at) + '<script type="text/plain" id="ggz" data-n="' + bytes.length + '">\n' + packed + '\n</script>\n<script>\n' + loader + '\n</script>\n' + page.slice(end + close.length);
+}
+module.exports = { packPage: packPage };
+
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  const IN = args.length > 1 ? args[0] : path.join(ROOT, 'dist', 'artifact.html');
+  const OUT = args.length > 1 ? args[1] : args[0];
+  if (!OUT) { console.error('usage: node tests/pack.js [in] out'); process.exit(1); }
+  const page = fs.readFileSync(IN, 'utf8');
+  const out = packPage(page);
+  if (!out) { console.error('could not find the page\'s script'); process.exit(1); }
+  fs.writeFileSync(OUT, out);
+  console.log('packed ' + Buffer.byteLength(page) + ' to ' + Buffer.byteLength(out) + ' bytes');
+}

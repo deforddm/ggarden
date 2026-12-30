@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A smaller one-file garden (v1.450.1)** - the one-file page,
+  `dist/index.html`, now goes out packed, as the copy in Claude is:
+  `tests/pack.js` is a module now (`packPage(page)`, which gives the packed
+  page, or null if it cannot find the page's script), and `tests/build.js`
+  packs the standalone page with it before writing it, so its one big script
+  goes in deflated and written in base64, in a script the browser does not
+  run, followed by the little script that unpacks it and runs it in its
+  place before the page goes on. About 8.6 MB to about 3.7 MB, well inside
+  the 9 MB budget its two size checks keep, with room for many more tables;
+  `dist/artifact.html` and the site itself are not changed, and run on its
+  own `tests/pack.js` packs a page exactly as before. If the page cannot be
+  packed, it goes out as it is. What's new now keeps only the names of
+  1.448.0 and 1.448.1 (their words are in `HISTORY.md`). Test:
+  `tests29580/packindex.js` (outside the repo), which unpacks it with zlib
+  and boots it.
+
 * **Uyuni, Bonneville, Etosha or Lake Eyre? (v1.450)** - a salt flats board,
   `src/game/saltflats.js` (`GG.SaltFlats`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `saltflats`, ids `yf-`, the

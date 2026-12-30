@@ -185,7 +185,14 @@ ${js}
 </body>
 </html>
 `;
-fs.writeFileSync(path.join(ROOT, 'dist', 'index.html'), standalone);
+/* v1.450.1: the one-file page goes out packed, as the copy in Claude is
+   (tests/pack.js): its one big script deflated, in a script the browser
+   does not run, and a little script that unpacks it and runs it in its
+   place before the page goes on; under half the size, the same program.
+   If it cannot be packed, it goes out as it is. */
+let standaloneOut = standalone;
+try { const pk = require('./pack.js').packPage(standalone); if (pk) standaloneOut = pk; else console.warn('kept the one-file page unpacked'); } catch (e) { console.warn('kept the one-file page unpacked (' + e.message + ')'); }
+fs.writeFileSync(path.join(ROOT, 'dist', 'index.html'), standaloneOut);
 
 /* --- 2. artifact page (no doctype/head/body wrapper; fully self-contained) --- */
 const artifact = `<title>Guin's Garden</title>

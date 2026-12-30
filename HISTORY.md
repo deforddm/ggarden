@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.448 brought, as the game's What's new card said it at the time. From 1.448 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.449 brought, as the game's What's new card said it at the time. From 1.449 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.448.1: A crater tray for your home
+
+- In Things, for 25 sparkles, there is now a crater tray for your cottage: a little wooden tray of fine grey sand, like the dust on the Moon, with three glass marbles.
+- When you walk up close, the sand is smoothed flat, and then the marbles drop into it one by one. Each leaves a round crater with a raised rim, and streaks of sand thrown out all round it.
+- Real impact craters usually have a raised rim, and a floor lower than the land around them. Most of the rock thrown out lands close by, and the streaks it leaves are called rays.
+
+## 1.448.0: Meteor Crater, Vredefort, Lonar or Ries?
+
+- A new table, the craters board, stands north-east of the house, in the Spruce Taiga.
+- Each day three cards come up about four craters made when a rock from space struck the Earth: Meteor Crater, Vredefort, Lonar Lake and the Ries crater. Say which one each card is about.
+- On the board, the one you are looking for comes to life: a tiny astronaut walks down into Meteor Crater, a ring of hills rises where the Vredefort crater has worn away, Lonar Lake turns from green to pink, and the town inside the Ries crater twinkles with its tiny diamonds.
+- After the three cards, there is a question a day about craters, and twelve facts for your notebook, under Landscapes.
 
 ## 1.447.1: A haiku scroll for your home
 
