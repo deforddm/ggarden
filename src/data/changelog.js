@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.446.1';
+  GG.VERSION = '1.447.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.447.0', title: 'Haiku, limerick, sonnet or acrostic?',
+      lines: [
+        'A new table, the poems board, stands east of the house, in the Cherry Grove.',
+        'Each day three cards come up about four kinds of poem: the haiku, the limerick, the sonnet and the acrostic. Say which one each card is about.',
+        'On the board, the one you are looking for is written out line by line: a haiku’s three lines of 5, 7 and 5 sounds under a sprig of blossom, a limerick’s five lines with their rhymes going A, A, B, B, A, a sonnet’s fourteen lines with its turn at the ninth, and an acrostic whose first letters spell BUG.',
+        'After the three cards, there is a question a day about poems, and twelve facts for your notebook, under Light and sound.'
+      ]
+    },
     {
       v: '1.446.1', title: 'A solar lamp by the gate',
       lines: [

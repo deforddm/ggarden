@@ -4921,6 +4921,40 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Haiku, limerick, sonnet or acrostic? (v1.447)** - a poems board,
+  `src/game/poems.js` (`GG.Poems`, on `GG.pickTable` with its usual answers
+  and buttons, save key, card and screen `poems`, ids `yc-`, the 374th spot,
+  east of the house, in the Cherry Grove). Three cards for each of four
+  kinds of poem: the haiku (a short poem from Japan in three parts of 5, 7
+  and 5 sounds, in English often three lines of 5, 7 and 5 syllables; it
+  traditionally has a kigo, a word for the season, and often a kireji, a
+  cutting word; it began as the opening part of a renga, and Masaoka Shiki
+  gave it its name at the end of the 19th century; one of the best known is
+  the old pond, with a frog leaping in), the limerick (five lines, the
+  first, second and fifth rhyming and the shorter third and fourth sharing
+  another rhyme, AABBA; Edward Lear made it popular in A Book of Nonsense,
+  1846, and wrote 212; its name is generally taken from the city and county
+  of Limerick in Ireland, and may come from a party game that asked Will you
+  come up to Limerick?), the sonnet (traditionally fourteen lines, the ninth
+  often bringing a turn, the volta; from the Italian sonetto, little song;
+  it began in Sicily in the 13th century and Giacomo da Lentini is said to
+  have invented it; Shakespeare's 154 were first printed together in 1609,
+  almost all ending with a rhyming couplet) and the acrostic (the first
+  letters of the lines spell a word, a name or a phrase; from Greek words
+  for top and verse; in a double one the last letters spell one too, a
+  telestich; the closing poem of Through the Looking-Glass, 1871, spells
+  Alice Pleasance Liddell, after whom the book's Alice was named). The
+  pictures use a page of writing with its words drawn as little blocks
+  (`page`, `blocks`), a sprig of blossom (`blossom`), a leaping frog and a
+  splash (`frog`, `splash`), music notes (`note`), a book (`book`), a rowing
+  boat (`boat`), the sun (`sun`) and little houses (`house`). The board is
+  four little windows, and the card's one lights up in gold and is written
+  out line by line (`counting`, `rhyming`, `filling`, `spelling`). A
+  question a day about poems, and twelve facts in the notebook, under Light
+  and sound. From Wikipedia on the haiku, the limerick, the sonnet,
+  Shakespeare's sonnets, the acrostic, Through the Looking-Glass and the
+  glossary of poetry terms. Test: `tests29440/poems.js` (outside the repo).
+
 * **A solar lamp by the gate (v1.446.1)** - after the batteries board, a
   solar lamp on a little stake outside the fence, to the right of the gate,
   past the wind turbine (`World.solarlamp`, a solid prop drawn by
