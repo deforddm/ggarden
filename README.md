@@ -4921,6 +4921,21 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A delta tray for your home (v1.452.1)** - a new thing in Things,
+  `deltatray` (Delta tray, 25 sparkles): a long wooden tray of sand that
+  slopes down to a little pool at its far end, with a small metal tank of
+  water at its top end (painted once, `ITEM.deltatray`). When she walks up
+  close (`GG.HomeArt.DELTATRAY.reach`), the sand is smoothed, then a
+  stream runs down from the tank, and where it reaches the still pool a
+  fan of new sand, a little delta, grows out into it, splitting into one,
+  two, three and then four channels (`deltaTrayAt(u)`, drawn live by
+  `deltaTrayLive`, each tray keeping its own clock in `deltaTrayState`, and
+  `house.js` starting it when she comes close); the delta stays when she
+  walks away, and for less motion it stays as it is. Like a real delta,
+  made where a river meets slow or still water and drops what it carries
+  (Wikipedia, River delta). What's new now keeps only the names of 1.450.0
+  and 1.450.1. Test: `tests29660/deltatray.js` (outside the repo).
+
 * **Ganges, Nile, Mississippi or Okavango? (v1.452)** - a deltas board,
   `src/game/deltas.js` (`GG.Deltas`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `deltas`, ids `yh-`, the

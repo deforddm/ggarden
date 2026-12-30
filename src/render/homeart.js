@@ -7297,6 +7297,100 @@
       pbxBrush(c, x + Q[0] + Math.cos(an) * r, y + Q[1] + Math.sin(an) * r * 0.7, -0.7);
     } else pbxBrush(c, x - 12, y + B.top + 6.8, -0.12);
   };
+  /* v1.452.1: after the deltas board, a delta tray for her cottage: a
+     long wooden tray of sand that slopes gently down to a little pool at
+     its far end, with a small tank of water at its top end. When she
+     walks up close, the sand is smoothed, and then water runs down from
+     the tank in a little stream; where it reaches the still water of the
+     pool, it drops the sand it carries, and a little delta grows out into
+     the pool, splitting into channels as it grows; when she walks away,
+     the delta stays (Wikipedia, River delta: a landform, typically
+     triangular, created by the deposition of the sediments carried by the
+     waters of a river, where it enters slow-moving or standing water).
+     For less motion it stays as it is. The tray, its sand, its pool and
+     its tank are painted once (ITEM.deltatray); the stream and the delta
+     are drawn live (A.deltaTrayLive). */
+  var DLT = { reach: 60, w: 21, top: -15, bot: -5, smooth: 1, flow0: 1.2, flow: 1.2, grow0: 2.5, grow: 4, cycle: 9.6,
+    wood: '#a87a4a', woodD: '#7a5432', woodL: '#c8986a', sand: '#d8c08a', sandL: '#e8d4a4', fan: '#ecdcb0', pool: '#5a9ad8', poolL: '#8cc0ec',
+    stream: '#4a8ad0', tank: '#9aa4b0', tankD: '#6e7884', tankW: '#6aaee8', poolX: 9, tankX: -21, tankW2: 7, my: -10,
+    splits: [0.3, 0.6, 0.85] };
+  A.DELTATRAY = DLT;
+  A._deltaTrays = {};
+  /* each tray's own clock: when she came close to it (t0), or null */
+  A.deltaTrayState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._deltaTrays[k] || (A._deltaTrays[k] = { t0: null }); };
+  /* how things stand u seconds after she came close (u < 0: she is not
+     close): how clearly the last stream and delta show (0 to 1, as the
+     sand is smoothed), how far the stream has run (0 to 1), how far the
+     delta has grown (0 to 1) and how many channels it has split into
+     (1 to 4) */
+  A.deltaTrayAt = function (u, still) {
+    var B = DLT, out = { show: 1, flow: 1, grow: 1, channels: 4 };
+    var v = +u; if (!isFinite(v)) v = -1;
+    if (v < 0 || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return out;
+    var p = v % B.cycle;
+    if (p < B.smooth) { out.show = 1 - p / B.smooth; return out; }
+    out.show = 1;
+    out.flow = Math.max(0, Math.min(1, (p - B.flow0) / B.flow));
+    out.grow = Math.max(0, Math.min(1, (p - B.grow0) / B.grow));
+    out.channels = 1; for (var i = 0; i < B.splits.length; i++) if (out.grow >= B.splits[i]) out.channels++;
+    if (out.flow <= 0) { out.grow = 0; out.channels = 0; }
+    return out;
+  };
+  ITEM.deltatray = function (c, x, y) {
+    var B = DLT;
+    shadow(c, x, y, B.w + 3, 3);
+    c.fillStyle = B.woodD; c.fillRect(x - B.w - 1.5, y + B.bot, (B.w + 1.5) * 2, -B.bot);
+    c.fillStyle = B.wood; c.fillRect(x - B.w - 1.5, y + B.bot, (B.w + 1.5) * 2, -B.bot - 1.4);
+    c.fillStyle = B.woodL; c.fillRect(x - B.w - 1.5, y + B.top - 1.5, (B.w + 1.5) * 2, B.bot - B.top + 1.5);
+    /* the sand, a little paler at its top end, where it is higher */
+    var g = c.createLinearGradient(x - B.w, 0, x + B.poolX, 0);
+    g.addColorStop(0, B.sandL); g.addColorStop(1, B.sand);
+    c.fillStyle = g; c.fillRect(x - B.w, y + B.top, B.w * 2, B.bot - B.top);
+    /* the pool at the far end */
+    c.fillStyle = B.pool; c.fillRect(x + B.poolX, y + B.top, B.w - B.poolX, B.bot - B.top);
+    c.fillStyle = B.poolL; c.fillRect(x + B.poolX + 2, y + B.top + 2, B.w - B.poolX - 4, 0.8); c.fillRect(x + B.poolX + 4, y + B.bot - 3, B.w - B.poolX - 7, 0.7);
+    /* the little metal tank of water at the top end, with its lid, a
+       blue stripe and a spout */
+    var tx = x + B.tankX + 0.5, tw = B.tankW2;
+    c.fillStyle = B.tank; c.fillRect(tx, y + B.top - 8, tw, 12);
+    c.fillStyle = B.tankD; c.fillRect(tx - 0.5, y + B.top - 9.4, tw + 1, 1.8);
+    c.fillStyle = B.tankW; c.fillRect(tx, y + B.top - 4, tw, 1.6);
+    c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(tx + 1, y + B.top - 7.4, 0.8, 10.6);
+    c.fillStyle = B.tankD; c.fillRect(tx + tw, y + B.my - 1, 2, 1.4);
+  };
+  A.deltaTrayLive = function (c, x, y, t, u, still) {
+    var B = DLT, S = A.deltaTrayAt(u, still), sx = x + B.tankX + B.tankW2 + 2, ex = x + B.poolX, my = y + B.my;
+    if (S.show <= 0 || S.flow <= 0) return;
+    c.save(); c.beginPath(); c.rect(x - B.w, y + B.top, B.w * 2, B.bot - B.top); c.clip();
+    c.globalAlpha *= S.show;
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    /* the delta: a fan of new sand growing out into the pool */
+    if (S.grow > 0) {
+      var k = S.grow, L = 1 + 8.5 * k, hw = 1 + 3.6 * k;
+      c.fillStyle = B.fan;
+      c.beginPath(); c.moveTo(ex - 1, my - 0.8); c.quadraticCurveTo(ex + L * 0.45, my - hw * 1.15, ex + L * 0.9, my - hw * 0.75); c.quadraticCurveTo(ex + L * 1.15, my, ex + L * 0.9, my + hw * 0.75); c.quadraticCurveTo(ex + L * 0.45, my + hw * 1.15, ex - 1, my + 0.8); c.closePath(); c.fill();
+      /* its channels, splitting again and again as it grows, like the
+         branches of a tree */
+      var n = S.channels, px = ex + L * 0.35, f = function (a, b, cc, d) { c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo((a + cc) / 2, (b + d) / 2 + 0.2, cc, d); c.stroke(); };
+      c.strokeStyle = B.stream; c.lineWidth = 0.75;
+      if (n <= 1) f(ex, my, ex + L * 0.95, my);
+      else {
+        f(ex, my, px, my);
+        c.lineWidth = 0.6;
+        var ux = ex + L * 0.65, uy = my - hw * 0.35, lx = ux, ly = my + hw * 0.35;
+        if (n >= 3) { f(px, my, ux, uy); f(ux, uy, ex + L * 0.95, my - hw * 0.7); f(ux, uy, ex + L, my - hw * 0.15); }
+        else f(px, my, ex + L * 0.95, my - hw * 0.5);
+        if (n >= 4) { f(px, my, lx, ly); f(lx, ly, ex + L, my + hw * 0.15); f(lx, ly, ex + L * 0.95, my + hw * 0.7); }
+        else f(px, my, ex + L * 0.95, my + hw * 0.5);
+      }
+    }
+    /* the stream running down the sand from the tank */
+    var fx = sx + (ex - sx) * S.flow;
+    c.strokeStyle = B.stream; c.lineWidth = 1.1;
+    c.beginPath(); c.moveTo(sx, my); c.quadraticCurveTo((sx + fx) / 2, my + 1.2 * S.flow, fx, my); c.stroke();
+    if (S.flow < 1) { c.fillStyle = B.poolL; circ(c, fx, my, 0.8); }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -7414,6 +7508,7 @@
     if (id === 'haikuscroll' && !still) A.haikuScrollLive(c, x, y, t || 0, true);   // in Things, the season's painting, still
     if (id === 'cratertray' && !still) A.craterTrayLive(c, x, y, t || 0, -1, true);   // in Things, its three craters, each with its marble
     if (id === 'paintbox' && !still) A.paintBoxLive(c, x, y, t || 0, -1, true);   // in Things, its three washes, and its brush lying on the tin
+    if (id === 'deltatray' && !still) A.deltaTrayLive(c, x, y, t || 0, -1, true);   // in Things, its stream and its delta, grown
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

@@ -966,6 +966,11 @@
         if (!nearP) PB.t0 = null; else if (PB.t0 === null || t < PB.t0) PB.t0 = t;
         GG.HomeArt.paintBoxLive(c, e.x - cam.x, e.y - cam.y, t, nearP ? t - PB.t0 : -1, false);
       }
+      if (e.id === 'deltatray') {   // v1.452.1: when she comes close, its sand is smoothed and a stream runs from its tank and builds a little delta into its pool
+        var DT = GG.HomeArt.deltaTrayState(e.x, e.y), Pd = GG.Player, nearD = !!(Pd && Math.hypot(Pd.x - e.x, Pd.y - e.y) < GG.HomeArt.DELTATRAY.reach);
+        if (!nearD) DT.t0 = null; else if (DT.t0 === null || t < DT.t0) DT.t0 = t;
+        GG.HomeArt.deltaTrayLive(c, e.x - cam.x, e.y - cam.y, t, nearD ? t - DT.t0 : -1, false);
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

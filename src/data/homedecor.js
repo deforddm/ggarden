@@ -403,7 +403,9 @@
       /* v1.448.1: after the craters board, a crater tray of fine grey sand, where three glass marbles drop one by one when she comes close, each leaving a crater with a rim and rays (drawn live: GG.HomeArt.craterTrayLive) */
       { id: 'cratertray', name: 'Crater tray', price: 25, fw: 44, fd: 14, ht: 40, fresh: 1 },
       /* v1.449.1: after the paints board, a paint box of watercolours, whose brush paints three see-through washes onto the paper in its lid when she comes close, making new colours where they cross (drawn live: GG.HomeArt.paintBoxLive) */
-      { id: 'paintbox', name: 'Paint box', price: 25, fw: 40, fd: 14, ht: 44, fresh: 1 }
+      { id: 'paintbox', name: 'Paint box', price: 25, fw: 40, fd: 14, ht: 44, fresh: 1 },
+      /* v1.452.1: after the deltas board, a delta tray of sand sloping down to a pool, where a stream runs from its tank when she comes close and builds a little delta into the pool (drawn live: GG.HomeArt.deltaTrayLive) */
+      { id: 'deltatray', name: 'Delta tray', price: 25, fw: 48, fd: 14, ht: 30, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

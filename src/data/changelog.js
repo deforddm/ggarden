@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.452.0';
+  GG.VERSION = '1.452.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.452.1', title: 'A delta tray for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a delta tray for your cottage: a little wooden tray of sand that slopes down to a pool, with a tank of water at its top end.',
+        'When you walk up close, the sand is smoothed, and then water runs down from the tank in a little stream. Where it reaches the still water of the pool, it drops the sand it carries, and a little delta grows out into the pool, splitting into channels.',
+        'Real deltas are made the same way, where a river meets slow or still water and drops the sand and mud it has carried.'
+      ]
+    },
     {
       v: '1.452.0', title: 'Ganges, Nile, Mississippi or Okavango?',
       lines: [
@@ -58,24 +66,10 @@
         'On the board, the one you are looking for comes to life: a long, wide equals sign, like the very first, slides in to the size we write today, the letters et turn into a plus sign, tiles are laid in two rows of three, and six pebbles are shared out fairly, three each.',
         'After the three cards, there is a question a day about the signs in sums, and twelve facts for your notebook, under Numbers and data.'
       ]
-    },
-    {
-      v: '1.450.1', title: 'A smaller one-file garden',
-      lines: [
-        'The one-file copy of the garden, the single page that holds the whole game, is now packed small: under half its size, about 3.7 MB instead of 8.6 MB.',
-        'It unpacks itself in a moment as it opens, and plays just the same. The garden on the site is not changed.'
-      ]
-    },
-    {
-      v: '1.450.0', title: 'Uyuni, Bonneville, Etosha or Lake Eyre?',
-      lines: [
-        'A new table, the salt flats board, stands north of the house, in the Spruce Taiga.',
-        'Each day three cards come up about four salt flats, flat open lands covered with salt where water once stood: Salar de Uyuni, the Bonneville Salt Flats, Etosha Pan and Lake Eyre. Say which one each card is about.',
-        'On the board, the one you are looking for comes to life: still water on Uyuni turns it into a mirror of the sky, a racing car speeds across Bonneville, Etosha Pan fills with a shallow lake and flamingos come, and pelicans fly in to Lake Eyre.',
-        'After the three cards, there is a question a day about salt flats, and twelve facts for your notebook, under Landscapes.'
-      ]
     }
   ].concat([
+    '1.450.1 A smaller one-file garden',
+    '1.450.0 Uyuni, Bonneville, Etosha or Lake Eyre?',
     '1.449.1 A paint box for your home',
     '1.449.0 Fresco, oil, watercolour or acrylic?',
     '1.448.1 A crater tray for your home',

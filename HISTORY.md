@@ -1,6 +1,18 @@
 # Guin's Garden: the history
 
-What each version before 1.450 brought, as the game's What's new card said it at the time. From 1.450 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.451 brought, as the game's What's new card said it at the time. From 1.451 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.450.1: A smaller one-file garden
+
+- The one-file copy of the garden, the single page that holds the whole game, is now packed small: under half its size, about 3.7 MB instead of 8.6 MB.
+- It unpacks itself in a moment as it opens, and plays just the same. The garden on the site is not changed.
+
+## 1.450.0: Uyuni, Bonneville, Etosha or Lake Eyre?
+
+- A new table, the salt flats board, stands north of the house, in the Spruce Taiga.
+- Each day three cards come up about four salt flats, flat open lands covered with salt where water once stood: Salar de Uyuni, the Bonneville Salt Flats, Etosha Pan and Lake Eyre. Say which one each card is about.
+- On the board, the one you are looking for comes to life: still water on Uyuni turns it into a mirror of the sky, a racing car speeds across Bonneville, Etosha Pan fills with a shallow lake and flamingos come, and pelicans fly in to Lake Eyre.
+- After the three cards, there is a question a day about salt flats, and twelve facts for your notebook, under Landscapes.
 
 ## 1.449.1: A paint box for your home
 
