@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.448.0';
+  GG.VERSION = '1.448.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.448.1', title: 'A crater tray for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a crater tray for your cottage: a little wooden tray of fine grey sand, like the dust on the Moon, with three glass marbles.',
+        'When you walk up close, the sand is smoothed flat, and then the marbles drop into it one by one. Each leaves a round crater with a raised rim, and streaks of sand thrown out all round it.',
+        'Real impact craters usually have a raised rim, and a floor lower than the land around them. Most of the rock thrown out lands close by, and the streaks it leaves are called rays.'
+      ]
+    },
     {
       v: '1.448.0', title: 'Meteor Crater, Vredefort, Lonar or Ries?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for is written out line by line: a haiku’s three lines of 5, 7 and 5 sounds under a sprig of blossom, a limerick’s five lines with their rhymes going A, A, B, B, A, a sonnet’s fourteen lines with its turn at the ninth, and an acrostic whose first letters spell BUG.',
         'After the three cards, there is a question a day about poems, and twelve facts for your notebook, under Light and sound.'
       ]
-    },
-    {
-      v: '1.446.1', title: 'A solar lamp by the gate',
-      lines: [
-        'A solar lamp stands on a little stake outside the fence, to the right of the gate, past the wind turbine.',
-        'All day the little solar panel on its cap saves up energy from the sunshine in its battery, and when it gets dark it turns itself on and glows until morning.',
-        'The first time you come up to it, a note says how it works.'
-      ]
-    },
-    {
-      v: '1.446.0', title: 'Alkaline, button cell, lithium-ion or lead-acid?',
-      lines: [
-        'A new table, the batteries board, stands south-west of the house, in the swamp.',
-        'Each day three cards come up about four kinds of battery: the alkaline battery, the button cell, the lithium-ion battery and the lead-acid battery. Say which one each card is about.',
-        'On the board, the one you are looking for does what it is used for: an alkaline battery slides into a torch and the torch lights up, a button cell slips into a watch and its hand goes round, a phone on charge fills its lithium-ion battery up again, and a lead-acid battery starts a little car, whose headlight comes on as it drives off.',
-        'After the three cards, there is a question a day about batteries, and twelve facts for your notebook, under Electricity.'
-      ]
     }
   ].concat([
+    '1.446.1 A solar lamp by the gate',
+    '1.446.0 Alkaline, button cell, lithium-ion or lead-acid?',
     '1.445.1 An albatross at sea',
     '1.445.0 Albatross, frigatebird, gannet or shearwater?',
     '1.444.1 A rainstick for your home',

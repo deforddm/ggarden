@@ -956,6 +956,11 @@
         var Pk = GG.Player, nearK = !!(Pk && Math.hypot(Pk.x - e.x, Pk.y - e.y) < GG.HomeArt.RAINSTICK.reach);
         GG.HomeArt.rainstickLive(c, e.x - cam.x, e.y - cam.y, t, nearK, false);
       }
+      if (e.id === 'cratertray') {   // v1.448.1: when she comes close, its sand is smoothed and its marbles drop in one by one, each making a crater
+        var CT = GG.HomeArt.craterTrayState(e.x, e.y), Pm = GG.Player, nearM = !!(Pm && Math.hypot(Pm.x - e.x, Pm.y - e.y) < GG.HomeArt.CRATERTRAY.reach);
+        if (!nearM) CT.t0 = null; else if (CT.t0 === null || t < CT.t0) CT.t0 = t;
+        GG.HomeArt.craterTrayLive(c, e.x - cam.x, e.y - cam.y, t, nearM ? t - CT.t0 : -1, false);
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

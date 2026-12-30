@@ -399,7 +399,9 @@
       /* v1.444.1: after the weather wonders board, a rainstick on a little post that turns over when she comes close (drawn live: GG.HomeArt.rainstickLive) */
       { id: 'rainstick', name: 'Rainstick', price: 25, fw: 40, fd: 10, ht: 50, fresh: 1 },
       /* v1.447.1: after the poems board, a haiku scroll for the wall, with a little painting of the season it is now and three lines of poem; each garden day, the first time she walks up to it, a note shows the day's haiku (drawn live: GG.HomeArt.haikuScrollLive; the note: GG.House.haikuUpdate) */
-      { id: 'haikuscroll', name: 'Haiku scroll', price: 25, wall: 1, fw: 32, ht: 60, fresh: 1 }
+      { id: 'haikuscroll', name: 'Haiku scroll', price: 25, wall: 1, fw: 32, ht: 60, fresh: 1 },
+      /* v1.448.1: after the craters board, a crater tray of fine grey sand, where three glass marbles drop one by one when she comes close, each leaving a crater with a rim and rays (drawn live: GG.HomeArt.craterTrayLive) */
+      { id: 'cratertray', name: 'Crater tray', price: 25, fw: 44, fd: 14, ht: 40, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

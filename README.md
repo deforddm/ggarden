@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A crater tray for your home (v1.448.1)** - after the craters board, a
+  crater tray for her cottage, for 25 sparkles in Things (`cratertray` in
+  `src/data/homedecor.js`): a low wooden tray of fine grey sand, like the dust
+  on the Moon, with three glass marbles (the tray and smooth sand painted
+  once, `ITEM.cratertray`). When she walks up close
+  (`GG.HomeArt.craterTrayState`, the time she came close), the sand is
+  smoothed flat, and then the marbles drop into it one by one, each leaving a
+  round crater with a raised rim and rays of sand thrown out all round it, and
+  resting in its middle (`GG.HomeArt.craterTrayAt`, drawn live by
+  `GG.HomeArt.craterTrayLive`); when she walks away the three craters stay,
+  and for less motion it stays as it is. From Wikipedia on the impact crater
+  (impact craters typically have raised rims and floors lower than the land
+  around them; most of the material thrown out lands within a few crater
+  radii, and its radial streaks are called a ray system). What's new now keeps
+  only the names of 1.446.0 and 1.446.1 (their words are in `HISTORY.md`).
+  Test: `tests29500/cratertray.js` (outside the repo).
 * **Meteor Crater, Vredefort, Lonar or Ries? (v1.448)** - a craters board,
   `src/game/craters.js` (`GG.Craters`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `craters`, ids `yd-`, the

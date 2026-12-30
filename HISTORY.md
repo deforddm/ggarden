@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.446 brought, as the game's What's new card said it at the time. From 1.446 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.447 brought, as the game's What's new card said it at the time. From 1.447 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.446.1: A solar lamp by the gate
+
+- A solar lamp stands on a little stake outside the fence, to the right of the gate, past the wind turbine.
+- All day the little solar panel on its cap saves up energy from the sunshine in its battery, and when it gets dark it turns itself on and glows until morning.
+- The first time you come up to it, a note says how it works.
+
+## 1.446.0: Alkaline, button cell, lithium-ion or lead-acid?
+
+- A new table, the batteries board, stands south-west of the house, in the swamp.
+- Each day three cards come up about four kinds of battery: the alkaline battery, the button cell, the lithium-ion battery and the lead-acid battery. Say which one each card is about.
+- On the board, the one you are looking for does what it is used for: an alkaline battery slides into a torch and the torch lights up, a button cell slips into a watch and its hand goes round, a phone on charge fills its lithium-ion battery up again, and a lead-acid battery starts a little car, whose headlight comes on as it drives off.
+- After the three cards, there is a question a day about batteries, and twelve facts for your notebook, under Electricity.
 
 ## 1.445.1: An albatross at sea
 

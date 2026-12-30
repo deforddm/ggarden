@@ -7094,6 +7094,110 @@
     }
     c.restore();
   };
+  /* v1.448.1: after the craters board, a crater tray for her cottage: a
+     low wooden tray of fine grey sand, like the dust on the Moon, with
+     three glass marbles. When she walks up close, the sand is smoothed
+     flat, and then the marbles drop into it one by one, and each leaves a
+     round crater with a raised rim and streaks of sand thrown out all
+     round it, and rests in the middle of it; when she walks away, the
+     three craters stay (Wikipedia, Impact crater: impact craters
+     typically have raised rims and floors lower than the land around
+     them; most of the material thrown out lands within a few crater radii,
+     and the radial streaks it leaves are called a ray system). For less
+     motion it stays as it is. The tray and the smooth sand are painted
+     once (ITEM.cratertray); the craters and marbles are drawn live
+     (A.craterTrayLive). */
+  var CTR = { reach: 60, w: 19, top: -15, bot: -5, fall: 0.4, smooth: 1, drops: [1.2, 3.5, 5.8], cycle: 8.8, high: 26,
+    wood: '#a87a4a', woodD: '#7a5432', woodL: '#c8986a', sand: '#b8b4ac', ray: '#dcd8d0', rim: '#d4d0c8', bowl0: '#86827a', bowl1: '#aaa69e',
+    marble: '#4a8ad8', marbleD: '#2e62a8',
+    spots: [[-10, -10.5], [1, -8.8], [11, -11]] };
+  A.CRATERTRAY = CTR;
+  A._craterTrays = {};
+  /* each tray's own clock: when she came close to it (t0), or null */
+  A.craterTrayState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._craterTrays[k] || (A._craterTrays[k] = { t0: null }); };
+  /* how things stand u seconds after she came close (u < 0: she is not
+     close): for each marble, how far it has fallen (0 to 1, or -1 not yet
+     dropped), how big its crater is (0 to 1) and how clearly it shows (0
+     to 1, as the sand is smoothed) */
+  A.craterTrayAt = function (u, still) {
+    var B = CTR, i, out = [];
+    var v = +u; if (!isFinite(v)) v = -1;
+    if (v < 0 || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) {
+      for (i = 0; i < 3; i++) out.push({ fall: 1, size: 1, show: 1 });
+      return out;
+    }
+    var p = v % B.cycle;
+    for (i = 0; i < 3; i++) {
+      if (p < B.smooth) { out.push({ fall: 1, size: 1, show: 1 - p / B.smooth }); continue; }
+      var d = p - B.drops[i];
+      if (d < 0) out.push({ fall: -1, size: 0, show: 0 });
+      else if (d < B.fall) out.push({ fall: d / B.fall, size: 0, show: 0 });
+      else out.push({ fall: 1, size: Math.min(1, (d - B.fall) / 0.25), show: 1 });
+    }
+    return out;
+  };
+  ITEM.cratertray = function (c, x, y) {
+    var B = CTR;
+    shadow(c, x, y, B.w + 3, 3);
+    c.fillStyle = B.woodD; c.fillRect(x - B.w - 1.5, y + B.bot, (B.w + 1.5) * 2, -B.bot);
+    c.fillStyle = B.wood; c.fillRect(x - B.w - 1.5, y + B.bot, (B.w + 1.5) * 2, -B.bot - 1.4);
+    c.fillStyle = B.woodL; c.fillRect(x - B.w - 1.5, y + B.top - 1.5, (B.w + 1.5) * 2, B.bot - B.top + 1.5);
+    c.fillStyle = B.sand; c.fillRect(x - B.w, y + B.top, B.w * 2, B.bot - B.top);
+    c.fillStyle = 'rgba(255,255,255,0.12)'; c.fillRect(x - B.w, y + B.top, B.w * 2, 1.2);
+  };
+  function ctrMarble(c, x, y, r) {
+    c.fillStyle = CTR.marbleD; circ(c, x, y, r);
+    c.fillStyle = CTR.marble; circ(c, x - r * 0.12, y - r * 0.12, r * 0.82);
+    c.fillStyle = 'rgba(255,255,255,0.8)'; circ(c, x - r * 0.38, y - r * 0.4, r * 0.28);
+  }
+  A.craterTrayLive = function (c, x, y, t, u, still) {
+    var B = CTR, S = A.craterTrayAt(u, still), i;
+    c.save(); c.beginPath(); c.rect(x - B.w, y + B.top, B.w * 2, B.bot - B.top); c.clip();
+    for (i = 0; i < 3; i++) {
+      var s = S[i], cx = x + B.spots[i][0], cy = y + B.spots[i][1];
+      if (s.size <= 0 || s.show <= 0) continue;
+      var k = s.size, a = s.show;
+      c.save(); c.globalAlpha *= a;
+      /* sand thrown out all round: a pale blanket, and a few soft broad
+         streaks, the rays */
+      var bl = c.createRadialGradient(cx, cy, 2.5 * k, cx, cy, 7.5 * k);
+      bl.addColorStop(0, 'rgba(226,222,214,0.8)'); bl.addColorStop(1, 'rgba(226,222,214,0)');
+      c.save(); c.translate(cx, cy); c.scale(1, 0.45); c.translate(-cx, -cy);
+      c.fillStyle = bl; circ(c, cx, cy, 7.5 * k);
+      c.fillStyle = 'rgba(226,222,214,0.35)';
+      for (var r = 0; r < 4; r++) {
+        var ang = r / 4 * Math.PI * 2 + i * 0.9 + 0.4, L = (9 + (r % 2) * 2) * k, wd = 0.42;
+        c.beginPath(); c.moveTo(cx + Math.cos(ang - wd) * 3.6 * k, cy + Math.sin(ang - wd) * 3.6 * k);
+        c.lineTo(cx + Math.cos(ang) * L, cy + Math.sin(ang) * L);
+        c.lineTo(cx + Math.cos(ang + wd) * 3.6 * k, cy + Math.sin(ang + wd) * 3.6 * k); c.closePath(); c.fill();
+      }
+      c.restore();
+      /* the raised rim, and the bowl, its far side in shadow */
+      c.fillStyle = B.rim; ell(c, cx, cy, 4.6 * k, 2.1 * k);
+      var g = c.createLinearGradient(0, cy - 1.6 * k, 0, cy + 1.6 * k);
+      g.addColorStop(0, B.bowl0); g.addColorStop(1, B.bowl1);
+      c.fillStyle = g; ell(c, cx, cy + 0.15 * k, 3.5 * k, 1.4 * k);
+      c.restore();
+    }
+    c.restore();
+    /* the marbles: falling, then resting in their craters */
+    for (i = 0; i < 3; i++) {
+      var m = S[i], mx = x + B.spots[i][0], my = y + B.spots[i][1];
+      if (m.fall < 0) continue;
+      if (m.fall < 1) {
+        var h = B.high * (1 - m.fall * m.fall);
+        c.fillStyle = 'rgba(60,50,40,' + (0.1 + 0.2 * m.fall) + ')'; ell(c, mx, my + 0.4, 1.2 + m.fall * 0.6, 0.5);
+        ctrMarble(c, mx, my - 0.4 - h, 1.5);
+      } else if (m.show > 0) {
+        c.save(); c.globalAlpha *= m.show;
+        ctrMarble(c, mx - 1.1, my - 0.2, 1.25);
+        /* the near lip of the crater, in front of the marble's foot */
+        c.save(); c.beginPath(); c.rect(mx - 6, my + 0.55, 12, 3); c.clip();
+        c.fillStyle = B.rim; ell(c, mx, my + 0.15, 3.6, 1.45); c.fillStyle = B.bowl1; ell(c, mx, my + 0.05, 3.1, 1.05); c.restore();
+        c.restore();
+      }
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -7209,6 +7313,7 @@
     if (id === 'countrods' && !still) A.countRodsLive(c, x, y, t || 0, false, false);   // in Things, all its rods lying in place
     if (id === 'rainstick' && !still) A.rainstickLive(c, x, y, t || 0, false, false);   // in Things, the stick at rest on its post
     if (id === 'haikuscroll' && !still) A.haikuScrollLive(c, x, y, t || 0, true);   // in Things, the season's painting, still
+    if (id === 'cratertray' && !still) A.craterTrayLive(c, x, y, t || 0, -1, true);   // in Things, its three craters, each with its marble
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
