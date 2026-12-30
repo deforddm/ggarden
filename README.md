@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Geode, concretion, fulgurite or desert rose? (v1.442)** - a surprising
+  rocks board, `src/game/oddrocks.js` (`GG.OddRocks`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `oddrocks`, ids
+  `xx-`, the 369th spot, west of the house, in the taiga). Three cards for
+  each of four rocks that form in surprising ways: geodes (hollow, roundish
+  rocks lined with crystals, from the Ancient Greek for earth-like; they can
+  form in gas bubbles in lava, with quartz, amethyst or calcite inside; one
+  found in Spain, 8 metres long, was once the largest crystal cave known),
+  concretions (hard lumps formed as mineral cement binds grains of mud or
+  sand, from the Latin for to grow together; often round or egg-shaped and
+  taken for dinosaur eggs; the Moeraki Boulders in New Zealand are up to 3
+  metres across, with cracks filled with calcite), fulgurites (formed when
+  lightning strikes the ground and melts sand into glass, from the Latin
+  fulgur, lightning; often called fossilised lightning, with glassy tubes
+  that branch like roots, mostly between white and black; one of the
+  longest, in northern Florida, a little over 4.9 metres) and desert roses
+  (clusters of flat gypsum or baryte crystals fanning open like petals, with
+  sand grains inside; they form in dry, sandy places, such as a shallow
+  salty basin drying up; also called sand roses, and chosen as Oklahoma's
+  rock in 1968). The pictures use plain round rocks and geodes cut open
+  (`plainRock`, `geodeFace`), layers of mud (`layers`), shaded concretions
+  with calcite cracks (`ball`), lightning (`bolt`), branching glass tubes
+  (`tube`) and crystal rosettes (`rose`). The board is four little windows,
+  and the card's one lights up in gold and its rock forms (`opening`,
+  `growing`, `striking`, `blooming`). A question a day about surprising
+  rocks, and twelve facts in the notebook, under Rocks and the Earth. From
+  Wikipedia on the geode, the concretion, the fulgurite and the desert rose.
+  Test: `tests29240/oddrocks.js` (outside the repo).
+
 * **A two-switch lamp for your home (v1.441.1)** - after the logic gates
   board, a two-switch lamp for her cottage, in Things for 25 sparkles
   (`twolamp` in `src/data/homedecor.js`): a little wooden board standing on

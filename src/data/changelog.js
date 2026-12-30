@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.441.1';
+  GG.VERSION = '1.442.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.442.0', title: 'Geode, concretion, fulgurite or desert rose?',
+      lines: [
+        'A new table, the surprising rocks board, stands west of the house, in the taiga.',
+        'Each day three cards come up about four rocks that form in surprising ways: geodes, concretions, fulgurites and desert roses. Say which one each card is about.',
+        'On the board, the one you are looking for forms: a round rock splits open to show crystals inside, a round lump grows in layers of mud, lightning strikes sand and leaves a branching tube of glass below, or a salty pool dries up as crystal petals fan open.',
+        'After the three cards, there is a question a day about surprising rocks, and twelve facts for your notebook, under Rocks and the Earth.'
+      ]
+    },
     {
       v: '1.441.1', title: 'A two-switch lamp for your home',
       lines: [
