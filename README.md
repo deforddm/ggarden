@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Rings of Saturn, Jupiter, Uranus or Neptune? (v1.453)** - a rings board,
+  `src/game/planetrings.js` (`GG.PlanetRings`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `planetrings`, ids
+  `yi-`, the 380th spot, north of the house, in the tundra). The planets
+  board already says that all four giant planets have rings; this board
+  tells each one's story. Three cards for each: Saturn's (the biggest and
+  most complicated rings of any planet, reaching 80,000 km out; 99.9 per
+  cent water ice, the main rings mostly only about 10 m thick; Galileo's
+  ears in 1610, Huygens's disc in 1655), Jupiter's (first seen by Voyager 1
+  on 4 March 1979, the third set found; faint, and mostly dust knocked off
+  small moons such as Metis and Adrastea; a thick inner halo ring and a
+  bright, very thin main ring), Uranus's (found in 1977 by James Elliot,
+  Edward Dunham and Jessica Mink when a star blinked out five times before
+  passing behind the planet and five times after; 13 very dark rings, the
+  epsilon ring the brightest; the second set found, first pictured by
+  Voyager 2 in 1986) and Neptune's (five main rings named after astronomers
+  such as Galle, Lassell and Adams; five bright arcs in the Adams ring; a
+  ring first spotted in 1968, and made sure of by Voyager 2 in 1989). The
+  pictures use dark space with a few stars (`space`), planets lit from one
+  side (`planet`), rings drawn in two halves, the far half behind the planet
+  and the near half in front (`ring`, `ringed`), a probe (`probe`), lumps of
+  ring ice (`chunk`) and a twinkling star (`twinkle`). The board is four
+  little windows, and the card's one lights up in gold and comes to life
+  (`tilting`, `dusting`, `passing`, with `starHidden` telling when the star
+  is behind a ring or the planet, and `arcing`). A question a day about the
+  planets' rings, and twelve facts in the notebook, under Space. From
+  Wikipedia on the rings of Saturn, Jupiter, Uranus and Neptune. Test:
+  `tests29680/planetrings.js` (outside the repo).
+
 * **A delta tray for your home (v1.452.1)** - a new thing in Things,
   `deltatray` (Delta tray, 25 sparkles): a long wooden tray of sand that
   slopes down to a little pool at its far end, with a small metal tank of

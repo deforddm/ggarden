@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.452.1';
+  GG.VERSION = '1.453.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.453.0', title: 'Rings of Saturn, Jupiter, Uranus or Neptune?',
+      lines: [
+        'A new table, the rings board, stands north of the house, in the Tundra.',
+        'Each day three cards come up about the rings round the four giant planets: Saturn, Jupiter, Uranus and Neptune. Say whose rings each card is about.',
+        'On the board, the one you are looking for comes to life: Saturn’s icy rings tilt open, dust drifts off a little moon of Jupiter and makes a faint ring, a star blinks as it passes behind the thin rings of Uranus, and the bright arcs in Neptune’s outer ring light up one by one.',
+        'After the three cards, there is a question a day about the planets’ rings, and twelve facts for your notebook, under Space.'
+      ]
+    },
     {
       v: '1.452.1', title: 'A delta tray for your home',
       lines: [
