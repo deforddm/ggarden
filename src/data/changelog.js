@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.440.1';
+  GG.VERSION = '1.441.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.441.0', title: 'AND, OR, NOT or XOR?',
+      lines: [
+        'A new table, the logic gates board, stands west of the house, in the badlands.',
+        'Each day three cards come up about four kinds of logic gate: the AND gate, the OR gate, the NOT gate and the XOR gate. Say which one each card is about.',
+        'On the board, the one you are looking for works: its little switches flick on and off in turn, and its lamp lights up only when that gate gives a 1.',
+        'After the three cards, there is a question a day about logic gates, and twelve facts for your notebook, under Electricity.'
+      ]
+    },
     {
       v: '1.440.1', title: 'A rain cloud planter for your home',
       lines: [

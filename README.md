@@ -4921,6 +4921,31 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **AND, OR, NOT or XOR? (v1.441)** - a logic gates board,
+  `src/game/logicgates.js` (`GG.LogicGates`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `logicgates`, ids
+  `xw-`, the 368th spot, west of the house, in the badlands). Three cards
+  for each of four kinds of logic gate, which take inputs that are on or
+  off, 1 or 0, and give one output: the AND gate (on only when all its
+  inputs are on; the first modern electronic one made by Walther Bothe in
+  1924, who shared the 1954 Nobel Prize in physics; it works out the carry
+  in a half adder), the OR gate (on if any input is on; sometimes called the
+  inclusive OR gate, to tell it apart from XOR; the 4071 chip holds four of
+  them, each with two inputs), the NOT gate (one input, and its output the
+  opposite; more often called an inverter in electronics; the little circle
+  on its symbol is a bubble) and the XOR gate (on only when its two inputs
+  differ; short for exclusive or, one or the other but not both; it works
+  out the sum digit in a half adder). The pictures use little slide switches
+  (`toggle`), lamps that glow when on (`lamp`), whole circuits with gold
+  live wires (`circuit`), a NOT gate's own symbol (`notSymbol`) and 1 + 1 =
+  10 set out in columns (`binarySum`). The board is four little windows, and
+  the card's one lights up in gold and its switches flick through each way
+  they can be set while its lamp shows the gate's answer (`inputsAt`,
+  `gateOut`). A question a day about logic gates, and twelve facts in the
+  notebook, under Electricity. From Wikipedia on the logic gate, the AND, OR
+  and XOR gates and the adder. Test: `tests29200/logicgates.js` (outside the
+  repo).
+
 * **A rain cloud planter for your home (v1.440.1)** - after the unusual
   clouds board, a rain cloud planter for her cottage, in Things for 25
   sparkles (`raincloud` in `src/data/homedecor.js`): a little clay pot with
