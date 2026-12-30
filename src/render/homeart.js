@@ -6809,6 +6809,77 @@
     /* the glass in front catches a little light */
     c.fillStyle = 'rgba(255,255,255,0.28)'; c.fillRect(x - 8.5, y - 28, 1.6, 24);
   };
+  /* v1.443.1: after the keeping count board, a counting rods tray for her
+     cottage: a little wooden frame standing on two feet, its face a green
+     cloth, on which small bamboo rods lie as rod numerals, showing how many
+     bugs she has caught: the ones digit with its rods standing up, the tens
+     with its rods lying across, the hundreds standing up again, and so on,
+     each 6 to 9 with one rod across the others for five, and a space where
+     a digit is zero (Wikipedia, Counting rods: vertical rod numbers are
+     used for the units, hundreds and ten thousands, the perpendicular rod
+     represents five, and a space was used for no units). When she walks up
+     close, the rods are laid down one by one, from the left, then rest;
+     otherwise, and for less motion, they all lie still. The frame and cloth
+     are painted once (ITEM.countrods); the rods are drawn live
+     (A.countRodsLive). */
+  var CRT = { reach: 60, every: 6, lay: 3, w: 40, top: -30, h: 20, frame: '#9a7448', frameD: '#76552e', cloth: '#3e6656', clothL: '#4e7a68', rod: '#ecd486', rodD: '#a88a44' };
+  A.COUNTRODS = CRT;
+  /* how many bugs she has caught, from 0 to 99,999 */
+  A.countRodsNumber = function () {
+    var d = GG.Save && GG.Save.data, o = (d && d.caught) || {}, n = 0;
+    for (var k in o) if (o[k] && o[k].count > 0) n += o[k].count;
+    return Math.max(0, Math.min(99999, Math.floor(n)));
+  };
+  /* the rods that show n, left to right, each [x, y, standing up?, how
+     long], round the middle of the cloth, a cell of cw across for each
+     digit; nothing for zero itself */
+  A.countRodsLayout = function (n, cw) {
+    var s = String(Math.max(0, Math.floor(n || 0))), R = [], L = s.length, w = cw || 7;
+    if (s === '0') return R;
+    for (var i = 0; i < L; i++) {
+      var d = +s[i], p = L - 1 - i, up = p % 2 === 0, cx = (i - (L - 1) / 2) * w, k, m = d > 5 ? d - 5 : d, g = 1.7;
+      if (!d) continue;
+      if (up) {
+        if (d > 5) R.push([cx, -2.6, false, w * 0.8]);
+        for (k = 0; k < m; k++) R.push([cx + (k - (m - 1) / 2) * g, d > 5 ? 1.2 : 0, true, d > 5 ? 5 : 7]);
+      } else {
+        if (d > 5) R.push([cx, -3.6, true, 4]);
+        for (k = 0; k < m; k++) R.push([cx, (k - (m - 1) / 2) * g + (d > 5 ? 1.8 : 0), false, w * 0.8]);
+      }
+    }
+    return R;
+  };
+  /* how many of its rods are down at time t: all, unless she is close,
+     when they are laid one by one and then rest */
+  A.countRodsShown = function (count, t, active, still) {
+    if (!active || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return count;
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    var f = ((u % CRT.every) + CRT.every) % CRT.every / CRT.lay;
+    return Math.min(count, Math.floor(f * (count + 1)));
+  };
+  ITEM.countrods = function (c, x, y) {
+    var B = CRT, l = x - B.w / 2;
+    shadow(c, x, y, 16, 3);
+    /* two little feet, the frame and its green cloth */
+    rect(c, B.frameD, l + 2, y - 4, 5, 4); rect(c, B.frameD, l + B.w - 7, y - 4, 5, 4);
+    rect(c, B.frameD, l - 1, y + B.top - 1, B.w + 2, B.h + 6);
+    rect(c, B.frame, l, y + B.top, B.w, B.h + 4);
+    c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(l, y + B.top, B.w, 1.2);
+    rect(c, B.cloth, l + 2.5, y + B.top + 2.5, B.w - 5, B.h - 1);
+    c.fillStyle = B.clothL; c.fillRect(l + 2.5, y + B.top + 2.5, B.w - 5, 2);
+  };
+  A.countRodsLive = function (c, x, y, t, active, still, n) {
+    var B = CRT, num = n === undefined ? A.countRodsNumber() : n, L = String(num).length, cw = Math.min(7.5, (B.w - 8) / Math.max(1, L));
+    var R = A.countRodsLayout(num, cw), show = A.countRodsShown(R.length, t, active, still);
+    var cx = x, cy = y + B.top + 2.5 + (B.h - 1) / 2;
+    c.save(); c.lineCap = 'butt';
+    for (var i = 0; i < show; i++) {
+      var r = R[i], rx = cx + r[0], ry = cy + r[1], h = r[3] / 2;
+      nib(c, B.rodD, 1.3); if (r[2]) sline(c, rx, ry - h, rx, ry + h); else sline(c, rx - h, ry, rx + h, ry);
+      nib(c, B.rod, 0.8); if (r[2]) sline(c, rx, ry - h, rx, ry + h); else sline(c, rx - h, ry, rx + h, ry);
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6921,6 +6992,7 @@
     if (id === 'raincloud' && !still) A.rainCloudLive(c, x, y, t || 0, false, true);   // in Things, its cloud resting
     if (id === 'twolamp' && !still) A.twoLampLive(c, x, y, t || 0, false, true);   // in Things, both switches on and its bulb lit
     if (id === 'crystaljar') A.crystalJarLive(c, x, y, t || 0, still);   // in Things, its crystal fully grown
+    if (id === 'countrods' && !still) A.countRodsLive(c, x, y, t || 0, false, false);   // in Things, all its rods lying in place
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

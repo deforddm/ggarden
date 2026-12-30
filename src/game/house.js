@@ -926,6 +926,10 @@
         var Pj = GG.Player, nearJ = !!(Pj && Math.hypot(Pj.x - e.x, Pj.y - e.y) < GG.HomeArt.CRYSTALJAR.reach);
         GG.HomeArt.crystalJarLive(c, e.x - cam.x, e.y - cam.y, t, false, nearJ);
       }
+      if (e.id === 'countrods') {   // v1.443.1: its rods show how many bugs she has caught, laid down one by one when she comes close
+        var Pr = GG.Player, nearR = !!(Pr && Math.hypot(Pr.x - e.x, Pr.y - e.y) < GG.HomeArt.COUNTRODS.reach);
+        GG.HomeArt.countRodsLive(c, e.x - cam.x, e.y - cam.y, t, nearR);
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

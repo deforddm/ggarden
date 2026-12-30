@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.441 brought, as the game's What's new card said it at the time. From 1.441 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.442 brought, as the game's What's new card said it at the time. From 1.442 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.441.1: A two-switch lamp for your home
+
+- In Things, for 25 sparkles, there is now a two-switch lamp for your cottage: a little wooden board with two switches side by side and a round bulb on top.
+- Walk up close, and its switches flick on and off in turn, and the bulb lights up only when both switches are on.
+- It is wired like an AND gate, which turns its output on only when all of its inputs are on.
+
+## 1.441.0: AND, OR, NOT or XOR?
+
+- A new table, the logic gates board, stands west of the house, in the badlands.
+- Each day three cards come up about four kinds of logic gate: the AND gate, the OR gate, the NOT gate and the XOR gate. Say which one each card is about.
+- On the board, the one you are looking for works: its little switches flick on and off in turn, and its lamp lights up only when that gate gives a 1.
+- After the three cards, there is a question a day about logic gates, and twelve facts for your notebook, under Electricity.
 
 ## 1.440.1: A rain cloud planter for your home
 

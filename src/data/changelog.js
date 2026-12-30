@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.443.0';
+  GG.VERSION = '1.443.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.443.1', title: 'A counting rods tray for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a counting rods tray for your cottage: a little wooden frame with a green cloth, where small bamboo rods lie to show how many bugs you have caught.',
+        'The ones stand up, the tens lie across, the hundreds stand up again, and a rod laid across the others counts for five. When you walk up close, the rods are laid down one by one.',
+        'Counting rods were used in China for over two thousand years to work out sums. Where a digit was zero, a space was left.'
+      ]
+    },
     {
       v: '1.443.0', title: 'Tally, quipu, counting rods or clay tokens?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for forms: a round rock splits open to show crystals inside, a round lump grows in layers of mud, lightning strikes sand and leaves a branching tube of glass below, or a salty pool dries up as crystal petals fan open.',
         'After the three cards, there is a question a day about surprising rocks, and twelve facts for your notebook, under Rocks and the Earth.'
       ]
-    },
-    {
-      v: '1.441.1', title: 'A two-switch lamp for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a two-switch lamp for your cottage: a little wooden board with two switches side by side and a round bulb on top.',
-        'Walk up close, and its switches flick on and off in turn, and the bulb lights up only when both switches are on.',
-        'It is wired like an AND gate, which turns its output on only when all of its inputs are on.'
-      ]
-    },
-    {
-      v: '1.441.0', title: 'AND, OR, NOT or XOR?',
-      lines: [
-        'A new table, the logic gates board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four kinds of logic gate: the AND gate, the OR gate, the NOT gate and the XOR gate. Say which one each card is about.',
-        'On the board, the one you are looking for works: its little switches flick on and off in turn, and its lamp lights up only when that gate gives a 1.',
-        'After the three cards, there is a question a day about logic gates, and twelve facts for your notebook, under Electricity.'
-      ]
     }
   ].concat([
+    '1.441.1 A two-switch lamp for your home',
+    '1.441.0 AND, OR, NOT or XOR?',
     '1.440.1 A rain cloud planter for your home',
     '1.440.0 Lenticular, cap cloud, hole punch or asperitas?',
     '1.439.1 A northern lights lamp for your home',

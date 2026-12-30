@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A counting rods tray for your home (v1.443.1)** - after the keeping
+  count board, a counting rods tray for her cottage, in Things for 25
+  sparkles (`countrods` in `src/data/homedecor.js`): a little wooden frame
+  on two feet, its face a green cloth, on which small bamboo rods lie as rod
+  numerals showing how many bugs she has caught
+  (`GG.HomeArt.countRodsNumber`, up to 99,999). The ones digit has its rods
+  standing up, the tens lying across, the hundreds standing up again and so
+  on; a digit from 6 to 9 has one rod across the others for five, and a zero
+  digit is a space (`GG.HomeArt.countRodsLayout`). When she comes close
+  (`GG.HomeArt.COUNTRODS.reach`) the rods are laid down one by one from the
+  left, then rest (`GG.HomeArt.countRodsShown`); still for less motion. The
+  frame and cloth are painted once (`ITEM.countrods`) and the rods drawn
+  live (`GG.HomeArt.countRodsLive`, `src/render/homeart.js`), in her cottage
+  (`src/game/house.js`) and in Things. From Wikipedia on counting rods:
+  vertical rod numbers are used for the units, hundreds and ten thousands,
+  the perpendicular rod represents five, and a space was used for no units.
+  What's new now keeps only the names of 1.441.0 and 1.441.1 (their words
+  are in `HISTORY.md`). Test: `tests29300/countrods.js` (outside the repo).
+
 * **Tally, quipu, counting rods or clay tokens? (v1.443)** - a keeping count
   board, `src/game/keepcount.js` (`GG.KeepCount`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `keepcount`, ids
