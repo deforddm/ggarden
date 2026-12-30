@@ -4921,6 +4921,34 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Fresco, oil, watercolour or acrylic? (v1.449)** - a paints board,
+  `src/game/paintkinds.js` (`GG.PaintKinds`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `paintkinds`, ids
+  `ye-`, the 376th spot, north-east of the house, in the Spruce Taiga).
+  Three cards for each of four ways of painting: fresco (painted onto
+  freshly laid, wet lime plaster, which sets with the painting in it; from
+  the Italian for fresh; Michelangelo's Sistine Chapel ceiling, 1508 to
+  1512), oil paint (colours mixed with a drying oil such as linseed oil; it
+  dries by taking in oxygen, and is usually dry to the touch within two
+  weeks; the oldest known oil paintings were made in Afghanistan in the 600s
+  AD, and painters such as Jan van Eyck made it the usual paint in the Low
+  Countries in the 1400s), watercolour (colours held in water, see-through,
+  usually on special paper; J. M. W. Turner's most important new steps were
+  in it) and acrylic (fast-drying, its colours in a mix made by people;
+  mixed with water, but water-resistant once dry; first used in the 1940s).
+  The pictures use a plaster wall (`wall`) with a little picture painted
+  into it (`frescoPic`), a paintbrush (`brush`), an easel and canvas
+  (`easel`), thick strokes of oil paint (`strokes`), washes of watercolour
+  (`wash`, `blob`), tubes of paint (`tube`), raindrops (`drop`) and flax
+  flowers (`flax`). The board is four little windows, and the card's one
+  lights up in gold and comes to life (`brushing`, `dabbing`, `spreading`,
+  `shedding`). A question a day about paints, and twelve facts in the
+  notebook, under Materials. From Wikipedia on fresco, the Sistine Chapel
+  ceiling, oil painting, watercolour painting, J. M. W. Turner and acrylic
+  paint (the painters board has four painters and the colour mixing board
+  mixes paints, so this board keeps to the paints themselves). Test:
+  `tests29520/paintkinds.js` (outside the repo).
+
 * **A crater tray for your home (v1.448.1)** - after the craters board, a
   crater tray for her cottage, for 25 sparkles in Things (`cratertray` in
   `src/data/homedecor.js`): a low wooden tray of fine grey sand, like the dust
