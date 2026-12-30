@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.454.1';
+  GG.VERSION = '1.455.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.455.0', title: 'Origami, kirigami, quilling or marbling?',
+      lines: [
+        'A new table, the paper crafts board, stands north of the house, in the Tundra.',
+        'Each day three cards come up about four paper crafts: origami, where paper is only folded, kirigami, where it is folded and cut, quilling, where strips of it are rolled into coils, and marbling, where colours floating on water are taken up by a sheet of paper. Say which craft each card is about.',
+        'On the board, the one you are looking for comes to life: a square of paper is folded, step by step, into a crane, a card opens and a little paper house pops up, strips of paper roll into coils that make a flower, and drops of colour float on water, are swirled, and a sheet of paper takes them up.',
+        'After the three cards, there is a question a day about paper crafts, and twelve facts for your notebook, under Materials.'
+      ]
+    },
     {
       v: '1.454.1', title: 'A little letterpress for your home',
       lines: [

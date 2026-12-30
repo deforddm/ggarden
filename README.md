@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Origami, kirigami, quilling or marbling? (v1.455)** - a paper crafts
+  board, `src/game/papercraft.js` (`GG.PaperCraft`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `papercraft`, ids
+  `yk-`, the 382nd spot, north of the house, in the Tundra). No board had
+  any of the four crafts. Three cards for each: origami (ori, to fold, and
+  kami, paper, a flat square folded into a finished shape, folders today
+  mostly not cutting, gluing or marking it; the Japanese paper crane, the
+  best-known model; the Miura fold, used to open out big solar panels on
+  satellites), kirigami (kiri, cut, and kami, paper, folded and cut too;
+  designs that stand up away from the page, and Nahoko Kojima's paper
+  sculptures; Florence Temko's book of 1962), quilling (strips of paper
+  rolled, shaped and glued, for greeting cards and wedding invitations;
+  named after birds' feather quills, a slotted tool now quicker; a hobby for
+  young ladies in England, written of in a magazine of 1786, and now in art
+  galleries) and marbling (patterns like smooth marble, from colours
+  floating on water taken up by paper or cloth; suminagashi, floating ink,
+  from the 12th century; marbled book covers and end-papers in Europe, and
+  ebru in Turkey). The pictures use a calm room (`room`), a paper crane
+  (`crane`) and the steps of folding one (`folding`), a pop-up card whose
+  house and tree stand up only once it is open past its fold (`popup`),
+  coils of rolled strip with their spirals drawn in, the strip still to roll
+  lying flat, never hanging like a stick (`coil` and `flower`), wavy marbled
+  bands that never lie straight (`marbled`) and flat, uneven blots of
+  colour, never round balls (`blots`). The board is four little windows, and
+  the card's one lights up in gold and comes to life (`folds`, `popping`,
+  `coiling`, and `dropping`, `swirling` and `laying`). A question a day
+  about paper crafts, and twelve facts in the notebook, under Materials.
+  From Wikipedia on origami, kirigami, quilling and paper marbling. Test:
+  `tests29760/papercraft.js` (outside the repo).
+
 * **A little letterpress for your home (v1.454.1)** - a new thing in
   Things, `letterpress` (Little letterpress, 25 sparkles): a small black
   iron printing press with a round ink plate on top, a lever at its side and a
