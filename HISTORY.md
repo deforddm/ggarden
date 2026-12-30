@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.438 brought, as the game's What's new card said it at the time. From 1.438 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.439 brought, as the game's What's new card said it at the time. From 1.439 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.438.1: A little rock garden for your home
+
+- In Things, for 25 sparkles, there is now a little rock garden for your cottage: a wooden tray of pale sand with three rocks, a tuft of moss and a tiny rake.
+- The sand is raked into ripples that run across the tray and round each rock. Walk up close, and the rake glides across the sand, smoothing it and drawing the ripples fresh behind it.
+- In a Japanese dry garden, sand or gravel is raked to look like ripples in water, and the rocks can stand for mountains or islands.
+
+## 1.438.0: Ripples, mud cracks, cross-bedding or raindrops?
+
+- A new table, the rock marks board, stands west of the house, in the savanna.
+- Each day three cards come up about four kinds of shape that can be left in rock as mud and sand are laid down: ripple marks, mud cracks, cross-bedding and raindrop prints. Say which one each card is about.
+- On the board, the one you are looking for forms: water flows over sand and ripples grow, a puddle of mud dries out and cracks, sand slides down the steep side of a dune in slanting layers, or drops of rain fall on soft mud and leave little dents.
+- After the three cards, there is a question a day about marks in rock, and twelve facts for your notebook, under Rocks and the Earth.
 
 ## 1.437.1: A fibre optic lamp for your home
 

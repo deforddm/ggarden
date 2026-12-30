@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A rain cloud planter for your home (v1.440.1)** - after the unusual
+  clouds board, a rain cloud planter for her cottage, in Things for 25
+  sparkles (`raincloud` in `src/data/homedecor.js`): a little clay pot with
+  a leafy plant in it and, held above it on a thin curved stand, a small
+  white cloud. When she comes close (`GG.HomeArt.RAINCLOUD.reach`) the cloud
+  gives the plant a short shower of rain every few seconds, greying a little
+  while it rains (`GG.HomeArt.showerAt`), and the drops sparkle on the
+  leaves for a moment after (`GG.HomeArt.leafSparkle`); otherwise, and for
+  less motion, it keeps its rain. The pot, plant, stand and cloud are
+  painted once (`ITEM.raincloud`) and the rain and sparkle drawn live
+  (`GG.HomeArt.rainCloudLive`, `src/render/homeart.js`), in her cottage
+  (`src/game/house.js`) and in Things. From Wikipedia on rain: drops of
+  water that have condensed from water vapour in the air and fall by
+  gravity, cloud drops joining into bigger ones until they are heavy enough
+  to fall. What's new now keeps only the names of 1.438.0 and 1.438.1 (their
+  words are in `HISTORY.md`). Test: `tests29180/raincloud.js` (outside the
+  repo).
+
 * **Lenticular, cap cloud, hole punch or asperitas? (v1.440)** - an unusual
   clouds board, `src/game/oddclouds.js` (`GG.OddClouds`, on `GG.pickTable`
   with its usual answers and buttons, save key, card and screen `oddclouds`,

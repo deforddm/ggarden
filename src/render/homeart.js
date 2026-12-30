@@ -6604,6 +6604,82 @@
     gd.addColorStop(0, 'rgba(160,250,210,' + (a0 * 0.5).toFixed(3) + ')'); gd.addColorStop(1, 'rgba(160,250,210,0)');
     c.fillStyle = gd; circ(c, x, y - 9, 9);
   };
+  /* v1.440.1: after the unusual clouds board, a rain cloud planter for her
+     cottage: a little clay pot with a leafy plant in it, and above it, held
+     on a thin curved stand, a small white cloud. When she walks up close,
+     the cloud gives the plant a short shower of rain, and the drops sparkle
+     on its leaves for a moment after; then it rests, and showers again
+     (Wikipedia, Rain: rain is drops of water that have condensed from
+     water vapour in the air and fall by gravity; in a cloud, tiny drops
+     bump together and join into bigger ones, until they are heavy enough
+     to fall). For less motion the cloud keeps its rain. The pot, plant,
+     stand and cloud are painted once (ITEM.raincloud); the rain and the
+     sparkle on the leaves are drawn live (A.rainCloudLive). */
+  var RCP = { reach: 60, every: 5, rain: 2, drops: 9, cloudY: -46, cw: 12, plantY: -22, pot: '#c8744a', potD: '#a45a36', potL: '#de9068', soil: '#5a4030', leaf: '#5aa04a', leafD: '#3e7e34', stand: '#5a5a66', drop: '#6aaee8' };
+  A.RAINCLOUD = RCP;
+  /* how far through its shower the cloud is, from 0 to 1, or -1 while it
+     rests */
+  A.showerAt = function (t, active, still) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    if (!active || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return -1;
+    var p = ((u % RCP.every) + RCP.every) % RCP.every;
+    return p < RCP.rain ? p / RCP.rain : -1;
+  };
+  /* how bright the sparkle on the leaves is just after a shower, 0 to 1 */
+  A.leafSparkle = function (t, active, still) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    if (!active || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return 0;
+    var p = ((u % RCP.every) + RCP.every) % RCP.every - RCP.rain;
+    return p >= 0 && p < 1.5 ? 1 - p / 1.5 : 0;
+  };
+  function rcpLeaves(c, x, y) {
+    var B = RCP, L = [[-0.9, 9], [-0.45, 11], [0, 12], [0.45, 11], [0.9, 9]];
+    L.forEach(function (q, i) {
+      var a = q[0] - Math.PI / 2, ex = x + Math.cos(a) * q[1], ey = y - 13 + Math.sin(a) * q[1];
+      c.strokeStyle = B.leafD; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x, y - 13); c.lineTo(ex, ey); c.stroke();
+      c.fillStyle = i % 2 ? B.leafD : B.leaf; ell(c, (x + ex) / 2 + Math.cos(a) * 1.5, (y - 13 + ey) / 2 + Math.sin(a) * 1.5, q[1] * 0.42, 1.9, a);
+    });
+  }
+  function rcpCloud(c, x, y) {
+    var B = RCP, cy = y + B.cloudY;
+    c.fillStyle = '#d6dee8'; [[-7, 2, 5], [0, 2.5, 6], [7, 2, 5]].forEach(function (p) { ell(c, x + p[0], cy + p[1], p[2], p[2] * 0.8); });
+    c.fillStyle = '#ffffff'; [[-7, 0, 4.6], [-1.5, -3, 5.6], [5, -1, 5], [9, 1, 3.6]].forEach(function (p) { ell(c, x + p[0], cy + p[1], p[2], p[2] * 0.85); });
+  }
+  ITEM.raincloud = function (c, x, y) {
+    var B = RCP;
+    shadow(c, x, y, 10, 3);
+    /* the stand: a thin rod from the back of the pot, curving over to hold the cloud */
+    c.strokeStyle = B.stand; c.lineWidth = 1.1; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x + 6.5, y - 10); c.lineTo(x + 6.5, y - 40); c.quadraticCurveTo(x + 6.5, y - 50, x + 1, y + B.cloudY - 2); c.stroke();
+    /* the pot and its soil */
+    c.fillStyle = B.potD; pen(c, x - 7.5, y - 13); c.lineTo(x - 5.5, y); c.lineTo(x + 5.5, y); c.lineTo(x + 7.5, y - 13); shut(c);
+    c.fillStyle = B.pot; pen(c, x - 7.5, y - 13); c.lineTo(x - 5.5, y); c.lineTo(x + 2, y); c.lineTo(x + 2.8, y - 13); shut(c);
+    c.fillStyle = B.potL; c.fillRect(x - 8.5, y - 15, 17, 3);
+    c.fillStyle = B.soil; ell(c, x, y - 14.6, 7.4, 1.2);
+    rcpLeaves(c, x, y);
+    rcpCloud(c, x, y);
+  };
+  A.rainCloudLive = function (c, x, y, t, active, still) {
+    var B = RCP, p = A.showerAt(t, active, still), s = A.leafSparkle(t, active, still), i;
+    if (p >= 0) {
+      /* a shower of short streaks of rain from the cloud down to the leaves */
+      var top = y + B.cloudY + 5, bot = y + B.plantY + 2;
+      c.strokeStyle = B.drop; c.lineWidth = 0.8; c.lineCap = 'round';
+      for (i = 0; i < B.drops; i++) {
+        var f = ((p * 3 + (0.5 + i * 0.5698403) % 1) % 1), dx = x - B.cw + 3 + ((0.5 + i * 0.7548777) % 1) * (B.cw * 2 - 6), dy = top + f * (bot - top);
+        if (p > 0.85 && f < 0.3) continue;
+        c.globalAlpha = 0.85; c.beginPath(); c.moveTo(dx, dy); c.lineTo(dx, dy + 2.6); c.stroke();
+      }
+      c.globalAlpha = 1;
+      /* the cloud a little greyer while it rains */
+      c.fillStyle = 'rgba(150,164,184,0.3)'; ell(c, x, y + B.cloudY + 3.2, B.cw - 3, 2);
+    }
+    if (s > 0) {
+      /* drops sparkling on the leaves */
+      c.fillStyle = 'rgba(255,255,255,' + (0.9 * s).toFixed(3) + ')';
+      [[-5, -19], [-2, -23], [3, -22], [6, -18], [0, -26]].forEach(function (q) { circ(c, x + q[0], y + q[1], 0.7); });
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6713,6 +6789,7 @@
     if (id === 'fibrelamp' && !still) A.fibreLampLive(c, x, y, t || 0, false, true);   // in Things, the lights at its tips
     if (id === 'rockgarden' && !still) A.rockGardenLive(c, x, y, t || 0, false, true);   // in Things, its rake resting at the side
     if (id === 'northlamp' && !still) A.northLampLive(c, x, y, t || 0, false, true);   // in Things, its curtains of light, still
+    if (id === 'raincloud' && !still) A.rainCloudLive(c, x, y, t || 0, false, true);   // in Things, its cloud resting
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

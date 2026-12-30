@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.440.0';
+  GG.VERSION = '1.440.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.440.1', title: 'A rain cloud planter for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a rain cloud planter for your cottage: a little clay pot with a leafy plant, and a small white cloud above it on a thin curved stand.',
+        'Walk up close, and the cloud gives the plant a short shower of rain, and the drops sparkle on its leaves for a moment after.',
+        'Rain is drops of water falling from clouds. Inside a cloud, tiny drops bump together and join into bigger ones, until they are heavy enough to fall.'
+      ]
+    },
     {
       v: '1.440.0', title: 'Lenticular, cap cloud, hole punch or asperitas?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for forms: ice grows under the ground and pushes up a hill, a mound of peat rises out of a bog, the frozen ground cracks and the crack fills with water that freezes, or freezing and thawing push the stones out into rings.',
         'After the three cards, there is a question a day about frozen ground, and twelve facts for your notebook, under Landscapes.'
       ]
-    },
-    {
-      v: '1.438.1', title: 'A little rock garden for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a little rock garden for your cottage: a wooden tray of pale sand with three rocks, a tuft of moss and a tiny rake.',
-        'The sand is raked into ripples that run across the tray and round each rock. Walk up close, and the rake glides across the sand, smoothing it and drawing the ripples fresh behind it.',
-        'In a Japanese dry garden, sand or gravel is raked to look like ripples in water, and the rocks can stand for mountains or islands.'
-      ]
-    },
-    {
-      v: '1.438.0', title: 'Ripples, mud cracks, cross-bedding or raindrops?',
-      lines: [
-        'A new table, the rock marks board, stands west of the house, in the savanna.',
-        'Each day three cards come up about four kinds of shape that can be left in rock as mud and sand are laid down: ripple marks, mud cracks, cross-bedding and raindrop prints. Say which one each card is about.',
-        'On the board, the one you are looking for forms: water flows over sand and ripples grow, a puddle of mud dries out and cracks, sand slides down the steep side of a dune in slanting layers, or drops of rain fall on soft mud and leave little dents.',
-        'After the three cards, there is a question a day about marks in rock, and twelve facts for your notebook, under Rocks and the Earth.'
-      ]
     }
   ].concat([
+    '1.438.1 A little rock garden for your home',
+    '1.438.0 Ripples, mud cracks, cross-bedding or raindrops?',
     '1.437.1 A fibre optic lamp for your home',
     '1.437.0 Dendrite, axon, myelin or synapse?',
     '1.436.1 A budgerigar for your home',

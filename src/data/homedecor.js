@@ -387,7 +387,9 @@
       /* v1.438.1: after the rock marks board, a little rock garden whose rake draws fresh ripples in the sand when she comes close (drawn live: GG.HomeArt.rockGardenLive) */
       { id: 'rockgarden', name: 'Little rock garden', price: 25, fw: 44, fd: 16, ht: 28, fresh: 1 },
       /* v1.439.1: after the frozen ground board, a northern lights lamp whose curtains of green and purple light ripple above it, brighter at night and when she comes close (drawn live: GG.HomeArt.northLampLive) */
-      { id: 'northlamp', name: 'Northern lights lamp', price: 25, fw: 40, fd: 14, ht: 58, glow: 1, fresh: 1 }
+      { id: 'northlamp', name: 'Northern lights lamp', price: 25, fw: 40, fd: 14, ht: 58, glow: 1, fresh: 1 },
+      /* v1.440.1: after the unusual clouds board, a rain cloud planter whose little cloud gives its plant a shower when she comes close (drawn live: GG.HomeArt.rainCloudLive) */
+      { id: 'raincloud', name: 'Rain cloud planter', price: 25, fw: 30, fd: 12, ht: 56, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
