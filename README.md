@@ -4921,6 +4921,31 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Uyuni, Bonneville, Etosha or Lake Eyre? (v1.450)** - a salt flats board,
+  `src/game/saltflats.js` (`GG.SaltFlats`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `saltflats`, ids `yf-`, the
+  377th spot, north of the house, in the Spruce Taiga). Three cards for each
+  of four salt flats: Salar de Uyuni (in Bolivia, the biggest salt flat in
+  the world, about 10,582 square kilometres and 3,656 m up; still water
+  turns it into the biggest mirror in the world; hotels near it built of its
+  salt), the Bonneville Salt Flats (in Utah, what is left of the ice-age
+  Lake Bonneville; cars have raced on its Speedway since 1914; freezing and
+  thawing leave six-sided shapes in its crust), Etosha Pan (in Namibia, 120
+  km long, wholly inside a national park; its name means Great White Place;
+  in a very good rainy season a lake about 10 cm deep, and flamingos and
+  pelicans come) and Lake Eyre (also called Kati Thanda, with the lowest
+  natural point in Australia, about 15 m below sea level; full only three
+  times between 1860 and 2025; about 200,000 pelicans came in 1989 and
+  1990). The pictures use a salt flat under a blue sky (`flat`), clouds
+  (`cloud`), a racing car (`car`), flamingos (`flamingo`), pelicans
+  (`pelican`), thorn trees (`acacia`) and six-sided ridges of salt
+  (`hexRidge`). The board is four little windows, and the card's one lights
+  up in gold and comes to life (`mirroring`, `racing`, `filling`, `flying`).
+  A question a day about salt flats, and twelve facts in the notebook, under
+  Landscapes. From Wikipedia on the salt flat, Salar de Uyuni, the
+  Bonneville Salt Flats, Etosha Pan and Kati Thanda-Lake Eyre. Test:
+  `tests29560/saltflats.js` (outside the repo).
+
 * **A paint box for your home (v1.449.1)** - after the paints board, a paint
   box for her cottage, for 25 sparkles in Things (`paintbox` in
   `src/data/homedecor.js`): a little tin of watercolours, six pans of colour

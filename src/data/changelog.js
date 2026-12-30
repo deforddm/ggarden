@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.449.1';
+  GG.VERSION = '1.450.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.450.0', title: 'Uyuni, Bonneville, Etosha or Lake Eyre?',
+      lines: [
+        'A new table, the salt flats board, stands north of the house, in the Spruce Taiga.',
+        'Each day three cards come up about four salt flats, flat open lands covered with salt where water once stood: Salar de Uyuni, the Bonneville Salt Flats, Etosha Pan and Lake Eyre. Say which one each card is about.',
+        'On the board, the one you are looking for comes to life: still water on Uyuni turns it into a mirror of the sky, a racing car speeds across Bonneville, Etosha Pan fills with a shallow lake and flamingos come, and pelicans fly in to Lake Eyre.',
+        'After the three cards, there is a question a day about salt flats, and twelve facts for your notebook, under Landscapes.'
+      ]
+    },
     {
       v: '1.449.1', title: 'A paint box for your home',
       lines: [
