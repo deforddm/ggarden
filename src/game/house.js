@@ -971,6 +971,11 @@
         if (!nearD) DT.t0 = null; else if (DT.t0 === null || t < DT.t0) DT.t0 = t;
         GG.HomeArt.deltaTrayLive(c, e.x - cam.x, e.y - cam.y, t, nearD ? t - DT.t0 : -1, false);
       }
+      if (e.id === 'saturnlamp') {   // v1.453.1: when she comes close, it glows brighter and its ring tilts shut until it is edge on, then open again
+        var SA = GG.HomeArt.saturnLampState(e.x, e.y), Ps = GG.Player, nearS = !!(Ps && Math.hypot(Ps.x - e.x, Ps.y - e.y) < GG.HomeArt.SATURNLAMP.reach);
+        if (!nearS) SA.t0 = null; else if (SA.t0 === null || t < SA.t0) SA.t0 = t;
+        GG.HomeArt.saturnLampLive(c, e.x - cam.x, e.y - cam.y, t, nearS ? t - SA.t0 : -1, false);
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

@@ -7391,6 +7391,72 @@
     if (S.flow < 1) { c.fillStyle = B.poolL; circ(c, fx, my, 0.8); }
     c.restore();
   };
+  /* v1.453.1: after the rings board, a Saturn lamp for her cottage: a
+     glowing ball, banded like Saturn, on a little wooden stand, with a
+     clear ring round it. When she walks up close it glows brighter, and
+     its ring slowly tilts shut until it is seen edge on and almost
+     vanishes, then tilts open again, as Saturn's rings seem to do from
+     the Earth: the Earth passes through the plane of the rings every 13
+     to 15 years, and in 1612 they vanished from Galileo's view, to come
+     back in 1613 (Wikipedia, Rings of Saturn). For less motion its ring
+     stays open. The stand is painted once (ITEM.saturnlamp); the glowing
+     ball and its ring are drawn live (A.saturnLampLive). */
+  var SLM = { reach: 60, cy: -24, r: 8.5, rx: 17, ry: 5.2, tilt: -0.2, cycle: 8, shut0: 0.8, shut: 2.6, hold: 0.8, open: 2.6, glow0: 0.45, rise: 0.6,
+    ball: '#f6e2a4', ballD: '#cfa45a', band: 'rgba(160,110,50,0.26)', ring: '#efe0b8', ringD: '#c8b48a', halo: '255,228,160',
+    wood: '#6b4a2e', woodL: '#8a5f36' };
+  A.SATURNLAMP = SLM;
+  A._saturnLamps = {};
+  /* each lamp's own clock: when she came close to it (t0), or null */
+  A.saturnLampState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._saturnLamps[k] || (A._saturnLamps[k] = { t0: null }); };
+  /* how things stand u seconds after she came close (u < 0: she is not
+     close): how open its ring is (1 wide open, 0 edge on) and how
+     brightly it glows (from glow0 to 1) */
+  A.saturnLampAt = function (u, still) {
+    var B = SLM, out = { open: 1, glow: B.glow0 };
+    var v = +u; if (!isFinite(v) || v < 0) return out;
+    out.glow = B.glow0 + (1 - B.glow0) * Math.min(1, v / B.rise);
+    if (still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return out;
+    var p = v % B.cycle, sm = function (k) { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+    if (p < B.shut0) out.open = 1;
+    else if (p < B.shut0 + B.shut) out.open = 1 - sm((p - B.shut0) / B.shut);
+    else if (p < B.shut0 + B.shut + B.hold) out.open = 0;
+    else out.open = sm((p - B.shut0 - B.shut - B.hold) / B.open);
+    return out;
+  };
+  ITEM.saturnlamp = function (c, x, y) {
+    var B = SLM;
+    shadow(c, x, y, 10, 3);
+    c.fillStyle = B.wood; rr(c, x - 8, y - 5, 16, 5, 2);
+    c.fillStyle = B.woodL; rr(c, x - 7, y - 5, 14, 1.6, 0.8);
+    rect(c, B.woodL, x - 1.6, y + B.cy + B.r - 2, 3.2, -B.cy - B.r - 3);
+  };
+  /* half of its ring: the far half (back) behind the ball, or the near
+     half (front) in front of it */
+  function saturnRing(c, x, y, ry, k, back) {
+    var B = SLM;
+    c.save(); c.translate(x, y); c.rotate(B.tilt);
+    c.globalAlpha *= 0.35 + 0.65 * k;
+    c.strokeStyle = back ? B.ringD : B.ring; c.lineWidth = 0.8 + 2.4 * k;
+    c.beginPath(); c.ellipse(0, 0, B.rx, ry, 0, back ? Math.PI : 0, back ? TAU : Math.PI); c.stroke();
+    c.restore();
+  }
+  A.saturnLampLive = function (c, x, y, t, u, still) {
+    var B = SLM, S = A.saturnLampAt(u, still), cy = y + B.cy, ry = Math.max(0.3, B.ry * S.open);
+    /* its soft glow, brighter when she is close */
+    var g = c.createRadialGradient(x, cy, B.r * 0.6, x, cy, B.r * 2.4);
+    g.addColorStop(0, 'rgba(' + B.halo + ',' + (0.4 * S.glow).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + B.halo + ',0)');
+    c.fillStyle = g; circ(c, x, cy, B.r * 2.4);
+    saturnRing(c, x, cy, ry, S.open, true);
+    /* the ball, with Saturn's soft bands */
+    var bg = c.createRadialGradient(x - B.r * 0.35, cy - B.r * 0.35, B.r * 0.1, x, cy, B.r);
+    bg.addColorStop(0, '#fffbe8'); bg.addColorStop(0.35, B.ball); bg.addColorStop(1, B.ballD);
+    c.fillStyle = bg; circ(c, x, cy, B.r);
+    c.save(); c.beginPath(); c.arc(x, cy, B.r, 0, TAU); c.clip();
+    c.fillStyle = B.band; c.fillRect(x - B.r, cy - B.r * 0.42, B.r * 2, B.r * 0.2); c.fillRect(x - B.r, cy + B.r * 0.12, B.r * 2, B.r * 0.26);
+    c.fillStyle = 'rgba(255,250,225,' + (0.32 * (S.glow - B.glow0) / (1 - B.glow0)).toFixed(3) + ')'; c.fillRect(x - B.r, cy - B.r, B.r * 2, B.r * 2);
+    c.restore();
+    saturnRing(c, x, cy, ry, S.open, false);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -7509,6 +7575,7 @@
     if (id === 'cratertray' && !still) A.craterTrayLive(c, x, y, t || 0, -1, true);   // in Things, its three craters, each with its marble
     if (id === 'paintbox' && !still) A.paintBoxLive(c, x, y, t || 0, -1, true);   // in Things, its three washes, and its brush lying on the tin
     if (id === 'deltatray' && !still) A.deltaTrayLive(c, x, y, t || 0, -1, true);   // in Things, its stream and its delta, grown
+    if (id === 'saturnlamp' && !still) A.saturnLampLive(c, x, y, t || 0, -1, true);   // in Things, glowing softly, its ring open
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

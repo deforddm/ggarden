@@ -4921,6 +4921,20 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A Saturn lamp for your home (v1.453.1)** - a new thing in Things,
+  `saturnlamp` (Saturn lamp, 25 sparkles): a glowing ball, banded like
+  Saturn, on a little wooden stand, with a clear ring round it (the stand
+  painted once, `ITEM.saturnlamp`; the ball and its ring drawn live by
+  `saturnLampLive`). When she walks up close
+  (`GG.HomeArt.SATURNLAMP.reach`), it glows brighter, and its ring slowly
+  tilts shut until it is seen edge on and almost vanishes, then tilts open
+  again (`saturnLampAt(u)`, each lamp keeping its own clock in
+  `saturnLampState`, and `house.js` starting it when she comes close); for
+  less motion its ring stays open. As Saturn's rings seem to from the
+  Earth, which passes through their plane every 13 to 15 years: in 1612
+  they vanished from Galileo's view, and came back in 1613 (Wikipedia,
+  Rings of Saturn). What's new now keeps only the names of 1.451.0 and
+  1.451.1. Test: `tests29700/saturnlamp.js` (outside the repo).
 * **Rings of Saturn, Jupiter, Uranus or Neptune? (v1.453)** - a rings board,
   `src/game/planetrings.js` (`GG.PlanetRings`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `planetrings`, ids

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.453.0';
+  GG.VERSION = '1.453.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.453.1', title: 'A Saturn lamp for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a Saturn lamp for your cottage: a glowing ball, with soft bands like Saturn’s, on a little wooden stand, with a clear ring round it.',
+        'When you walk up close, it glows brighter, and its ring slowly tilts until you see it edge on and it almost vanishes. Then it tilts open again.',
+        'Saturn’s real rings seem to do the same, seen from the Earth, which passes through the flat plane of the rings every 13 to 15 years. In 1612 they vanished from Galileo’s view, and in 1613 they came back.'
+      ]
+    },
     {
       v: '1.453.0', title: 'Rings of Saturn, Jupiter, Uranus or Neptune?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: mangrove trees grow along the Ganges Delta, the Nile Delta spreads out green towards the sea, birds come in to land on the Mississippi Delta, and the Okavango’s flood spreads out over the sand.',
         'After the three cards, there is a question a day about deltas, and twelve facts for your notebook, under Rivers and oceans.'
       ]
-    },
-    {
-      v: '1.451.1', title: 'A flower crown to wear',
-      lines: [
-        'A flower crown is a new thing to wear, in My character: a ring of green leaves around your head, with little flowers all round it in the colour you pick.',
-        'In Sweden, people wear a wreath of flowers and leaves like it, a midsommarkrans, at Midsummer.',
-        'It comes off while you wear a riding helmet, as the hats do.'
-      ]
-    },
-    {
-      v: '1.451.0', title: 'Equals, plus, times or division sign?',
-      lines: [
-        'A new table, the signs board, stands north of the house, in the Tundra.',
-        'Each day three cards come up about four signs we use in sums, and where each one came from: the equals sign, the plus sign, the times sign and the division sign. Say which one each card is about.',
-        'On the board, the one you are looking for comes to life: a long, wide equals sign, like the very first, slides in to the size we write today, the letters et turn into a plus sign, tiles are laid in two rows of three, and six pebbles are shared out fairly, three each.',
-        'After the three cards, there is a question a day about the signs in sums, and twelve facts for your notebook, under Numbers and data.'
-      ]
     }
   ].concat([
+    '1.451.1 A flower crown to wear',
+    '1.451.0 Equals, plus, times or division sign?',
     '1.450.1 A smaller one-file garden',
     '1.450.0 Uyuni, Bonneville, Etosha or Lake Eyre?',
     '1.449.1 A paint box for your home',

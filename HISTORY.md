@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.451 brought, as the game's What's new card said it at the time. From 1.451 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.452 brought, as the game's What's new card said it at the time. From 1.452 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.451.1: A flower crown to wear
+
+- A flower crown is a new thing to wear, in My character: a ring of green leaves around your head, with little flowers all round it in the colour you pick.
+- In Sweden, people wear a wreath of flowers and leaves like it, a midsommarkrans, at Midsummer.
+- It comes off while you wear a riding helmet, as the hats do.
+
+## 1.451.0: Equals, plus, times or division sign?
+
+- A new table, the signs board, stands north of the house, in the Tundra.
+- Each day three cards come up about four signs we use in sums, and where each one came from: the equals sign, the plus sign, the times sign and the division sign. Say which one each card is about.
+- On the board, the one you are looking for comes to life: a long, wide equals sign, like the very first, slides in to the size we write today, the letters et turn into a plus sign, tiles are laid in two rows of three, and six pebbles are shared out fairly, three each.
+- After the three cards, there is a question a day about the signs in sums, and twelve facts for your notebook, under Numbers and data.
 
 ## 1.450.1: A smaller one-file garden
 
