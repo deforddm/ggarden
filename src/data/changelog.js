@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.445.1';
+  GG.VERSION = '1.446.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.446.0', title: 'Alkaline, button cell, lithium-ion or lead-acid?',
+      lines: [
+        'A new table, the batteries board, stands south-west of the house, in the swamp.',
+        'Each day three cards come up about four kinds of battery: the alkaline battery, the button cell, the lithium-ion battery and the lead-acid battery. Say which one each card is about.',
+        'On the board, the one you are looking for does what it is used for: an alkaline battery slides into a torch and the torch lights up, a button cell slips into a watch and its hand goes round, a phone on charge fills its lithium-ion battery up again, and a lead-acid battery starts a little car, whose headlight comes on as it drives off.',
+        'After the three cards, there is a question a day about batteries, and twelve facts for your notebook, under Electricity.'
+      ]
+    },
     {
       v: '1.445.1', title: 'An albatross at sea',
       lines: [

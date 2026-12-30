@@ -4921,6 +4921,42 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Alkaline, button cell, lithium-ion or lead-acid? (v1.446)** - a
+  batteries board, `src/game/batteries.js` (`GG.Batteries`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `batteries`, ids `yb-`, the 373rd spot, south-west of the house, in
+  the swamp). Three cards for each of four kinds of battery: the alkaline
+  battery (named for the alkali inside it, usually potassium hydroxide; its
+  negative side is zinc and its positive side manganese dioxide; the
+  Canadian engineer Lewis Urry invented the modern kind in the 1950s; made
+  to be used up, though some can be recharged a few times; it lasts longer
+  on the shelf than a zinc-carbon battery; sizes such as AAA, AA, C and D),
+  the button cell (also called a watch battery or a coin battery; a squat
+  cylinder, usually 5 to 25 mm across and 1 to 6 mm high; in wristwatches
+  and pocket calculators, and tiny zinc-air ones in hearing aids; on a
+  CR2032 the C means lithium, the R round, and it is 20 mm across and 3.2 mm
+  high), the lithium-ion battery (rechargeable, it made phones, laptops and
+  electric cars possible; lithium ions move from the negative to the
+  positive side as it is used and back as it charges; usually 3.6 or 3.7
+  volts; Goodenough, Whittingham and Yoshino won the 2019 Nobel Prize in
+  Chemistry for it, and Sony began selling the first in 1991, to Yoshino's
+  design) and the lead-acid battery (invented in 1859 by a French physicist,
+  the first kind of rechargeable battery; it keeps its energy between lead
+  and lead dioxide; it gives the big burst of current a car's starter motor
+  needs, and keeps emergency lights on in a power cut; about 2.1 volts a
+  cell; in the United States 99% of battery lead was recycled between 2017
+  and 2021, up from 76% in 1970). The pictures use a wall and a table
+  (`room`), a road (`road`), an AA-style battery (`aa`), a button cell
+  (`coin`), a flat phone battery (`pack`), a car battery (`carbat`), a torch
+  (`torch`), a wristwatch (`watch`), a pocket calculator (`calc`), a phone
+  (`phone`), a little car with its battery under the bonnet (`car`), a medal
+  (`medal`) and lithium ions (`ion`). The board is four little windows, and
+  the card's one lights up in gold and happens (`lighting`, `ticking`,
+  `charging`, `starting`). A question a day about batteries, and twelve
+  facts in the notebook, under Electricity. From Wikipedia on the alkaline
+  battery, the button cell, the lithium-ion battery and the lead-acid
+  battery. Test: `tests29400/batteries.js` (outside the repo).
+
 * **An albatross at sea (v1.445.1)** - after the seabirds board, by day an
   albatross now and then glides over the sea in view (`GG.FX.albUpdate`,
   `src/render/fx.js`), further out than the seals, weaving from side to
