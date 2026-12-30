@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.437.1';
+  GG.VERSION = '1.438.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.438.0', title: 'Ripples, mud cracks, cross-bedding or raindrops?',
+      lines: [
+        'A new table, the rock marks board, stands west of the house, in the savanna.',
+        'Each day three cards come up about four kinds of shape that can be left in rock as mud and sand are laid down: ripple marks, mud cracks, cross-bedding and raindrop prints. Say which one each card is about.',
+        'On the board, the one you are looking for forms: water flows over sand and ripples grow, a puddle of mud dries out and cracks, sand slides down the steep side of a dune in slanting layers, or drops of rain fall on soft mud and leave little dents.',
+        'After the three cards, there is a question a day about marks in rock, and twelve facts for your notebook, under Rocks and the Earth.'
+      ]
+    },
     {
       v: '1.437.1', title: 'A fibre optic lamp for your home',
       lines: [

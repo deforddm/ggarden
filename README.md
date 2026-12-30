@@ -4921,6 +4921,30 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Ripples, mud cracks, cross-bedding or raindrops? (v1.438)** - a rock
+  marks board, `src/game/sedmarks.js` (`GG.SedMarks`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `sedmarks`, ids
+  `xt-`, the 365th spot, west of the house, in the savanna). Three cards for
+  each of four shapes that can be left in rock as mud and sand are laid
+  down: ripple marks (usually made by flowing water, and by the wind in
+  deserts; even ones with pointed tops made by waves going back and forth on
+  a beach; leaning ones made by a river, which show which way it flowed),
+  mud cracks (wet mud drying out, shrinking and splitting; they show the mud
+  was soaked, then open to the air; their edges curl upwards, so they show
+  which way up the rock was), cross-bedding (layers laid at a slant, up to
+  35 degrees from flat; made on the steep side of sand dunes; tangled where
+  the wind kept changing) and raindrop prints (dents made by rain on soft,
+  bare mud or sand; kept well in fresh volcanic ash; ones 2,700 million
+  years old, from South Africa, used in 2012 to work out how dense the air
+  was then). The pictures use ripples from above and from the side
+  (`rippleField`, `rippleSide`), plates of cracked mud (`crackField`), slabs
+  of sandstone with slanting layers (`crossBeds`) and little dents (`dent`).
+  The board is four little windows, and the card's one lights up in gold and
+  its shape forms (`flowing`, `drying`, `sliding`, `raining`). A question a
+  day about marks in rock, and twelve facts in the notebook, under Rocks and
+  the Earth. From Wikipedia on sedimentary structures, the paleoatmosphere
+  and rain. Test: `tests29080/sedmarks.js` (outside the repo).
+
 * **A fibre optic lamp for your home (v1.437.1)** - after the nerve cells
   board, a fibre optic lamp for her cottage, in Things for 20 sparkles
   (`fibrelamp` in `src/data/homedecor.js`): a fan of 15 thin strands rising
