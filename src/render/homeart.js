@@ -7099,7 +7099,7 @@
      three glass marbles. When she walks up close, the sand is smoothed
      flat, and then the marbles drop into it one by one, and each leaves a
      round crater with a raised rim and streaks of sand thrown out all
-     round it, and rests in the middle of it; when she walks away, the
+     round it, and rests at the back of it; when she walks away, the
      three craters stay (Wikipedia, Impact crater: impact craters
      typically have raised rims and floors lower than the land around
      them; most of the material thrown out lands within a few crater radii,
@@ -7197,6 +7197,105 @@
         c.restore();
       }
     }
+  };
+  /* v1.449.1: after the paints board, a paint box for her cottage: a little
+     tin of watercolours, six pans of colour in a row, with a brush, and a
+     sheet of white paper held in its open lid. When she walks up close, the
+     paper is fresh again, and then the brush paints three washes onto it,
+     one by one: yellow, then blue, then red; each wash is see-through, so
+     where two cross, the colour under it shows through and the two make a
+     new one: green, orange and purple (Wikipedia, Watercolor painting:
+     transparency is the main characteristic of watercolours). When she
+     walks away, the three washes stay. For less motion it stays as it is.
+     The tin, its pans, its lid and the white paper are painted once
+     (ITEM.paintbox); the washes and the brush are drawn live
+     (A.paintBoxLive). */
+  var PNTB = { reach: 60, w: 18, top: -14, bot: -4, lidTop: -40, clean: 1, starts: [1.3, 3.5, 5.7], paint: 1.1, cycle: 9.2,
+    tin: '#b84a3e', tinD: '#8a3028', tinL: '#d86a5a', enamel: '#efe8dc', paper: '#fbf8f0', pan: '#e8e4dc',
+    pans: ['#f2c94a', '#f08a3a', '#e0505a', '#8a5ac0', '#4a90d8', '#5aa64a'],
+    wash: ['#f6dc5a', '#64b8f0', '#f07a8a'],
+    spots: [[-4, -29, 7.5, 5.5], [3.5, -27, 7.5, 5.5], [-0.5, -22.5, 7.5, 5]] };
+  A.PAINTBOX = PNTB;
+  A._paintBoxes = {};
+  /* each box's own clock: when she came close to it (t0), or null */
+  A.paintBoxState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._paintBoxes[k] || (A._paintBoxes[k] = { t0: null }); };
+  /* how things stand u seconds after she came close (u < 0: she is not
+     close): for each wash, how far it has spread (0 to 1) and how clearly
+     it shows (0 to 1, as the paper is made fresh), and which wash the brush
+     is painting (-1: none) and how far through it */
+  A.paintBoxAt = function (u, still) {
+    var B = PNTB, i, out = { washes: [], brush: -1, along: 0 };
+    var v = +u; if (!isFinite(v)) v = -1;
+    if (v < 0 || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) {
+      for (i = 0; i < 3; i++) out.washes.push({ grow: 1, show: 1 });
+      return out;
+    }
+    var p = v % B.cycle;
+    for (i = 0; i < 3; i++) {
+      if (p < B.clean) { out.washes.push({ grow: 1, show: 1 - p / B.clean }); continue; }
+      var d = p - B.starts[i];
+      if (d < 0) out.washes.push({ grow: 0, show: 0 });
+      else if (d < B.paint) { out.washes.push({ grow: d / B.paint, show: 1 }); out.brush = i; out.along = d / B.paint; }
+      else out.washes.push({ grow: 1, show: 1 });
+    }
+    return out;
+  };
+  ITEM.paintbox = function (c, x, y) {
+    var B = PNTB, i;
+    shadow(c, x, y, B.w + 3, 3);
+    /* the lid, standing open at the back and leaning away a little, white
+       inside, with its sheet of paper */
+    c.fillStyle = B.tin; pbxLid(c, x, y, 0); c.fill();
+    c.fillStyle = B.enamel; pbxLid(c, x, y, 1.3); c.fill();
+    c.fillStyle = B.paper; pbxLid(c, x, y, 2.8); c.fill();
+    c.fillStyle = 'rgba(0,0,0,0.08)'; c.fillRect(x - B.w + 1.3, y + B.top - 1.6, B.w * 2 - 2.6, 1.6);
+    /* the tin, its top with six pans of colour in a row and a brush */
+    c.fillStyle = B.tinD; c.fillRect(x - B.w, y + B.top, B.w * 2, B.bot - B.top);
+    c.fillStyle = B.enamel; c.fillRect(x - B.w, y + B.top, B.w * 2, 5);
+    for (i = 0; i < 6; i++) {
+      var px = x - B.w + 2.2 + i * 5.6;
+      c.fillStyle = B.pan; c.fillRect(px, y + B.top + 0.8, 4.8, 3.4);
+      c.fillStyle = B.pans[i]; c.fillRect(px + 0.6, y + B.top + 1.3, 3.6, 2.4);
+    }
+    c.fillStyle = B.tinL; c.fillRect(x - B.w, y + B.top + 5, B.w * 2, 1);
+    c.fillStyle = B.tin; c.fillRect(x - B.w, y + B.bot, B.w * 2, 1.2);
+  };
+  /* the open lid's outline, inset by m: a little narrower at the top, as it
+     leans away */
+  function pbxLid(c, x, y, m) {
+    var B = PNTB, lean = 2.5;
+    c.beginPath(); c.moveTo(x - B.w + m, y + B.top - (m ? 0.6 * m : 0)); c.lineTo(x - B.w + lean + m, y + B.lidTop + m);
+    c.lineTo(x + B.w - lean - m, y + B.lidTop + m); c.lineTo(x + B.w - m, y + B.top - (m ? 0.6 * m : 0)); c.closePath();
+  }
+  /* the little brush, its tip at (x, y), lying back to the right */
+  function pbxBrush(c, x, y, a) {
+    c.save(); c.translate(x, y); c.rotate(a);
+    c.fillStyle = '#c8553a'; GG.roundRect(c, 4.6, -0.8, 11.5, 1.6, 0.8); c.fill();
+    c.fillStyle = '#b8bcc4'; c.fillRect(2.4, -1, 2.4, 2);
+    c.fillStyle = '#5a4a3a'; c.beginPath(); c.moveTo(2.6, -1); c.quadraticCurveTo(0.6, -0.8, 0, 0); c.quadraticCurveTo(0.6, 0.8, 2.6, 1); c.closePath(); c.fill();
+    c.restore();
+  }
+  A.paintBoxLive = function (c, x, y, t, u, still) {
+    var B = PNTB, S = A.paintBoxAt(u, still), i;
+    c.save(); pbxLid(c, x, y, 2.8); c.clip();
+    var op = c.globalCompositeOperation;
+    c.globalCompositeOperation = 'multiply';
+    for (i = 0; i < 3; i++) {
+      var s = S.washes[i], P = B.spots[i];
+      if (s.grow <= 0 || s.show <= 0) continue;
+      var k = 0.35 + 0.65 * s.grow;
+      c.save(); c.globalAlpha *= s.show * 0.85;
+      c.fillStyle = B.wash[i]; ell(c, x + P[0], y + P[1], P[2] * k, P[3] * k);
+      c.restore();
+    }
+    c.globalCompositeOperation = op;
+    c.restore();
+    /* the brush, painting the wash it is on in little loops, or lying on
+       the tin when it is done */
+    if (S.brush >= 0) {
+      var Q = B.spots[S.brush], g = S.along, r = 2 + 2 * g, an = g * 14;
+      pbxBrush(c, x + Q[0] + Math.cos(an) * r, y + Q[1] + Math.sin(an) * r * 0.7, -0.7);
+    } else pbxBrush(c, x - 12, y + B.top + 6.8, -0.12);
   };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
@@ -7314,6 +7413,7 @@
     if (id === 'rainstick' && !still) A.rainstickLive(c, x, y, t || 0, false, false);   // in Things, the stick at rest on its post
     if (id === 'haikuscroll' && !still) A.haikuScrollLive(c, x, y, t || 0, true);   // in Things, the season's painting, still
     if (id === 'cratertray' && !still) A.craterTrayLive(c, x, y, t || 0, -1, true);   // in Things, its three craters, each with its marble
+    if (id === 'paintbox' && !still) A.paintBoxLive(c, x, y, t || 0, -1, true);   // in Things, its three washes, and its brush lying on the tin
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

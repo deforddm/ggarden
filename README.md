@@ -4921,6 +4921,22 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A paint box for your home (v1.449.1)** - after the paints board, a paint
+  box for her cottage, for 25 sparkles in Things (`paintbox` in
+  `src/data/homedecor.js`): a little tin of watercolours, six pans of colour
+  in a row, with a brush and a sheet of white paper held in its open lid
+  (the tin, its pans, its lid and the paper painted once, `ITEM.paintbox`).
+  When she walks up close (`GG.HomeArt.paintBoxState`, the time she came
+  close), the paper is fresh again, and then the brush paints three washes
+  onto it, one by one, yellow, then blue, then red, each laid on see-through
+  (drawn with the canvas's multiply), so that where two cross they make
+  green, orange and purple (`GG.HomeArt.paintBoxAt`, drawn live by
+  `GG.HomeArt.paintBoxLive`); when she walks away the three washes stay, and
+  for less motion it stays as it is. From Wikipedia on watercolour painting
+  (transparency is the main characteristic of watercolours). What's new now
+  keeps only the names of 1.447.0 and 1.447.1 (their words are in
+  `HISTORY.md`). Test: `tests29540/paintbox.js` (outside the repo).
+
 * **Fresco, oil, watercolour or acrylic? (v1.449)** - a paints board,
   `src/game/paintkinds.js` (`GG.PaintKinds`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `paintkinds`, ids
@@ -4957,7 +4973,7 @@ checks something happens.
   (`GG.HomeArt.craterTrayState`, the time she came close), the sand is
   smoothed flat, and then the marbles drop into it one by one, each leaving a
   round crater with a raised rim and rays of sand thrown out all round it, and
-  resting in its middle (`GG.HomeArt.craterTrayAt`, drawn live by
+  resting at the back of it (`GG.HomeArt.craterTrayAt`, drawn live by
   `GG.HomeArt.craterTrayLive`); when she walks away the three craters stay,
   and for less motion it stays as it is. From Wikipedia on the impact crater
   (impact craters typically have raised rims and floors lower than the land

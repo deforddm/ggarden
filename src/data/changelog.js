@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.449.0';
+  GG.VERSION = '1.449.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.449.1', title: 'A paint box for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a paint box for your cottage: a little tin of watercolours, with six colours in a row, a brush, and a sheet of paper in its open lid.',
+        'When you walk up close, the brush paints three washes onto the paper, one by one: yellow, then blue, then red. Where they cross, they make new colours: green, orange and purple.',
+        'Watercolours are see-through, so a colour painted over another lets it show through, and the two mix.'
+      ]
+    },
     {
       v: '1.449.0', title: 'Fresco, oil, watercolour or acrylic?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a tiny astronaut walks down into Meteor Crater, a ring of hills rises where the Vredefort crater has worn away, Lonar Lake turns from green to pink, and the town inside the Ries crater twinkles with its tiny diamonds.',
         'After the three cards, there is a question a day about craters, and twelve facts for your notebook, under Landscapes.'
       ]
-    },
-    {
-      v: '1.447.1', title: 'A haiku scroll for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a haiku scroll for your cottage wall: a hanging scroll with a little painting of the season it is now, and three lines of poem brushed in ink below it.',
-        'Each garden day, the first time you walk up to it, a note shows the day’s haiku, written just for your garden. There are four for each season, about its little creatures and wonders.',
-        'A haiku with a little painting is called a haiga, often painted by the poet with the same brush and ink. In Japan, a hanging scroll like this is called a kakemono, and it rolls up round the wooden rod at its bottom.'
-      ]
-    },
-    {
-      v: '1.447.0', title: 'Haiku, limerick, sonnet or acrostic?',
-      lines: [
-        'A new table, the poems board, stands east of the house, in the Cherry Grove.',
-        'Each day three cards come up about four kinds of poem: the haiku, the limerick, the sonnet and the acrostic. Say which one each card is about.',
-        'On the board, the one you are looking for is written out line by line: a haiku’s three lines of 5, 7 and 5 sounds under a sprig of blossom, a limerick’s five lines with their rhymes going A, A, B, B, A, a sonnet’s fourteen lines with its turn at the ninth, and an acrostic whose first letters spell BUG.',
-        'After the three cards, there is a question a day about poems, and twelve facts for your notebook, under Light and sound.'
-      ]
     }
   ].concat([
+    '1.447.1 A haiku scroll for your home',
+    '1.447.0 Haiku, limerick, sonnet or acrostic?',
     '1.446.1 A solar lamp by the gate',
     '1.446.0 Alkaline, button cell, lithium-ion or lead-acid?',
     '1.445.1 An albatross at sea',
