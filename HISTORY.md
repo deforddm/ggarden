@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.453 brought, as the game's What's new card said it at the time. From 1.453 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.454 brought, as the game's What's new card said it at the time. From 1.454 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.453.1: A Saturn lamp for your home
+
+- In Things, for 25 sparkles, there is now a Saturn lamp for your cottage: a glowing ball, with soft bands like Saturn’s, on a little wooden stand, with a clear ring round it.
+- When you walk up close, it glows brighter, and its ring slowly tilts until you see it edge on and it almost vanishes. Then it tilts open again.
+- Saturn’s real rings seem to do the same, seen from the Earth, which passes through the flat plane of the rings every 13 to 15 years. In 1612 they vanished from Galileo’s view, and in 1613 they came back.
+
+## 1.453.0: Rings of Saturn, Jupiter, Uranus or Neptune?
+
+- A new table, the rings board, stands north of the house, in the Tundra.
+- Each day three cards come up about the rings round the four giant planets: Saturn, Jupiter, Uranus and Neptune. Say whose rings each card is about.
+- On the board, the one you are looking for comes to life: Saturn’s icy rings tilt open, dust drifts off a little moon of Jupiter and makes a faint ring, a star blinks as it passes behind the thin rings of Uranus, and the bright arcs in Neptune’s outer ring light up one by one.
+- After the three cards, there is a question a day about the planets’ rings, and twelve facts for your notebook, under Space.
 
 ## 1.452.1: A delta tray for your home
 

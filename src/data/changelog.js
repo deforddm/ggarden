@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.455.0';
+  GG.VERSION = '1.455.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.455.1', title: 'A marbling tray for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a marbling tray for your cottage: a wooden tray of water on a little bench, with a sheet of paper beside it.',
+        'When you walk up close, drops of blue, gold, green and purple fall onto the water, one colour after another, and spread out. A stick swirls them about, and then a sheet of paper is laid on the water and lifted off with the pattern.',
+        'Each marbled print is one of a kind, so your tray makes a new pattern each garden day.'
+      ]
+    },
     {
       v: '1.455.0', title: 'Origami, kirigami, quilling or marbling?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: a roller inks a carved block and a sheet lifts off with the print, little clay tiles are set one by one into an iron frame, a press comes down and prints a page at a time, and a roller of ink runs over a flat stone, where the ink sticks only to the greasy drawing.',
         'After the three cards, there is a question a day about printing, and twelve facts for your notebook, under Materials.'
       ]
-    },
-    {
-      v: '1.453.1', title: 'A Saturn lamp for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a Saturn lamp for your cottage: a glowing ball, with soft bands like Saturn’s, on a little wooden stand, with a clear ring round it.',
-        'When you walk up close, it glows brighter, and its ring slowly tilts until you see it edge on and it almost vanishes. Then it tilts open again.',
-        'Saturn’s real rings seem to do the same, seen from the Earth, which passes through the flat plane of the rings every 13 to 15 years. In 1612 they vanished from Galileo’s view, and in 1613 they came back.'
-      ]
-    },
-    {
-      v: '1.453.0', title: 'Rings of Saturn, Jupiter, Uranus or Neptune?',
-      lines: [
-        'A new table, the rings board, stands north of the house, in the Tundra.',
-        'Each day three cards come up about the rings round the four giant planets: Saturn, Jupiter, Uranus and Neptune. Say whose rings each card is about.',
-        'On the board, the one you are looking for comes to life: Saturn’s icy rings tilt open, dust drifts off a little moon of Jupiter and makes a faint ring, a star blinks as it passes behind the thin rings of Uranus, and the bright arcs in Neptune’s outer ring light up one by one.',
-        'After the three cards, there is a question a day about the planets’ rings, and twelve facts for your notebook, under Space.'
-      ]
     }
   ].concat([
+    '1.453.1 A Saturn lamp for your home',
+    '1.453.0 Rings of Saturn, Jupiter, Uranus or Neptune?',
     '1.452.1 A delta tray for your home',
     '1.452.0 Ganges, Nile, Mississippi or Okavango?',
     '1.451.1 A flower crown to wear',

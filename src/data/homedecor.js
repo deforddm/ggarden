@@ -409,7 +409,9 @@
       /* v1.453.1: after the rings board, a Saturn lamp, a glowing banded ball with a ring round it, whose ring tilts shut until it is edge on and almost vanishes, then open again, when she comes close (drawn live: GG.HomeArt.saturnLampLive) */
       { id: 'saturnlamp', name: 'Saturn lamp', price: 25, fw: 40, fd: 14, ht: 40, fresh: 1 },
       /* v1.454.1: after the printing board, a little letterpress that prints three cards, each with a star on it, one by one, when she comes close (drawn live: GG.HomeArt.letterpressLive) */
-      { id: 'letterpress', name: 'Little letterpress', price: 25, fw: 50, fd: 14, ht: 34, fresh: 1 }
+      { id: 'letterpress', name: 'Little letterpress', price: 25, fw: 50, fd: 14, ht: 34, fresh: 1 },
+      /* v1.455.1: after the paper crafts board, a marbling tray whose colours are dropped on the water, swirled and taken up on a sheet of paper when she comes close, in a new pattern each garden day (drawn live: GG.HomeArt.marblingTrayLive) */
+      { id: 'marblingtray', name: 'Marbling tray', price: 25, fw: 46, fd: 14, ht: 28, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

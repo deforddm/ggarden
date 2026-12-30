@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A marbling tray for your home (v1.455.1)** - a new thing in Things,
+  `marblingtray` (Marbling tray, 25 sparkles): a wooden tray of water on
+  a little bench, with a sheet of paper beside it (painted once,
+  `ITEM.marblingtray`). When she walks up close
+  (`GG.HomeArt.MARBLINGTRAY.reach`), the water is clear again, then drops
+  of blue, gold, green and purple fall on it, one colour after another,
+  and spread out, a stick swirls them, and a sheet of paper is laid on the
+  water and lifted off with the pattern, which then lies beside the tray
+  (`marblingTrayAt(u)`, drawn live by `marblingTrayLive`, each tray
+  keeping its own clock in `marblingTrayState`, and `house.js` starting it
+  when she comes close). The pattern's colours and waves come from the
+  garden day (`marblingSeed`), so it is new each day; for less motion it
+  stays as it is. Colours are dropped on one after another, and each
+  marbled print is a unique monotype (Wikipedia, Paper marbling). What's
+  new now keeps only the names of 1.453.0 and 1.453.1. Test:
+  `tests29780/marblingtray.js` (outside the repo).
+
 * **Origami, kirigami, quilling or marbling? (v1.455)** - a paper crafts
   board, `src/game/papercraft.js` (`GG.PaperCraft`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `papercraft`, ids

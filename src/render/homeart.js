@@ -7549,6 +7549,125 @@
     c.fillStyle = B.iron; circ(c, px, py, 1.6);
     c.restore();
   };
+  /* v1.455.1: after the paper crafts board, a marbling tray for her
+     cottage: a wooden tray of water on a little bench, with a sheet of
+     paper lying beside it. When she walks up close, the water is clear
+     again; then drops of colour fall onto it, one colour after another,
+     blue, gold, green and purple, and spread out; a stick swirls them
+     about; and a sheet of paper is laid on the water and lifted off with
+     the pattern, which then lies printed beside the tray. Each marbled
+     print is one of a kind, so the pattern is new each garden day.
+     Marbling floats colours on water and takes them up on paper, the
+     colours spattered or dropped on one colour after another, and part of
+     its appeal is that each print is a unique monotype (Wikipedia, Paper
+     marbling). For less motion it stays as it is, with today's print
+     beside it. The bench and tray are painted once (ITEM.marblingtray);
+     the colours, the stick and the paper are drawn live
+     (A.marblingTrayLive). */
+  var MBT = { reach: 60, fresh: 0.6, per: 0.5, cols: 4, swirl: 1.4, down: 0.5, hold: 0.5, up: 0.6, cycle: 8.4,
+    wood: '#a87a4c', woodD: '#7e5634', woodL: '#c49a6a', rim: '#6a4628', water: '#cfe4ee', paper: '#f8f2e0', paperD: '#ddd2b4', stick: '#5a3a22',
+    colours: ['#3a6ab0', '#e0a830', '#4a9a5a', '#8a5ab8'] };
+  A.MARBLINGTRAY = MBT;
+  A._marblingTrays = {};
+  /* each tray's own clock: when she came close to it (t0), or null */
+  A.marblingTrayState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._marblingTrays[k] || (A._marblingTrays[k] = { t0: null }); };
+  /* today's pattern: a number from the garden day */
+  A.marblingSeed = function () { var dd = GG.Time && +GG.Time.day; return isFinite(dd) ? Math.abs(Math.round(dd)) % 997 : 0; };
+  /* how things stand u seconds after she came close (u < 0: she is not
+     close): how many colours lie on the water (0 to 4), how far the newest
+     has spread (0 to 1), how far they have been swirled (0 to 1), how far
+     down the sheet of paper is (0 to 1, or -1 when it is not over the
+     water) and whether today's print lies beside the tray */
+  A.marblingTrayAt = function (u, still) {
+    var B = MBT, out = { colours: B.cols, spread: 1, swirl: 1, sheet: -1, printed: true };
+    var v = +u; if (!isFinite(v)) v = -1;
+    if (v < 0 || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return out;
+    var p = v % B.cycle;
+    if (p < B.fresh) return { colours: 0, spread: 0, swirl: 0, sheet: -1, printed: false };
+    var q = p - B.fresh;
+    if (q < B.cols * B.per) { var n = Math.floor(q / B.per); return { colours: n + 1, spread: (q - n * B.per) / B.per, swirl: 0, sheet: -1, printed: false }; }
+    q -= B.cols * B.per;
+    if (q < B.swirl) return { colours: B.cols, spread: 1, swirl: q / B.swirl, sheet: -1, printed: false };
+    q -= B.swirl;
+    if (q < B.down) return { colours: B.cols, spread: 1, swirl: 1, sheet: q / B.down, printed: false };
+    if (q < B.down + B.hold) return { colours: B.cols, spread: 1, swirl: 1, sheet: 1, printed: false };
+    if (q < B.down + B.hold + B.up) return { colours: B.cols, spread: 1, swirl: 1, sheet: 1 - (q - B.down - B.hold) / B.up, printed: true };
+    return out;
+  };
+  ITEM.marblingtray = function (c, x, y) {
+    var B = MBT;
+    shadow(c, x, y, 22, 4);
+    /* a little bench: its legs, its front edge and its top, seen from a
+       little above */
+    c.fillStyle = B.woodD; c.fillRect(x - 21, y - 9, 3, 9); c.fillRect(x + 18, y - 9, 3, 9);
+    c.fillStyle = B.woodD; c.fillRect(x - 23, y - 11, 46, 3);
+    c.fillStyle = B.wood; c.fillRect(x - 23, y - 18, 46, 7);
+    c.fillStyle = B.woodL; c.fillRect(x - 23, y - 18, 46, 1.2);
+    /* the tray, with clear water in it, and the sheet of paper beside it */
+    c.fillStyle = B.rim; c.fillRect(x - 21, y - 22, 26, 11);
+    c.fillStyle = B.woodD; c.fillRect(x - 21, y - 13, 26, 2);
+    c.fillStyle = B.water; c.fillRect(x - 19.5, y - 20.5, 23, 6);
+    c.fillStyle = B.paperD; c.fillRect(x + 8, y - 13.5, 13, 1.2);
+    c.fillStyle = B.paper; c.beginPath(); c.moveTo(x + 9, y - 19); c.lineTo(x + 21, y - 19); c.lineTo(x + 21, y - 13.5); c.lineTo(x + 8, y - 13.5); c.closePath(); c.fill();
+  };
+  function mbtJ(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+  /* the marbled colours in a little box: three wavy bands, swirled by sw,
+     their colours, waves and order picked by the day's number */
+  function mbtPattern(c, x0, y0, w, h, sw, seed) {
+    var B = MBT, rows = 3, bh = h / rows, k = 1.1 + mbtJ(seed + 1) * 1.3, ph0 = mbtJ(seed + 2) * 6.28;
+    c.save(); c.beginPath(); c.rect(x0, y0, w, h); c.clip();
+    c.lineCap = 'round';
+    for (var b = -1; b <= rows; b++) {
+      var yc = y0 + bh * (b + 0.5), ph = ph0 + b * (1 + mbtJ(seed + 3));
+      c.strokeStyle = B.colours[(b + 4 + seed) % 4]; c.lineWidth = bh * 0.85;
+      c.beginPath();
+      for (var xx = x0 - 1; xx <= x0 + w + 1; xx += 0.75) {
+        var uu = (xx - x0) / w, yy = yc + bh * 0.9 * (0.35 + 0.65 * sw) * Math.sin(uu * 6.283 * k + ph) + bh * 0.3 * sw * Math.sin(uu * 6.283 * k * 2.7 + ph * 2);
+        if (xx === x0 - 1) c.moveTo(xx, yy); else c.lineTo(xx, yy);
+      }
+      c.stroke();
+    }
+    c.restore();
+  }
+  A.marblingTrayLive = function (c, x, y, t, u, still) {
+    var B = MBT, S = A.marblingTrayAt(u, still), seed = A.marblingSeed(), i, j;
+    var wx = x - 19.5, wy = y - 20.5, ww = 23, wh = 6;
+    c.save();
+    if (S.swirl < 1) {
+      /* the drops, spread flat and soft on the water, two of each colour */
+      c.save(); c.beginPath(); c.rect(wx, wy, ww, wh); c.clip();
+      c.globalAlpha *= 1 - S.swirl;
+      for (i = 0; i < S.colours; i++) for (j = 0; j < 2; j++) {
+        var r = 2.4 * (i < S.colours - 1 ? 1 : Math.max(0.25, S.spread)), bx = wx + 2.5 + mbtJ(seed + i * 7 + j * 3) * (ww - 5), by = wy + 1.5 + mbtJ(seed + i * 5 + j * 11 + 1) * (wh - 3);
+        /* a soft, flat smear, never a round dot */
+        c.save(); c.globalAlpha *= 0.75; c.fillStyle = B.colours[i];
+        c.beginPath(); c.ellipse(bx, by, r * 1.4, r * 0.38, (mbtJ(seed + i + j * 5) - 0.5) * 0.5, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(bx + r * 0.6, by + r * 0.15, r * 0.8, r * 0.3, 0.3, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
+      c.restore();
+    }
+    if (S.swirl > 0) {
+      /* swirled into bands; once the paper has taken them up, only a
+         faint trace stays on the water */
+      c.save(); c.globalAlpha *= S.printed ? 0.3 : S.swirl; mbtPattern(c, wx, wy, ww, wh, S.swirl, seed); c.restore();
+    }
+    if (S.swirl > 0 && S.swirl < 1) {
+      /* the stick that swirls them, drawn across the water */
+      var sx = x - 18 + 20 * S.swirl;
+      c.strokeStyle = B.stick; c.lineWidth = 1; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(sx + 1.5, y - 27); c.lineTo(sx, y - 16); c.stroke();
+    }
+    if (S.sheet >= 0) {
+      /* the sheet of paper, laid on the water and lifted off again */
+      var sy = wy - 6 * (1 - S.sheet);
+      c.fillStyle = B.paperD; c.fillRect(wx - 0.5, sy + wh - 0.6, ww + 1, 1.2);
+      c.fillStyle = B.paper; c.fillRect(wx - 0.5, sy, ww + 1, wh);
+    }
+    /* today's print, lying beside the tray */
+    if (S.printed && S.sheet < 0) mbtPattern(c, x + 9.5, y - 18.5, 11, 4.6, 1, seed);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -7669,6 +7788,7 @@
     if (id === 'deltatray' && !still) A.deltaTrayLive(c, x, y, t || 0, -1, true);   // in Things, its stream and its delta, grown
     if (id === 'saturnlamp' && !still) A.saturnLampLive(c, x, y, t || 0, -1, true);   // in Things, glowing softly, its ring open
     if (id === 'letterpress' && !still) A.letterpressLive(c, x, y, t || 0, -1, true);   // in Things, with its three printed cards
+    if (id === 'marblingtray' && !still) A.marblingTrayLive(c, x, y, t || 0, -1, true);   // in Things, with today's print beside it
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
