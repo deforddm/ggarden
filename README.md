@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Woodblock, clay type, press or lithography? (v1.454)** - a printing
+  board, `src/game/printing.js` (`GG.Printing`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `printing`, ids
+  `yj-`, the 381st spot, north-west of the house, in the Spruce Taiga). No
+  board had printing itself; the landmarks board's Hokusai prints are
+  woodblock prints, and this board says nothing about them. Three cards for
+  each way: the woodblock (begun in China long ago to print on cloth, the
+  oldest pieces from before 220 AD; the Diamond Sutra of 11 May 868, the
+  oldest printed scroll with a sure date; only the picture's lines left
+  standing to take the ink), clay type (Bi Sheng's tiles in the 1040s, one
+  for each character, set in an iron frame on an iron plate; sticky clay cut
+  as thin as the edge of a coin and heated hard, wood tried and given up for
+  its grain; known only from Shen Kuo's Dream Pool Essays), the printing
+  press (Johannes Gutenberg, a goldsmith, around 1440, his shop in Mainz at
+  first the only one in Europe; the first letters cast from lead, tin and
+  antimony; a case of about 290 letter boxes, and an ink with oil in it) and
+  lithography (Alois Senefelder, a German author and actor, in 1796, drawing
+  on smooth limestone; oil and water pushing each other away, the drawing
+  made with something greasy such as a wax crayon; at first mostly music and
+  maps, and most books now printed by offset lithography). The pictures use
+  a warm room (`room`), a leaf that every print shows (`leaf`), lines of
+  writing drawn as uneven dashes, never even stripes (`writing`), clay tiles
+  with made-up strokes, not real characters (`tile`), a wooden press with
+  solid sides (`press`), a flat stone lying down (`stone`), a greasy drawing
+  of a house and a flower (`drawing`) and an ink roller (`roller`). The
+  board is four little windows, and the card's one lights up in gold and
+  comes to life (`inking` and `lifting`, `setting`, `pressed` and `plate`,
+  and `rolling`). A question a day about printing, and twelve facts in the
+  notebook, under Materials. From Wikipedia on woodblock printing, Bi Sheng,
+  the printing press and lithography. Test: `tests29720/printing.js`
+  (outside the repo).
+
 * **A Saturn lamp for your home (v1.453.1)** - a new thing in Things,
   `saturnlamp` (Saturn lamp, 25 sparkles): a glowing ball, banded like
   Saturn, on a little wooden stand, with a clear ring round it (the stand

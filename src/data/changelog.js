@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.453.1';
+  GG.VERSION = '1.454.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.454.0', title: 'Woodblock, clay type, press or lithography?',
+      lines: [
+        'A new table, the printing board, stands north-west of the house, in the Spruce Taiga.',
+        'Each day three cards come up about four ways of printing: from a carved woodblock, with little tiles of clay type, with a printing press and by lithography, from a flat stone. Say which way each card is about.',
+        'On the board, the one you are looking for comes to life: a roller inks a carved block and a sheet lifts off with the print, little clay tiles are set one by one into an iron frame, a press comes down and prints a page at a time, and a roller of ink runs over a flat stone, where the ink sticks only to the greasy drawing.',
+        'After the three cards, there is a question a day about printing, and twelve facts for your notebook, under Materials.'
+      ]
+    },
     {
       v: '1.453.1', title: 'A Saturn lamp for your home',
       lines: [
