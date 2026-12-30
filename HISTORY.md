@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.443 brought, as the game's What's new card said it at the time. From 1.443 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.444 brought, as the game's What's new card said it at the time. From 1.444 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.443.1: A counting rods tray for your home
+
+- In Things, for 25 sparkles, there is now a counting rods tray for your cottage: a little wooden frame with a green cloth, where small bamboo rods lie to show how many bugs you have caught.
+- The ones stand up, the tens lie across, the hundreds stand up again, and a rod laid across the others counts for five. When you walk up close, the rods are laid down one by one.
+- Counting rods were used in China for over two thousand years to work out sums. Where a digit was zero, a space was left.
+
+## 1.443.0: Tally, quipu, counting rods or clay tokens?
+
+- A new table, the keeping count board, stands north-west of the house, in the tundra.
+- Each day three cards come up about four old ways people kept count: tally sticks, quipus, counting rods and clay tokens. Say which one each card is about.
+- On the board, the one you are looking for keeps a count: notches are cut one by one into a stick, which then splits in two, knots are tied one by one on a cord, little rods slide into place to make 27, or clay tokens drop into a clay bowl that closes into a ball, with marks pressed on its outside.
+- After the three cards, there is a question a day about keeping count, and twelve facts for your notebook, under Numbers and data.
 
 ## 1.442.1: A crystal jar for your home
 

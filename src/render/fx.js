@@ -83,6 +83,19 @@
      as Alaska and Norway). It is drawn by the sea turtles board's own
      turtle (GG.SeaTurtles.turtleArt). */
   var TURTLE_FIRST = 25, TURTLE_EVERY = 100, TURTLE_LIFE = 18, TURTLE_SPEED = 7, TURTLE_IN = 34, TURTLE_UP0 = 6, TURTLE_UP1 = 9;
+  /* v1.445.1: and, after the seabirds board, an albatross now and then
+     glides over the sea in view, further out than the seals, weaving from
+     side to side on its long, stiff wings without ever flapping them, with
+     its shadow on the water below. By day, at any time of year; it waits
+     for a moment when no whale, seal, ship or leatherback is in sight, but
+     they do not wait for it, as it is up in the air: the first after
+     ALB_FIRST seconds of looking at the sea, then one every ALB_EVERY
+     seconds, each in sight for ALB_LIFE seconds, weaving ALB_WEAVE px to
+     each side. The first time, a note says what it is (Wikipedia on the
+     albatross: it can cover almost 1,000 km a day without flapping its
+     wings, and the great albatrosses have the widest wings of any bird).
+     Seen from above, it is drawn here (drawAlbatross). */
+  var ALB_FIRST = 30, ALB_EVERY = 150, ALB_LIFE = 16, ALB_SPEED = 34, ALB_OUT = 90, ALB_WEAVE = 14, ALB_W = 0.8;
   /* v1.346.1: and, after the breezes board, on the beach (within BREEZE_NEAR
      of the sea, in cells of the water mask) pale wisps of the breeze drift
      across: in from the sea by day (the sea breeze), and out to sea at
@@ -395,6 +408,9 @@
     turtleT: 0,        // v1.419.1: time spent looking at the open sea, by day, since the last leatherback
     turtle: null,      // the leatherback going by now: { x, y, dir, life, told }
     turtles: 0,        // how many have gone by this visit
+    albT: 0,           // v1.445.1: time spent looking at the open sea, by day, since the last albatross
+    alb: null,         // the albatross gliding over now: { x, y0, y, dir, life, told }
+    albs: 0,           // how many have glided over this visit
     whales: 0,         // how many have passed this visit
     shipT: 0,          // v1.340.1: time spent looking at the open sea, by day
     ship: null,        // the tall ship sailing past now: { x, y, dir, life }
@@ -738,6 +754,7 @@
       this.sealUpdate(dt, winter);
       this.shipUpdate(dt, winter, cam, vh);
       this.turtleUpdate(dt, winter);
+      this.albUpdate(dt, cam, vh);   // v1.445.1
       var wh = this.whale;
       if (wh) {
         wh.life += dt; wh.x += wh.dir * WHALE_SPEED * dt;
@@ -868,6 +885,79 @@
       }
       c.restore();
     },
+    /* v1.445.1: the albatross: across the sea in view, weaving from side
+       to side without flapping */
+    albUpdate: function (dt, cam, vh) {
+      var ab = this.alb;
+      if (ab) {
+        ab.life += dt; ab.x += ab.dir * ALB_SPEED * dt; ab.y = ab.y0 + ALB_WEAVE * Math.sin(ab.life * ALB_W);
+        if (ab.life >= 2 && !ab.told && GG.Save && GG.Save.data && !GG.Save.data.seenAlbatross && GG.UI && GG.UI.toast) {
+          ab.told = true; GG.Save.data.seenAlbatross = true; GG.Save.save();
+          GG.UI.toast('An albatross is gliding over the sea. It can travel almost 1,000 km in a day without flapping its wings.', 6000);
+        }
+        if (ab.life >= ALB_LIFE) this.alb = null;
+        return;
+      }
+      if (!this._spot) return;
+      this.albT += dt;
+      var due = this.albs === 0 && !(GG.Save && GG.Save.data && GG.Save.data.seenAlbatross) ? ALB_FIRST : ALB_EVERY;
+      if (this.albT < due) return;
+      if (this.whale || this.seal || this.ship || this.turtle) return;   // it waits for the sea to be clear
+      var K = GG.World.KIND, dir = Math.random() < 0.5 ? -1 : 1, run = ALB_SPEED * ALB_LIFE, sx, sy, k, found = false, outs = [ALB_OUT, 45, 15];
+      var sea = function (x) { return GG.World.waterKind(x, sy) === K.SEA && GG.World.waterKind(x, sy - ALB_WEAVE - 10) === K.SEA && GG.World.waterKind(x, sy + ALB_WEAVE + 10) === K.SEA; };
+      /* as far out as is still in view, and over the sea all the way */
+      for (k = 0; k < outs.length && !found; k++) {
+        sy = this._spot[1] + outs[k];
+        if (cam && vh && sy > cam.y + vh - 40) continue;
+        for (var j = 0; j < 2 && !found; j++) {
+          if (j) dir = -dir;
+          sx = this._spot[0] - dir * run / 2;
+          found = sea(sx) && sea(sx + dir * run) && sea(sx + dir * run / 2) && sea(sx + dir * run / 4) && sea(sx + dir * run * 3 / 4);
+        }
+      }
+      if (!found) { this.albT = due - 5; return; }
+      this.alb = { x: sx, y0: sy, y: sy, dir: dir, life: 0, told: false };
+      this.albT = 0; this.albs++;
+    },
+    /* its heading, in radians, as it weaves: along x, tipped by its weave */
+    albHeading: function (ab) {
+      return Math.atan2(ALB_WEAVE * ALB_W * Math.cos(ab.life * ALB_W), ab.dir * ALB_SPEED);
+    },
+    /* the albatross seen from above: long, narrow dark wings held out
+       straight, a white body and head and a pale bill; its shadow below */
+    albShape: function (c, S, bank, col, wingCol, billCol) {
+      var i, sp;
+      for (i = -1; i <= 1; i += 2) {
+        sp = 34 * (1 + i * bank * 0.1);
+        c.fillStyle = wingCol; c.beginPath();
+        c.moveTo(3 * S, i * 3 * S);
+        c.quadraticCurveTo(4 * S, i * sp * 0.55 * S, 0.5 * S, i * sp * S);
+        c.quadraticCurveTo(-2.6 * S, i * (sp + 1.4) * S, -3.6 * S, i * sp * 0.92 * S);
+        c.quadraticCurveTo(-5.4 * S, i * sp * 0.5 * S, -5 * S, i * 3 * S);
+        c.closePath(); c.fill();
+      }
+      c.fillStyle = col;
+      c.beginPath(); c.moveTo(-9 * S, -2.6 * S); c.lineTo(-15 * S, -2 * S); c.lineTo(-15 * S, 2 * S); c.lineTo(-9 * S, 2.6 * S); c.closePath(); c.fill();
+      c.beginPath(); c.ellipse(0, 0, 11 * S, 3.8 * S, 0, 0, TAU); c.fill();
+      c.beginPath(); c.arc(11 * S, 0, 3.4 * S, 0, TAU); c.fill();
+      if (billCol) { c.fillStyle = billCol; c.beginPath(); c.moveTo(13.6 * S, -1.3 * S); c.lineTo(21 * S, 0); c.lineTo(13.6 * S, 1.3 * S); c.closePath(); c.fill(); }
+    },
+    drawAlbatross: function (c, cam) {
+      var ab = this.alb;
+      if (!ab) return;
+      var L = ab.life, x = ab.x - cam.x, y = ab.y - cam.y, S = 1.15, h = this.albHeading(ab), bank = Math.sin(L * ALB_W) * ab.dir;
+      var a = Math.min(1, L / 1.5) * Math.min(1, Math.max(0, (ALB_LIFE - L) / 1.5));
+      if (a <= 0.01) return;
+      c.save();
+      /* its shadow on the water, below and to one side */
+      c.globalAlpha = a * 0.22;
+      c.save(); c.translate(x + 10, y + 26); c.rotate(h); this.albShape(c, S, bank, '#123a5a', '#123a5a', null); c.restore();
+      /* the albatross */
+      c.globalAlpha = a;
+      c.translate(x, y); c.rotate(h);
+      this.albShape(c, S, bank, '#fafaf6', '#4c505a', '#efc894');
+      c.restore();
+    },
     drawShip: function (c, cam) {
       var sh = this.ship;
       if (!sh) return;
@@ -943,6 +1033,7 @@
       this.drawShip(c, cam);
       this.drawTurtle(c, cam);   // v1.419.1
       this.drawSeal(c, cam);
+      this.drawAlbatross(c, cam);   // v1.445.1
       var wh = this.whale;
       if (!wh) return;
       var L = wh.life, x = wh.x - cam.x, y = wh.y - cam.y, d = wh.dir, S = 1.6, i;
@@ -1296,6 +1387,7 @@
       this.seal = null; this.sealT = 0;
       this.ship = null; this.shipT = 0;
       this.turtle = null; this.turtleT = 0;
+      this.alb = null; this.albT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
       this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0; this.kiteT = 0; this.sgSeen = 0;
     }

@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.445.0';
+  GG.VERSION = '1.445.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.445.1', title: 'An albatross at sea',
+      lines: [
+        'By day, an albatross now and then glides over the sea, weaving from side to side on its long, stiff wings without ever flapping them.',
+        'Albatrosses can travel almost 1,000 km in a day without flapping their wings, and the biggest have the widest wings of any bird, more than 3.4 metres from tip to tip.',
+        'Look for one from the beach, at any time of year.'
+      ]
+    },
     {
       v: '1.445.0', title: 'Albatross, frigatebird, gannet or shearwater?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for happens: rain falls on dry ground and tiny bubbles carry its earthy smell up, streaks of rain slide down from a cloud and fade away before the ground, rain falls in sunshine as a rainbow shows, or tiny ice crystals glitter in a clear, cold sky.',
         'After the three cards, there is a question a day about weather wonders, and twelve facts for your notebook, under Weather and ice.'
       ]
-    },
-    {
-      v: '1.443.1', title: 'A counting rods tray for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a counting rods tray for your cottage: a little wooden frame with a green cloth, where small bamboo rods lie to show how many bugs you have caught.',
-        'The ones stand up, the tens lie across, the hundreds stand up again, and a rod laid across the others counts for five. When you walk up close, the rods are laid down one by one.',
-        'Counting rods were used in China for over two thousand years to work out sums. Where a digit was zero, a space was left.'
-      ]
-    },
-    {
-      v: '1.443.0', title: 'Tally, quipu, counting rods or clay tokens?',
-      lines: [
-        'A new table, the keeping count board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up about four old ways people kept count: tally sticks, quipus, counting rods and clay tokens. Say which one each card is about.',
-        'On the board, the one you are looking for keeps a count: notches are cut one by one into a stick, which then splits in two, knots are tied one by one on a cord, little rods slide into place to make 27, or clay tokens drop into a clay bowl that closes into a ball, with marks pressed on its outside.',
-        'After the three cards, there is a question a day about keeping count, and twelve facts for your notebook, under Numbers and data.'
-      ]
     }
   ].concat([
+    '1.443.1 A counting rods tray for your home',
+    '1.443.0 Tally, quipu, counting rods or clay tokens?',
     '1.442.1 A crystal jar for your home',
     '1.442.0 Geode, concretion, fulgurite or desert rose?',
     '1.441.1 A two-switch lamp for your home',

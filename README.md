@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **An albatross at sea (v1.445.1)** - after the seabirds board, by day an
+  albatross now and then glides over the sea in view (`GG.FX.albUpdate`,
+  `src/render/fx.js`), further out than the seals, weaving from side to
+  side on its long, stiff wings without ever flapping them (`ALB_WEAVE`,
+  `GG.FX.albHeading`), with its shadow on the water below. It comes at any
+  time of year, and waits for a moment when no whale, seal, ship or
+  leatherback is in sight, but they do not wait for it, as it is up in the
+  air: the first after `ALB_FIRST` seconds of looking at the sea, then one
+  every `ALB_EVERY` seconds, each in sight for `ALB_LIFE` seconds. The
+  first time, a note says what it is (kept as `seenAlbatross` in the
+  save). It is drawn from above (`GG.FX.albShape`, `GG.FX.drawAlbatross`).
+  From Wikipedia on the albatross: it can cover almost 1,000 km a day
+  without flapping its wings, and the great albatrosses have the widest
+  wings of any bird, more than 3.4 metres. What's new now keeps only the
+  names of 1.443.0 and 1.443.1 (their words are in `HISTORY.md`). Test:
+  `tests29380/albatross.js` (outside the repo).
+
 * **Albatross, frigatebird, gannet or shearwater? (v1.445)** - a seabirds
   board, `src/game/seabirds.js` (`GG.Seabirds`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `seabirds`, ids
