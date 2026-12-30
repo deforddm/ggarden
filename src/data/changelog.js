@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.450.1';
+  GG.VERSION = '1.451.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.451.0', title: 'Equals, plus, times or division sign?',
+      lines: [
+        'A new table, the signs board, stands north of the house, in the Tundra.',
+        'Each day three cards come up about four signs we use in sums, and where each one came from: the equals sign, the plus sign, the times sign and the division sign. Say which one each card is about.',
+        'On the board, the one you are looking for comes to life: a long, wide equals sign, like the very first, slides in to the size we write today, the letters et turn into a plus sign, tiles are laid in two rows of three, and six pebbles are shared out fairly, three each.',
+        'After the three cards, there is a question a day about the signs in sums, and twelve facts for your notebook, under Numbers and data.'
+      ]
+    },
     {
       v: '1.450.1', title: 'A smaller one-file garden',
       lines: [

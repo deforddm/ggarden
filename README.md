@@ -4921,6 +4921,32 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Equals, plus, times or division sign? (v1.451)** - a signs board,
+  `src/game/mathsigns.js` (`GG.MathSigns`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `mathsigns`, ids `yg-`, the
+  378th spot, north of the house, in the tundra). Three cards for each of
+  four signs used in sums: the equals sign (invented in 1557 by Robert
+  Recorde, a mathematician from Wales, in The Whetstone of Witte; two lines
+  side by side because no two things can be more equal; much wider at
+  first), the plus sign (a quick way to write et, the Latin for and; perhaps
+  first in Nicole Oresme's notes of the 1300s; used by Johannes Widmann in
+  1489 for a surplus, not yet for adding), the times sign (first known in
+  1618, in extra pages at the back of a book by John Napier; used by William
+  Oughtred in 1631; read as by between two lengths) and the division sign
+  (first used by Johann Rahn in 1659; also called the obelus, from a Greek
+  word for a sharpened stick or a pointed pillar; used to mean take away in
+  Norway). The signs are always drawn as shapes (`equalsSign`, `plusSign`,
+  `timesSign`, `divisionSign`, `minusSign`), never as letters, as the game's
+  fonts may not have a division sign; the pictures also use old books
+  (`openBook`, `closedBook`, `scribble`), pebbles (`pebble`), a pointed
+  stone pillar (`pillar`), floor tiles (`tile`) and a floor with a rug. The
+  board is four little windows, and the card's one lights up in gold and
+  comes to life (`narrowing`, `joining`, `tiling`, `sharing`). A question a
+  day about the signs in sums, and twelve facts in the notebook, under
+  Numbers and data. From Wikipedia on the equals sign, the plus and minus
+  signs, the multiplication sign and the obelus. Test:
+  `tests29600/mathsigns.js` (outside the repo).
+
 * **A smaller one-file garden (v1.450.1)** - the one-file page,
   `dist/index.html`, now goes out packed, as the copy in Claude is:
   `tests/pack.js` is a module now (`packPage(page)`, which gives the packed
