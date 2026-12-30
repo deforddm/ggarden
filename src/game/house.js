@@ -897,6 +897,11 @@
         if (Pb && Math.hypot(Pb.x - e.x, Pb.y - e.y) < PB.reach) toward = Math.atan2(Pb.y - (e.y + PB.cy), Pb.x - e.x);
         GG.HomeArt.plasmaBallLive(c, e.x - cam.x, e.y - cam.y, t, toward);
       }
+      if (e.id === 'budgiestand') {   // v1.436.1: its budgerigar hops along its perch and rings its bell, turns to look at her when she comes close, and sits still at night
+        var Pg = GG.Player, BS = GG.HomeArt.BUDGIESTAND, lookL = null;
+        if (Pg && Math.hypot(Pg.x - e.x, Pg.y - e.y) < BS.reach) lookL = Pg.x < e.x;
+        GG.HomeArt.budgieStandLive(c, e.x - cam.x, e.y - cam.y, t, lookL, GG.Time.isDark());
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

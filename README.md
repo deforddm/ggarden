@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A budgerigar for your home (v1.436.1)** - after the parrots board, a
+  budgie play stand for her cottage, in Things for 25 sparkles
+  (`budgiestand` in `src/data/homedecor.js`): a wooden stand with a perch
+  across the top, a little ladder and a brass bell, and a tame green
+  budgerigar that lives on it, drawn with the garden's own parrot drawing
+  (`GG.AnimalArt`, in the budgie's colours). Every few seconds it hops along
+  its perch, and now and then it hops to the end and rings its bell
+  (`GG.HomeArt.budgieAt`); when she comes close
+  (`GG.HomeArt.BUDGIESTAND.reach`) it turns to look at her, and at night,
+  and for less motion, it sits still in the middle. The stand is painted
+  once (`ITEM.budgiestand`) and the budgerigar and bell drawn live
+  (`GG.HomeArt.budgieStandLive`, `src/render/homeart.js`), in her cottage
+  (`src/game/house.js`) and, sitting still, in Things. From Wikipedia on the
+  budgerigar: tame ones can learn to speak and whistle, and like toys to
+  play with. What's new now keeps only the names of 1.434.0 and 1.434.1
+  (their words are in `HISTORY.md`). Test: `tests29020/budgiestand.js`
+  (outside the repo).
+
 * **Macaw, cockatoo, kea or budgerigar? (v1.436)** - a parrots board,
   `src/game/parrots.js` (`GG.Parrots`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `parrots`, ids `xq-`, the

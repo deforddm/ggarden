@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.436.0';
+  GG.VERSION = '1.436.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.436.1', title: 'A budgerigar for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a budgie play stand for your cottage: a wooden stand with a perch, a little ladder and a bell, and a tame green budgerigar that lives on it.',
+        'Every few seconds it hops along its perch, and now and then it hops to the end to ring its bell. Walk up close, and it turns to look at you. At night it sits still.',
+        'Tame budgerigars like toys to play with, and can learn to whistle and to speak.'
+      ]
+    },
     {
       v: '1.436.0', title: 'Macaw, cockatoo, kea or budgerigar?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for does its work: a belt carries charge up to a metal ball, two discs turn opposite ways, a plate is rubbed, touched and lifted, or drops of water fall into two cans, until a little spark jumps.',
         'After the three cards, there is a question a day about static electricity machines, and twelve facts for your notebook, under Electricity.'
       ]
-    },
-    {
-      v: '1.434.1', title: 'Five Platonic solids for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a little wooden shelf for your wall with all five Platonic solids on it: the tetrahedron, the cube, the octahedron, the dodecahedron and the icosahedron.',
-        'Each one turns slowly round in the light, at its own pace, so you can see all its faces: 4, 6, 8, 12 and 20 of them.',
-        'There are only five Platonic solids. Each has faces that are all the same regular shape, with the same number of them meeting at every corner.'
-      ]
-    },
-    {
-      v: '1.434.0', title: 'Which Platonic solid?',
-      lines: [
-        'A new table, the Platonic solids board, stands north-west of the house, in the tundra.',
-        'Each day three cards come up about four of the Platonic solids: the tetrahedron, the octahedron, the dodecahedron and the icosahedron. Say which solid each card is about.',
-        'On the board, the one you are looking for turns slowly round in the light, so you can see all its faces: four, eight, twelve or twenty of them.',
-        'After the three cards, there is a question a day about the Platonic solids, and twelve facts for your notebook, under Shapes and measures.'
-      ]
     }
   ].concat([
+    '1.434.1 Five Platonic solids for your home',
+    '1.434.0 Which Platonic solid?',
     '1.433.1 A sticky note board for your home',
     '1.433.0 Bubble wrap, Post-it, Bakelite or Silly Putty?',
     '1.432.1 A Mimosa for your home',

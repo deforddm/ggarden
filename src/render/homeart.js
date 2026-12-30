@@ -6354,6 +6354,67 @@
     c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 1.2; c.lineCap = 'round';
     c.beginPath(); c.arc(x, cy, P.r - 2.5, Math.PI * 1.1, Math.PI * 1.4); c.stroke();
   };
+  /* v1.436.1: after the parrots board, a budgerigar play stand for her
+     cottage: a wooden stand with a perch across the top, a little ladder
+     and a brass bell, and a tame green budgerigar that lives on it. Every
+     few seconds it hops along its perch, and now and then it hops to the
+     end to ring its bell; when she comes close it turns to look at her; at
+     night it sits still in the middle of its perch (Wikipedia, Budgerigar:
+     green and yellow with black, scalloped markings in the wild; tame
+     budgerigars can be taught to speak, whistle and play with humans, and
+     they need toys to keep them busy). For less motion it sits still. The
+     stand is painted once (ITEM.budgiestand); the budgerigar and its bell
+     are drawn live (A.budgieStandLive), with the garden's own parrot
+     drawing (GG.AnimalArt). */
+  var BGS = { reach: 60, every: 10, top: -40, L: -9, M: 0, R: 7, hop: 4, wood: '#a8784a', woodD: '#7a5432', woodL: '#c8986a', brass: '#d8b050', brassD: '#a8823a',
+    art: { shape: 'parrot', body: '#8fd44a', wing: '#c8e88a', face: '#f2f4d8', beak: '#c8b070', accent: '#3f6b28', cheek: '#5fa8d8', bars: true } };
+  A.BUDGIESTAND = BGS;
+  /* where the budgerigar is at time t: x, how far along its perch from
+     the stand's middle; up, how high it is in a hop; dir, the way it is
+     going (1 right, -1 left, 0 sitting); ring, how far its bell swings */
+  A.budgieAt = function (t, still) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    var B = BGS;
+    if (still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return { x: B.M, up: 0, dir: 0, ring: 0 };
+    var p = ((u % B.every) + B.every) % B.every, k;
+    var hop = function (a, b, k0) { var e = Math.min(1, Math.max(0, k0)); return { x: a + (b - a) * e, up: Math.sin(e * Math.PI) * B.hop, dir: b > a ? 1 : -1, ring: 0 }; };
+    if (p < 3) return { x: B.L, up: 0, dir: 0, ring: 0 };
+    if (p < 3.5) return hop(B.L, B.M, (p - 3) / 0.5);
+    if (p < 6) return { x: B.M, up: 0, dir: 0, ring: 0 };
+    if (p < 6.5) return hop(B.M, B.R, (p - 6) / 0.5);
+    if (p < 8.5) { k = (p - 6.5) / 2; return { x: B.R, up: 0, dir: 0, ring: 0.5 * Math.sin(k * Math.PI * 6) * (1 - k) }; }
+    if (p < 9.5) return hop(B.R, B.L, (p - 8.5) / 1);
+    return { x: B.L, up: 0, dir: 0, ring: 0 };
+  };
+  ITEM.budgiestand = function (c, x, y) {
+    var B = BGS, top = y + B.top;
+    shadow(c, x, y, 16, 3.5);
+    /* the base, the upright and the perch across the top */
+    c.fillStyle = B.woodD; ell(c, x, y - 2, 15, 3.6);
+    c.fillStyle = B.wood; ell(c, x, y - 3, 14, 3);
+    c.fillStyle = B.woodD; c.fillRect(x - 1.6, top, 3.2, y - 3 - top);
+    c.fillStyle = B.woodL; c.fillRect(x - 0.8, top, 0.9, y - 3 - top);
+    c.fillStyle = B.wood; c.fillRect(x - 13, top - 1.2, 26, 2.6);
+    c.fillStyle = B.woodD; c.fillRect(x - 13, top + 0.8, 26, 0.6);
+    /* the little ladder up the left side */
+    c.strokeStyle = B.woodL; c.lineWidth = 0.8;
+    c.beginPath(); c.moveTo(x - 10, top + 2); c.lineTo(x - 13, y - 5); c.moveTo(x - 7, top + 2); c.lineTo(x - 10, y - 5);
+    for (var r = 0; r < 6; r++) { var ry = top + 6 + r * 5.6, rx = x - 10.6 - r * 0.47; c.moveTo(rx, ry); c.lineTo(rx + 3, ry); }
+    c.stroke();
+    /* the hook for the bell, at the right end */
+    c.strokeStyle = '#8a8a92'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x + 12, top + 1); c.lineTo(x + 12, top + 4); c.stroke();
+  };
+  A.budgieStandLive = function (c, x, y, t, faceLeft, still) {
+    var B = BGS, top = y + B.top, P = A.budgieAt(t, still);
+    /* its bell, swinging when it is rung */
+    c.save(); c.translate(x + 12, top + 4); c.rotate(P.ring);
+    c.fillStyle = B.brass; pen(c, -2.4, 6); c.quadraticCurveTo(-2.4, 1.4, 0, 1.4); c.quadraticCurveTo(2.4, 1.4, 2.4, 6); shut(c);
+    c.fillStyle = B.brassD; c.fillRect(-2.6, 5.6, 5.2, 0.9); circ(c, 0, 6.9, 0.7);
+    c.restore();
+    /* the budgerigar, facing her when she is close, or the way it hops */
+    var left = typeof faceLeft === 'boolean' ? faceLeft : P.dir < 0;
+    if (GG.AnimalArt) GG.AnimalArt.draw(c, { id: 'stand_budgie', art: B.art, size: 1 }, x + P.x, top - 0.6 - P.up, 0.42, left, 0.3, 0, null);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6459,6 +6520,7 @@
     if (id === 'noteboard' && !still) A.noteBoardLive(c, x, y, t || 0, 5);   // in Things, with a few notes on it
     if (id === 'solidshelf' && !still) A.solidShelfLive(c, x, y, 0, true);   // in Things, still
     if (id === 'plasmaball' && !still) A.plasmaBallLive(c, x, y, t || 0, null);   // in Things, its tendrils of light
+    if (id === 'budgiestand' && !still) A.budgieStandLive(c, x, y, t || 0, null, true);   // in Things, its budgerigar sitting on its perch
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

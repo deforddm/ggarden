@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.434 brought, as the game's What's new card said it at the time. From 1.434 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.435 brought, as the game's What's new card said it at the time. From 1.435 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.434.1: Five Platonic solids for your home
+
+- In Things, for 25 sparkles, there is now a little wooden shelf for your wall with all five Platonic solids on it: the tetrahedron, the cube, the octahedron, the dodecahedron and the icosahedron.
+- Each one turns slowly round in the light, at its own pace, so you can see all its faces: 4, 6, 8, 12 and 20 of them.
+- There are only five Platonic solids. Each has faces that are all the same regular shape, with the same number of them meeting at every corner.
+
+## 1.434.0: Which Platonic solid?
+
+- A new table, the Platonic solids board, stands north-west of the house, in the tundra.
+- Each day three cards come up about four of the Platonic solids: the tetrahedron, the octahedron, the dodecahedron and the icosahedron. Say which solid each card is about.
+- On the board, the one you are looking for turns slowly round in the light, so you can see all its faces: four, eight, twelve or twenty of them.
+- After the three cards, there is a question a day about the Platonic solids, and twelve facts for your notebook, under Shapes and measures.
 
 ## 1.433.1: A sticky note board for your home
 

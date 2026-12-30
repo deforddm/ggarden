@@ -379,7 +379,9 @@
       /* v1.434.1: after the Platonic solids board, all five Platonic solids on a little wooden shelf for the wall, each turning slowly at its own pace (drawn live: GG.HomeArt.solidShelfLive) */
       { id: 'solidshelf', name: 'Platonic solids shelf', price: 25, wall: 1, fw: 74, ht: 24, fresh: 1 },
       /* v1.435.1: after the static machines board, a plasma ball whose tendrils of light wander, and reach out towards her when she comes close (drawn live: GG.HomeArt.plasmaBallLive) */
-      { id: 'plasmaball', name: 'Plasma ball', price: 20, fw: 30, fd: 12, ht: 46, glow: 1, fresh: 1 }
+      { id: 'plasmaball', name: 'Plasma ball', price: 20, fw: 30, fd: 12, ht: 46, glow: 1, fresh: 1 },
+      /* v1.436.1: after the parrots board, a play stand with a tame budgerigar that hops along its perch, rings its bell and turns to look at her (drawn live: GG.HomeArt.budgieStandLive) */
+      { id: 'budgiestand', name: 'Budgie play stand', price: 25, fw: 34, fd: 12, ht: 58, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */
