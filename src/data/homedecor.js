@@ -383,7 +383,9 @@
       /* v1.436.1: after the parrots board, a play stand with a tame budgerigar that hops along its perch, rings its bell and turns to look at her (drawn live: GG.HomeArt.budgieStandLive) */
       { id: 'budgiestand', name: 'Budgie play stand', price: 25, fw: 34, fd: 12, ht: 58, fresh: 1 },
       /* v1.437.1: after the nerve cells board, a fibre optic lamp whose strands branch out like dendrites, with coloured lights at their tips that drift round the rainbow and shine brighter when she comes close (drawn live: GG.HomeArt.fibreLampLive) */
-      { id: 'fibrelamp', name: 'Fibre optic lamp', price: 20, fw: 38, fd: 12, ht: 48, glow: 1, fresh: 1 }
+      { id: 'fibrelamp', name: 'Fibre optic lamp', price: 20, fw: 38, fd: 12, ht: 48, glow: 1, fresh: 1 },
+      /* v1.438.1: after the rock marks board, a little rock garden whose rake draws fresh ripples in the sand when she comes close (drawn live: GG.HomeArt.rockGardenLive) */
+      { id: 'rockgarden', name: 'Little rock garden', price: 25, fw: 44, fd: 16, ht: 28, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

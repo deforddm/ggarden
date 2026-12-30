@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A little rock garden for your home (v1.438.1)** - after the rock marks
+  board, a little rock garden for her cottage, in Things for 25 sparkles
+  (`rockgarden` in `src/data/homedecor.js`): a low wooden tray of pale sand
+  with three rocks, a tuft of moss and a tiny rake, the sand raked into
+  ripples that run across the tray and bend round each rock, with rings
+  round the rocks. When she comes close (`GG.HomeArt.ROCKGARDEN.reach`) the
+  rake glides across the sand, smoothing it ahead and leaving the ripples
+  fresh behind it, rests, then starts again (`GG.HomeArt.rakeAt`);
+  otherwise, and for less motion, it rests along the edge. The tray, sand,
+  ripples and rocks are painted once (`ITEM.rockgarden`) and the rake, with
+  the smooth sand ahead of it, drawn live (`GG.HomeArt.rockGardenLive`,
+  `src/render/homeart.js`), in her cottage (`src/game/house.js`) and in
+  Things. From Wikipedia on the Japanese dry garden: rocks, moss and gravel
+  or sand raked to look like ripples in water, the rocks standing for
+  mountains or islands. What's new now keeps only the names of 1.436.0 and
+  1.436.1 (their words are in `HISTORY.md`). Test:
+  `tests29100/rockgarden.js` (outside the repo).
+
 * **Ripples, mud cracks, cross-bedding or raindrops? (v1.438)** - a rock
   marks board, `src/game/sedmarks.js` (`GG.SedMarks`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `sedmarks`, ids

@@ -6465,6 +6465,89 @@
       c.fillStyle = 'rgba(255,255,255,0.85)'; circ(c, p[0], p[1], 0.45);
     }
   };
+  /* v1.438.1: after the rock marks board, a little rock garden for her
+     cottage: a low wooden tray of pale sand with three rocks, the sand
+     raked into ripples that run across it and round each rock, and a tiny
+     rake. When she walks up close the rake glides slowly across the sand,
+     smoothing it and drawing the ripples fresh behind it, and then it
+     starts again; otherwise it rests at the side (Wikipedia, Japanese dry
+     garden: rocks, moss and gravel or sand, raked to look like ripples in
+     water; the rocks can stand for mountains or islands; the raked
+     patterns are redone often). For less motion the rake rests. The tray,
+     sand, ripples and rocks are painted once (ITEM.rockgarden); the rake,
+     and the smooth sand ahead of it, are drawn live (A.rockGardenLive). */
+  var RKG = { reach: 60, every: 7, rake: 5, w: 19, top: -15, bot: -5, wood: '#a87a4a', woodD: '#7a5432', woodL: '#c8986a', sand: '#efe3c6', line: '#cbb88e', lineL: '#fbf4e2', rock: '#8a8a90', rockD: '#626268', rockL: '#b0b0b6',
+    rocks: [[-10, -11.5, 3.2], [3, -9.5, 2.4], [11, -12, 1.8]] };
+  A.ROCKGARDEN = RKG;
+  /* how far across the rake is, from 0 (left) to 1 (right), or -1 when it
+     rests at the side */
+  A.rakeAt = function (t, active, still) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    if (!active || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return -1;
+    var p = ((u % RKG.every) + RKG.every) % RKG.every;
+    return p < RKG.rake ? p / RKG.rake : -1;
+  };
+  function rkgRocks(c, x, y) {
+    RKG.rocks.forEach(function (r) {
+      c.fillStyle = 'rgba(80,60,40,0.18)'; ell(c, x + r[0] + 0.6, y + r[1] + r[2] * 0.45, r[2] * 1.2, r[2] * 0.45);
+      c.fillStyle = RKG.rockD; ell(c, x + r[0], y + r[1], r[2] * 1.05, r[2] * 0.8);
+      c.fillStyle = RKG.rock; ell(c, x + r[0] - r[2] * 0.12, y + r[1] - r[2] * 0.12, r[2] * 0.9, r[2] * 0.66);
+      c.fillStyle = RKG.rockL; ell(c, x + r[0] - r[2] * 0.35, y + r[1] - r[2] * 0.35, r[2] * 0.32, r[2] * 0.2);
+    });
+  }
+  function rkgSand(c, x, y, x0, x1, raked) {
+    var B = RKG;
+    c.save(); c.beginPath(); c.rect(x0, y + B.top, x1 - x0, B.bot - B.top); c.clip();
+    c.fillStyle = B.sand; c.fillRect(x0, y + B.top, x1 - x0, B.bot - B.top);
+    if (raked) {
+      /* the ripples: lines across the tray, bending round each rock, and rings round the rocks */
+      c.lineWidth = 0.45;
+      for (var k = 0; k < 5; k++) {
+        var ly = y + B.top + 1.2 + k * 1.9;
+        c.strokeStyle = B.line; c.beginPath();
+        for (var xx = x - B.w; xx <= x + B.w + 0.5; xx += 0.5) {
+          var dy = 0;
+          B.rocks.forEach(function (r) { var dx = (xx - x - r[0]) / (r[2] * 2.6); if (Math.abs(dx) < 1) dy += (ly - (y + r[1]) > 0 ? 1 : -1) * Math.cos(dx * Math.PI / 2) * r[2] * 0.55; });
+          if (xx === x - B.w) c.moveTo(xx, ly + dy); else c.lineTo(xx, ly + dy);
+        }
+        c.stroke();
+      }
+      B.rocks.forEach(function (r) {
+        for (var n = 1; n <= 2; n++) { c.strokeStyle = B.line; c.beginPath(); c.ellipse(x + r[0], y + r[1], r[2] * (1.15 + n * 0.45), r[2] * (0.85 + n * 0.32), 0, 0, Math.PI * 2); c.stroke(); }
+      });
+    }
+    c.restore();
+  }
+  ITEM.rockgarden = function (c, x, y) {
+    var B = RKG;
+    shadow(c, x, y, B.w + 3, 3);
+    /* the tray: its front, then its rim round the sand */
+    c.fillStyle = B.woodD; c.fillRect(x - B.w - 1.5, y + B.bot, (B.w + 1.5) * 2, -B.bot);
+    c.fillStyle = B.wood; c.fillRect(x - B.w - 1.5, y + B.bot, (B.w + 1.5) * 2, -B.bot - 1.4);
+    c.fillStyle = B.woodL; c.fillRect(x - B.w - 1.5, y + B.top - 1.5, (B.w + 1.5) * 2, B.bot - B.top + 1.5);
+    rkgSand(c, x, y, x - B.w, x + B.w, true);
+    rkgRocks(c, x, y);
+    /* a tuft of moss by the biggest rock */
+    c.fillStyle = '#6a9a4a'; ell(c, x - 13.5, y - 9.8, 1.6, 0.9); ell(c, x - 12, y - 9.2, 1.2, 0.7);
+  };
+  A.rockGardenLive = function (c, x, y, t, active, still) {
+    var B = RKG, p = A.rakeAt(t, active, still), rx;
+    if (p >= 0) {
+      /* ahead of the rake the sand is smooth; behind it, freshly raked */
+      rx = x - B.w + p * B.w * 2;
+      rkgSand(c, x, y, rx + 1.2, x + B.w, false);
+      c.save(); c.beginPath(); c.rect(rx + 1.2, y + B.top, x + B.w - rx, B.bot - B.top); c.clip(); rkgRocks(c, x, y); c.restore();
+      /* the rake: a little comb across the tray with its handle up and back */
+      c.fillStyle = B.woodD; c.fillRect(rx, y + B.top + 0.2, 1.2, B.bot - B.top - 0.4);
+      c.strokeStyle = B.wood; c.lineWidth = 0.9; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(rx + 0.6, y + (B.top + B.bot) / 2); c.lineTo(rx + 2.6, y + B.top - 9); c.stroke();
+    } else {
+      /* resting along the right-hand edge of the tray */
+      c.fillStyle = B.woodD; c.fillRect(x + B.w - 1.4, y + B.top + 0.4, 1.1, B.bot - B.top - 0.8);
+      c.strokeStyle = B.wood; c.lineWidth = 0.9; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x + B.w - 0.8, y + (B.top + B.bot) / 2); c.lineTo(x + B.w + 4, y + B.top - 8); c.stroke();
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6572,6 +6655,7 @@
     if (id === 'plasmaball' && !still) A.plasmaBallLive(c, x, y, t || 0, null);   // in Things, its tendrils of light
     if (id === 'budgiestand' && !still) A.budgieStandLive(c, x, y, t || 0, null, true);   // in Things, its budgerigar sitting on its perch
     if (id === 'fibrelamp' && !still) A.fibreLampLive(c, x, y, t || 0, false, true);   // in Things, the lights at its tips
+    if (id === 'rockgarden' && !still) A.rockGardenLive(c, x, y, t || 0, false, true);   // in Things, its rake resting at the side
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

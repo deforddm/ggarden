@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.438.0';
+  GG.VERSION = '1.438.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.438.1', title: 'A little rock garden for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a little rock garden for your cottage: a wooden tray of pale sand with three rocks, a tuft of moss and a tiny rake.',
+        'The sand is raked into ripples that run across the tray and round each rock. Walk up close, and the rake glides across the sand, smoothing it and drawing the ripples fresh behind it.',
+        'In a Japanese dry garden, sand or gravel is raked to look like ripples in water, and the rocks can stand for mountains or islands.'
+      ]
+    },
     {
       v: '1.438.0', title: 'Ripples, mud cracks, cross-bedding or raindrops?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for does something: signals come in along the dendrites, a signal travels down the long axon, a signal jumps from gap to gap along the myelin, or little messengers cross the gap at a synapse and the next cell lights up.',
         'After the three cards, there is a question a day about nerve cells, and twelve facts for your notebook, under Your body.'
       ]
-    },
-    {
-      v: '1.436.1', title: 'A budgerigar for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a budgie play stand for your cottage: a wooden stand with a perch, a little ladder and a bell, and a tame green budgerigar that lives on it.',
-        'Every few seconds it hops along its perch, and now and then it hops to the end to ring its bell. Walk up close, and it turns to look at you. At night it sits still.',
-        'Tame budgerigars like toys to play with, and can learn to whistle and to speak.'
-      ]
-    },
-    {
-      v: '1.436.0', title: 'Macaw, cockatoo, kea or budgerigar?',
-      lines: [
-        'A new table, the parrots board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four kinds of parrot: the macaw, the cockatoo, the kea and the budgerigar. Say which parrot each card is about.',
-        'On the board, the one you are looking for does something: the macaw flies in to its branch, the cockatoo raises its crest and bobs to a beat, the kea lifts a wing to show the orange beneath, or the budgerigar hops along its perch to ring a little bell.',
-        'After the three cards, there is a question a day about parrots, and twelve facts for your notebook, under Kinds of animal.'
-      ]
     }
   ].concat([
+    '1.436.1 A budgerigar for your home',
+    '1.436.0 Macaw, cockatoo, kea or budgerigar?',
     '1.435.1 A plasma ball for your home',
     '1.435.0 Which static electricity machine?',
     '1.434.1 Five Platonic solids for your home',

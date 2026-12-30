@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.436 brought, as the game's What's new card said it at the time. From 1.436 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.437 brought, as the game's What's new card said it at the time. From 1.437 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.436.1: A budgerigar for your home
+
+- In Things, for 25 sparkles, there is now a budgie play stand for your cottage: a wooden stand with a perch, a little ladder and a bell, and a tame green budgerigar that lives on it.
+- Every few seconds it hops along its perch, and now and then it hops to the end to ring its bell. Walk up close, and it turns to look at you. At night it sits still.
+- Tame budgerigars like toys to play with, and can learn to whistle and to speak.
+
+## 1.436.0: Macaw, cockatoo, kea or budgerigar?
+
+- A new table, the parrots board, stands west of the house, in the badlands.
+- Each day three cards come up about four kinds of parrot: the macaw, the cockatoo, the kea and the budgerigar. Say which parrot each card is about.
+- On the board, the one you are looking for does something: the macaw flies in to its branch, the cockatoo raises its crest and bobs to a beat, the kea lifts a wing to show the orange beneath, or the budgerigar hops along its perch to ring a little bell.
+- After the three cards, there is a question a day about parrots, and twelve facts for your notebook, under Kinds of animal.
 
 ## 1.435.1: A plasma ball for your home
 
