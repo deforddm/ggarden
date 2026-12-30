@@ -4921,6 +4921,33 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Dendrite, axon, myelin or synapse? (v1.437)** - a nerve cells board,
+  `src/game/neurons.js` (`GG.Neurons`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `neurons`, ids `xs-`, the
+  364th spot, north-west of the house, in the taiga). Three cards for each
+  of four parts of a nerve cell: the dendrites (named from the Greek for a
+  tree; on one big brain cell they take in signals from about 30,000 others;
+  first named by Wilhelm His in 1889), the axon (named from the Greek for an
+  axis, usually one to a cell; the longest over a metre long, from the
+  bottom of the spine to the toes; the squid's giant axon, up to 1 mm
+  across, used by Hodgkin and Huxley in 1939), myelin (it looks white, and
+  gives white matter its name; signals jump from gap to gap along it, the
+  fastest at about 120 m a second; Schwann cells wrap it round an axon in
+  many layers) and the synapse (a gap only about 20 nm wide, first seen with
+  electron microscopes in the 1950s; chemical messengers, neurotransmitters,
+  cross it; named from a Greek word meaning to fasten together, first used
+  in 1897). The reflexes board has sensory and motor nerve cells and the
+  brain parts board has the grey matter, so those are left out. The cells
+  are drawn with branching dendrites (`dendrites`, along which signals come
+  in: `alongDend`), a cell body (`soma`), an axon with its wrapping (`axon`,
+  `myelin`) and its knobbed end (`terminal`), and the two sides of a synapse
+  (`knob`, `receiver`). The board is four little windows, and the card's one
+  lights up in gold and its part does something (`incoming`, `travelling`,
+  `jumping`, `crossing`). A question a day about nerve cells, and twelve
+  facts in the notebook, under Your body. From Wikipedia on the neuron, the
+  dendrite, the axon, myelin and the synapse. Test: `tests29040/neurons.js`
+  (outside the repo).
+
 * **A budgerigar for your home (v1.436.1)** - after the parrots board, a
   budgie play stand for her cottage, in Things for 25 sparkles
   (`budgiestand` in `src/data/homedecor.js`): a wooden stand with a perch

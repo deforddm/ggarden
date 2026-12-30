@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.436.1';
+  GG.VERSION = '1.437.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.437.0', title: 'Dendrite, axon, myelin or synapse?',
+      lines: [
+        'A new table, the nerve cells board, stands north-west of the house, in the taiga.',
+        'Each day three cards come up about four parts of a nerve cell, or neuron: its dendrites, its axon, the myelin wrapped round the axon, and the synapse where it meets the next cell. Say which part each card is about.',
+        'On the board, the one you are looking for does something: signals come in along the dendrites, a signal travels down the long axon, a signal jumps from gap to gap along the myelin, or little messengers cross the gap at a synapse and the next cell lights up.',
+        'After the three cards, there is a question a day about nerve cells, and twelve facts for your notebook, under Your body.'
+      ]
+    },
     {
       v: '1.436.1', title: 'A budgerigar for your home',
       lines: [
