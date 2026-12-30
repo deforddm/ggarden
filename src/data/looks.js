@@ -157,6 +157,7 @@
     ACCS: [
       { id: 'none', name: 'Nothing' },
       { id: 'flower', name: 'Flower clip' },   // Guin
+      { id: 'flowercrown', name: 'Flower crown' },   // v1.451.1
       { id: 'bow', name: 'Bow' },
       { id: 'headband', name: 'Headband' },
       { id: 'catears', name: 'Cat ears' },

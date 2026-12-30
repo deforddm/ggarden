@@ -4921,6 +4921,18 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A flower crown to wear (v1.451.1)** - a new accessory, `flowercrown`
+  (Flower crown, in `GG.LOOKS.ACCS` right after the flower clip): a ring
+  of green leaves over the head, the same line as the headband's, with
+  five little flowers in the accessory's colour round it (four from the
+  side) and a pair of leaves between each two, drawn in `drawAcc` in
+  `src/render/playerart.js`; like the midsommarkrans, a wreath of flowers
+  and leaves worn at Midsummer in Sweden (Wikipedia, Midsommarkrans). It
+  comes off for the riding helmet, as the cap, the sun hat and the Black
+  Forest hat do, and its tile in My character shows a little more above
+  the head. What's new now keeps only the names of 1.449.0 and 1.449.1.
+  Test: `tests29620/flowercrown.js` (outside the repo).
+
 * **Equals, plus, times or division sign? (v1.451)** - a signs board,
   `src/game/mathsigns.js` (`GG.MathSigns`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `mathsigns`, ids `yg-`, the

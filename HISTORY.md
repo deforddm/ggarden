@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.449 brought, as the game's What's new card said it at the time. From 1.449 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.450 brought, as the game's What's new card said it at the time. From 1.450 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.449.1: A paint box for your home
+
+- In Things, for 25 sparkles, there is now a paint box for your cottage: a little tin of watercolours, with six colours in a row, a brush, and a sheet of paper in its open lid.
+- When you walk up close, the brush paints three washes onto the paper, one by one: yellow, then blue, then red. Where they cross, they make new colours: green, orange and purple.
+- Watercolours are see-through, so a colour painted over another lets it show through, and the two mix.
+
+## 1.449.0: Fresco, oil, watercolour or acrylic?
+
+- A new table, the paints board, stands north-east of the house, in the Spruce Taiga.
+- Each day three cards come up about four ways of painting, each with its own kind of paint: fresco, oil paint, watercolour and acrylic. Say which one each card is about.
+- On the board, the one you are looking for comes to life: a brush paints a little picture onto wet plaster, which dries into the wall, thick strokes of oil paint go onto a canvas one by one, two see-through washes of watercolour spread and cross, and the rain runs off a stroke of dry acrylic.
+- After the three cards, there is a question a day about paints, and twelve facts for your notebook, under Materials.
 
 ## 1.448.1: A crater tray for your home
 

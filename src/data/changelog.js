@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.451.0';
+  GG.VERSION = '1.451.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.451.1', title: 'A flower crown to wear',
+      lines: [
+        'A flower crown is a new thing to wear, in My character: a ring of green leaves around your head, with little flowers all round it in the colour you pick.',
+        'In Sweden, people wear a wreath of flowers and leaves like it, a midsommarkrans, at Midsummer.',
+        'It comes off while you wear a riding helmet, as the hats do.'
+      ]
+    },
     {
       v: '1.451.0', title: 'Equals, plus, times or division sign?',
       lines: [
@@ -57,25 +65,10 @@
         'On the board, the one you are looking for comes to life: still water on Uyuni turns it into a mirror of the sky, a racing car speeds across Bonneville, Etosha Pan fills with a shallow lake and flamingos come, and pelicans fly in to Lake Eyre.',
         'After the three cards, there is a question a day about salt flats, and twelve facts for your notebook, under Landscapes.'
       ]
-    },
-    {
-      v: '1.449.1', title: 'A paint box for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a paint box for your cottage: a little tin of watercolours, with six colours in a row, a brush, and a sheet of paper in its open lid.',
-        'When you walk up close, the brush paints three washes onto the paper, one by one: yellow, then blue, then red. Where they cross, they make new colours: green, orange and purple.',
-        'Watercolours are see-through, so a colour painted over another lets it show through, and the two mix.'
-      ]
-    },
-    {
-      v: '1.449.0', title: 'Fresco, oil, watercolour or acrylic?',
-      lines: [
-        'A new table, the paints board, stands north-east of the house, in the Spruce Taiga.',
-        'Each day three cards come up about four ways of painting, each with its own kind of paint: fresco, oil paint, watercolour and acrylic. Say which one each card is about.',
-        'On the board, the one you are looking for comes to life: a brush paints a little picture onto wet plaster, which dries into the wall, thick strokes of oil paint go onto a canvas one by one, two see-through washes of watercolour spread and cross, and the rain runs off a stroke of dry acrylic.',
-        'After the three cards, there is a question a day about paints, and twelve facts for your notebook, under Materials.'
-      ]
     }
   ].concat([
+    '1.449.1 A paint box for your home',
+    '1.449.0 Fresco, oil, watercolour or acrylic?',
     '1.448.1 A crater tray for your home',
     '1.448.0 Meteor Crater, Vredefort, Lonar or Ries?',
     '1.447.1 A haiku scroll for your home',

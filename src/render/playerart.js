@@ -1141,6 +1141,44 @@
       if (side) { antler(-2.0, -35.8, -1, '#8a6440', '#5a3e24'); antler(2.4, -37.2, -1, ANTLER, ANTLER_D); }
       else { antler(-5.4, -35.4, -1, ANTLER, ANTLER_D); antler(5.4, -35.4, 1, ANTLER, ANTLER_D); }
       c.restore();
+    } else if (a === 'flowercrown') {
+      /* v1.451.1: a flower crown, a ring of green leaves with little
+         flowers in the accessory's colour all round it, like the
+         midsommarkrans worn at Midsummer in Sweden (Wikipedia,
+         Midsommarkrans: a wreath made of flowers and leaves), seen from
+         the front, the side or behind; it comes off for the riding
+         helmet, as the hats do */
+      if (o.noHat) return;
+      var CRL = '#4f9a4a', CRD = '#357236', FP = [], fq, fn = side ? 4 : 5;
+      c.save(); c.lineCap = 'round';
+      c.beginPath();
+      if (side) { c.moveTo(-2.6, -28.6); c.quadraticCurveTo(-1.8, -38.8, 5.4, -37.4); }
+      else if (up) c.ellipse(0, -29.6, 10.4, 8.6, 0, Math.PI * 1.04, Math.PI * 1.96);
+      else c.ellipse(0, -29.4, 10.2, 7.8, 0, Math.PI * 1.02, Math.PI * 1.98);
+      nib(c, CRD, 2.6); c.stroke();
+      nib(c, CRL, 1.7); c.stroke();
+      c.restore();
+      /* where the flowers sit along the ring, and a leaf between each two */
+      for (fq = 0; fq < fn; fq++) {
+        var ft = (fq + 0.5) / fn;
+        if (side) FP.push([(1 - ft) * (1 - ft) * -2.6 + 2 * (1 - ft) * ft * -1.8 + ft * ft * 5.4, (1 - ft) * (1 - ft) * -28.6 + 2 * (1 - ft) * ft * -38.8 + ft * ft * -37.4]);
+        else { var fa = Math.PI * (1.12 + 0.76 * fq / (fn - 1)); FP.push(up ? [Math.cos(fa) * 10.4, -29.6 + Math.sin(fa) * 8.6] : [Math.cos(fa) * 10.2, -29.4 + Math.sin(fa) * 7.8]); }
+      }
+      for (fq = 0; fq + 1 < FP.length; fq++) {
+        var lx = (FP[fq][0] + FP[fq + 1][0]) / 2, ly = (FP[fq][1] + FP[fq + 1][1]) / 2, la = Math.atan2(FP[fq + 1][1] - FP[fq][1], FP[fq + 1][0] - FP[fq][0]);
+        fillE(c, lx, ly - 0.6, 1.6, 0.75, la - 0.5, CRL);
+        fillE(c, lx, ly + 0.6, 1.6, 0.75, la + 0.5, CRD);
+      }
+      for (fq = 0; fq < FP.length; fq++) {
+        var cx0 = FP[fq][0], cy0 = FP[fq][1];
+        for (var fp = 0; fp < 5; fp++) {
+          var pa = fp / 5 * TAU - Math.PI / 2 + fq;
+          (function (px, py) {
+            shade3(c, function (c) { ell(c, px, py, 1.3, 1.3); }, R.acc, R.accD, R.accL, 0.35);
+          })(cx0 + Math.cos(pa) * 1.5, cy0 + Math.sin(pa) * 1.5);
+        }
+        fillE(c, cx0, cy0, 0.95, 0.95, 0, R.acc.toLowerCase() === '#ffd23f' ? '#f0943a' : '#ffd45c');
+      }
     } else if (a === 'bobblehat') {
       /* v1.424.1: a Black Forest hat, after the famous forests board: a
          wide white straw hat with big round bobbles on top, in the
@@ -1402,9 +1440,10 @@
         blink = Math.sin(t * 0.9) > 0.985;
       }
       /* only a cap or a sun hat comes off for the riding helmet (v1.424.1:
-         and the Black Forest hat); every other look uses the very same
+         and the Black Forest hat, and from v1.451.1 the flower crown); every
+         other look uses the very same
          poses, so riding costs no new drawing */
-      var noHat = !!opts.noHat && (look.acc === 'cap' || look.acc === 'sunhat' || look.acc === 'bobblehat');
+      var noHat = !!opts.noHat && (look.acc === 'cap' || look.acc === 'sunhat' || look.acc === 'bobblehat' || look.acc === 'flowercrown');
       var img = this.sprite(look, dir || 'down', frame, blink, S, noHat, true);
       var bob = opts.bob || 0, lean = opts.lean || 0;
       c.save();
