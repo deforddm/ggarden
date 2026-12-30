@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.442 brought, as the game's What's new card said it at the time. From 1.442 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.443 brought, as the game's What's new card said it at the time. From 1.443 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.442.1: A crystal jar for your home
+
+- In Things, for 25 sparkles, there is now a crystal jar for your cottage: a glass jar of water with a pencil across its top, and a tiny seed crystal hanging on a thread.
+- Its crystal grows a little bigger every day for seven days from the day you get it, and when you walk up close, its faces catch the light.
+- A seed crystal is a small piece of crystal. Dip it into a solution with lots of material dissolved in it, and a larger crystal can grow from it.
+
+## 1.442.0: Geode, concretion, fulgurite or desert rose?
+
+- A new table, the surprising rocks board, stands west of the house, in the taiga.
+- Each day three cards come up about four rocks that form in surprising ways: geodes, concretions, fulgurites and desert roses. Say which one each card is about.
+- On the board, the one you are looking for forms: a round rock splits open to show crystals inside, a round lump grows in layers of mud, lightning strikes sand and leaves a branching tube of glass below, or a salty pool dries up as crystal petals fan open.
+- After the three cards, there is a question a day about surprising rocks, and twelve facts for your notebook, under Rocks and the Earth.
 
 ## 1.441.1: A two-switch lamp for your home
 

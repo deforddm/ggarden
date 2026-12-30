@@ -395,7 +395,9 @@
       /* v1.442.1: after the surprising rocks board, a crystal jar whose seed crystal grows a little bigger each day for seven days from the day she gets it (drawn live: GG.HomeArt.crystalJarLive) */
       { id: 'crystaljar', name: 'Crystal jar', price: 25, fw: 32, fd: 12, ht: 38, fresh: 1, grows: 7 },
       /* v1.443.1: after the keeping count board, a counting rods tray whose bamboo rods show, as rod numerals, how many bugs she has caught (drawn live: GG.HomeArt.countRodsLive) */
-      { id: 'countrods', name: 'Counting rods tray', price: 25, fw: 44, fd: 12, ht: 34, fresh: 1 }
+      { id: 'countrods', name: 'Counting rods tray', price: 25, fw: 44, fd: 12, ht: 34, fresh: 1 },
+      /* v1.444.1: after the weather wonders board, a rainstick on a little post that turns over when she comes close (drawn live: GG.HomeArt.rainstickLive) */
+      { id: 'rainstick', name: 'Rainstick', price: 25, fw: 40, fd: 10, ht: 50, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

@@ -930,6 +930,10 @@
         var Pr = GG.Player, nearR = !!(Pr && Math.hypot(Pr.x - e.x, Pr.y - e.y) < GG.HomeArt.COUNTRODS.reach);
         GG.HomeArt.countRodsLive(c, e.x - cam.x, e.y - cam.y, t, nearR);
       }
+      if (e.id === 'rainstick') {   // v1.444.1: it turns over every few seconds when she comes close, as its pebbles make a sound of rain
+        var Pk = GG.Player, nearK = !!(Pk && Math.hypot(Pk.x - e.x, Pk.y - e.y) < GG.HomeArt.RAINSTICK.reach);
+        GG.HomeArt.rainstickLive(c, e.x - cam.x, e.y - cam.y, t, nearK, false);
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

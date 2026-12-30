@@ -4921,6 +4921,25 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A rainstick for your home (v1.444.1)** - after the weather wonders
+  board, a rainstick for her cottage, in Things for 25 sparkles
+  (`rainstick` in `src/data/homedecor.js`): a long tube of dried cactus,
+  painted with four bands of colour and capped at both ends, standing
+  upright on a little wooden post. When she comes close
+  (`GG.HomeArt.RAINSTICK.reach`) it turns over every few seconds
+  (`GG.HomeArt.rainstickTurns`), and as the pebbles inside fall to its
+  other end a few little drops of rain drift down beside it for its sound
+  of rain (`GG.HomeArt.rainstickDrops`); still for less motion. The post
+  is painted once (`ITEM.rainstick`) and the stick and drops drawn live
+  (`GG.HomeArt.rainstickLive`, `src/render/homeart.js`), in her cottage
+  (`src/game/house.js`) and in Things. From Wikipedia on the rainstick: a
+  long, hollow tube of bamboo or dried cactus with small pins or thorns
+  arranged inside; when it is turned, the pebbles fall to the other end,
+  bouncing off them to make a sound like falling rain; in South America,
+  rainsticks are believed to have been invented by the Mapuche. What's new
+  now keeps only the names of 1.442.0 and 1.442.1 (their words are in
+  `HISTORY.md`). Test: `tests29340/rainstick.js` (outside the repo).
+
 * **Petrichor, virga, sunshower or diamond dust? (v1.444)** - a weather
   wonders board, `src/game/weatherwonders.js` (`GG.WeatherWonders`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and

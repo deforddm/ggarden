@@ -6880,6 +6880,70 @@
     }
     c.restore();
   };
+  /* v1.444.1: after the weather wonders board, a rainstick for her
+     cottage: a long tube of dried cactus, painted with bands of colour and
+     capped at both ends, standing upright on a little wooden post. When she walks
+     up close, it turns over every few seconds, and as the pebbles inside
+     fall to its other end, a few little drops of rain drift down beside it
+     for its sound of rain (Wikipedia, Rainstick: a long, hollow tube of
+     bamboo or dried cactus with small pins or thorns arranged inside; when
+     it is turned, the pebbles fall to the other end, bouncing off them to
+     make a sound like falling rain; in South America, believed to have
+     been invented by the Mapuche). Otherwise, and for less motion, it
+     rests still. The post is painted once (ITEM.rainstick); the stick and
+     the drops are drawn live (A.rainstickLive). */
+  var RS = { reach: 60, every: 5, turn: 0.9, fall: 2.2, len: 36, w: 6.4, py: -28, rest: Math.PI / 2,
+    body: '#c9a36c', bodyD: '#9c7a4a', bodyL: '#e2c08a', cap: '#7a5232', bands: ['#d0564a', '#e6bc44', '#4f9e66', '#4a7ec0'], post: '#8a6238', postD: '#6a4a2a', drop: '#6aa8e0' };
+  A.RAINSTICK = RS;
+  /* how far it has turned at time t, in half turns: 0 at rest, then one
+     more half turn each time it tips over while she is close */
+  A.rainstickTurns = function (t, active, still) {
+    if (!active || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return 0;
+    var u = +t || 0; if (!isFinite(u) || u < 0) u = 0;
+    var n = Math.floor(u / RS.every), ph = u - n * RS.every, e = Math.min(1, ph / RS.turn);
+    return (n % 2) + e * e * (3 - 2 * e);
+  };
+  /* how much the drops show, 0 to 1: while the pebbles fall, just after
+     each turn */
+  A.rainstickDrops = function (t, active, still) {
+    if (!active || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return 0;
+    var u = +t || 0; if (!isFinite(u) || u < 0) u = 0;
+    var ph = u % RS.every - RS.turn;
+    if (ph < 0 || ph > RS.fall) return 0;
+    return Math.min(1, ph / 0.3, (RS.fall - ph) / 0.5);
+  };
+  ITEM.rainstick = function (c, x, y) {
+    var B = RS;
+    shadow(c, x, y, 13, 3);
+    rect(c, B.postD, x - 10, y - 4, 20, 4);
+    rect(c, B.post, x - 9, y - 5, 18, 2);
+    rect(c, B.postD, x - 2, y + B.py, 4, -B.py - 4);
+    rect(c, B.post, x - 1.4, y + B.py, 2.2, -B.py - 4);
+  };
+  A.rainstickLive = function (c, x, y, t, active, still) {
+    var B = RS, turns = A.rainstickTurns(t, active, still), a = B.rest + turns * Math.PI, hl = B.len / 2, hw = B.w / 2;
+    var px = x, py = y + B.py;
+    c.save(); c.translate(px, py); c.rotate(a);
+    /* the tube, its painted bands and its two caps */
+    c.fillStyle = B.bodyD; c.fillRect(-hl, -hw, B.len, B.w);
+    c.fillStyle = B.body; c.fillRect(-hl, -hw, B.len, B.w * 0.72);
+    c.fillStyle = B.bodyL; c.fillRect(-hl, -hw + 0.6, B.len, B.w * 0.18);
+    B.bands.forEach(function (col, i) { var bx = -hl + B.len * (0.18 + i * 0.2); c.fillStyle = col; c.fillRect(bx, -hw, 2.4, B.w); });
+    c.fillStyle = B.cap; c.fillRect(-hl - 1.6, -hw - 0.6, 2.2, B.w + 1.2); c.fillRect(hl - 0.6, -hw - 0.6, 2.2, B.w + 1.2);
+    c.restore();
+    /* the pivot on the post */
+    c.fillStyle = B.postD; circ(c, px, py, 1.6);
+    var d = A.rainstickDrops(t, active, still);
+    if (d > 0) {
+      var u = ((+t || 0) % B.every) - B.turn;
+      c.save(); c.globalAlpha *= d; c.fillStyle = B.drop;
+      for (var i = 0; i < 6; i++) {
+        var dx = px + (i % 2 ? 1 : -1) * (9 + (i >> 1) * 3.5), dy = py - 18 + ((u * 6 + i * 3.7) % 16);
+        c.beginPath(); c.moveTo(dx, dy - 2.6); c.quadraticCurveTo(dx + 1.2, dy - 0.6, dx + 1.1, dy); c.arc(dx, dy, 1.1, 0, Math.PI); c.quadraticCurveTo(dx - 1.2, dy - 0.6, dx, dy - 2.6); c.closePath(); c.fill();
+      }
+      c.restore();
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6993,6 +7057,7 @@
     if (id === 'twolamp' && !still) A.twoLampLive(c, x, y, t || 0, false, true);   // in Things, both switches on and its bulb lit
     if (id === 'crystaljar') A.crystalJarLive(c, x, y, t || 0, still);   // in Things, its crystal fully grown
     if (id === 'countrods' && !still) A.countRodsLive(c, x, y, t || 0, false, false);   // in Things, all its rods lying in place
+    if (id === 'rainstick' && !still) A.rainstickLive(c, x, y, t || 0, false, false);   // in Things, the stick at rest on its post
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

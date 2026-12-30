@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.444.0';
+  GG.VERSION = '1.444.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.444.1', title: 'A rainstick for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a rainstick for your cottage: a long tube of dried cactus, painted with bands of colour, standing upright on a little wooden post.',
+        'When you walk up close, it turns over every few seconds, and a few little drops of rain drift down beside it as the pebbles inside fall to its other end.',
+        'Rainsticks are believed to have been invented in South America by the Mapuche. Small pins or thorns inside make the falling pebbles bounce, with a sound like rain.'
+      ]
+    },
     {
       v: '1.444.0', title: 'Petrichor, virga, sunshower or diamond dust?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for keeps a count: notches are cut one by one into a stick, which then splits in two, knots are tied one by one on a cord, little rods slide into place to make 27, or clay tokens drop into a clay bowl that closes into a ball, with marks pressed on its outside.',
         'After the three cards, there is a question a day about keeping count, and twelve facts for your notebook, under Numbers and data.'
       ]
-    },
-    {
-      v: '1.442.1', title: 'A crystal jar for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a crystal jar for your cottage: a glass jar of water with a pencil across its top, and a tiny seed crystal hanging on a thread.',
-        'Its crystal grows a little bigger every day for seven days from the day you get it, and when you walk up close, its faces catch the light.',
-        'A seed crystal is a small piece of crystal. Dip it into a solution with lots of material dissolved in it, and a larger crystal can grow from it.'
-      ]
-    },
-    {
-      v: '1.442.0', title: 'Geode, concretion, fulgurite or desert rose?',
-      lines: [
-        'A new table, the surprising rocks board, stands west of the house, in the taiga.',
-        'Each day three cards come up about four rocks that form in surprising ways: geodes, concretions, fulgurites and desert roses. Say which one each card is about.',
-        'On the board, the one you are looking for forms: a round rock splits open to show crystals inside, a round lump grows in layers of mud, lightning strikes sand and leaves a branching tube of glass below, or a salty pool dries up as crystal petals fan open.',
-        'After the three cards, there is a question a day about surprising rocks, and twelve facts for your notebook, under Rocks and the Earth.'
-      ]
     }
   ].concat([
+    '1.442.1 A crystal jar for your home',
+    '1.442.0 Geode, concretion, fulgurite or desert rose?',
     '1.441.1 A two-switch lamp for your home',
     '1.441.0 AND, OR, NOT or XOR?',
     '1.440.1 A rain cloud planter for your home',
