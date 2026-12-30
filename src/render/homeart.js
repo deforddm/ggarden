@@ -6944,6 +6944,156 @@
       c.restore();
     }
   };
+  /* v1.447.1: after the poems board, a haiku scroll for the wall: a hanging
+     scroll on a nail, its paper mounted on blue-green cloth between a
+     slim wooden rod at the top and a round one at the bottom, with a
+     little painting of the season it is now at the top of the paper
+     (blossom on a twig in spring, a dragonfly over the reeds in summer,
+     coloured leaves in autumn and snow on a bare twig in winter, as the
+     four seasons picture has the seasons) and three lines of poem brushed
+     in ink below it. Each garden day, the first time she walks up to it, a
+     note shows the day's haiku (GG.House.haikuUpdate): one of four for the
+     season, written for her garden (A.HAIKU, A.haikuFor). A haiku with a
+     little painting like this is called a haiga, often painted by the poet
+     with the same brush and ink, and a Japanese hanging scroll is a
+     kakemono, rolled up for keeping round the rod at its bottom
+     (Wikipedia, Haiga; Kakemono). The scroll is painted once
+     (ITEM.haikuscroll); the season's little painting is drawn live
+     (A.haikuScrollLive), still for less motion. */
+  var HKS = { nail: -58.4, rodTop: -52.6, mount: [-12, -51, 24, 45], paper: [-9.5, -47, 19, 37.5], rodBot: -7,
+    pic: [-9, -46, 18, 14], lines: [-27, -22, -17],
+    wood: '#6a4a2c', woodL: '#8a6a48', woodD: '#4a301c', knob: '#3a2414', cloth: '#557d86', clothD: '#3f646c', gold: '#c8a860',
+    paperC: '#f6efd8', ink: '#3a3540', reach: 42 };
+  A.HAIKU_SCROLL = HKS;
+  /* four haiku for each season (spring, summer, autumn, winter), three
+     lines each, of 5, 7 and 5 sounds, written for her garden */
+  A.HAIKU = [
+    ['A ladybird climbs', 'to the tip of a grass blade,', 'then opens its wings.'],
+    ['Bumblebee, so round,', 'hums her way from bloom to bloom,', 'all dusted with gold.'],
+    ['After the spring rain', 'the whole garden smells of earth,', 'and the worms come out.'],
+    ['Ants in a long line', 'follow the scent of the trail', 'all the way back home.'],
+    ['Over the still pond', 'a blue dragonfly hovers,', 'its wings catching light.'],
+    ['A butterfly rests', 'on the warm stone by the gate,', 'its wings open wide.'],
+    ['Crickets in the grass', 'rub their wings to make a song', 'all the summer night.'],
+    ['Quiet garden night:', 'a moth flutters round the lamp', 'under a full moon.'],
+    ['Red leaves drifting down', 'settle on the quiet pond', 'like tiny bright boats.'],
+    ['Under the old log', 'a pill woodlouse rolls up tight,', 'round as a marble.'],
+    ['High in the grey sky', 'the geese fly south in a V,', 'calling as they go.'],
+    ['A hedgehog curls up', 'in a warm nest of dry leaves', 'to sleep till spring comes.'],
+    ['Snow on the bird bath,', 'a robin hops on the fence,', 'its red breast so bright.'],
+    ['Frost on the window', 'has drawn ferns of ice all night', 'while the garden sleeps.'],
+    ['Snowflakes drifting down,', 'each one a star with six points,', 'no two quite the same.'],
+    ['Under the pond\u2019s ice', 'the frogs rest down in the mud,', 'waiting for the spring.']
+  ];
+  /* the day's haiku: one of the four for the season it is now (month as
+     the four seasons picture takes it), by the garden day */
+  A.haikuFor = function (day, month) {
+    var k = A.seasonsPicSeason(month), d = Math.floor(+day || 0);
+    if (!isFinite(d)) d = 0;
+    return A.HAIKU[k * 4 + ((d % 4) + 4) % 4];
+  };
+  ITEM.haikuscroll = function (c, x, y) {
+    var S = HKS, m = S.mount, p = S.paper, i, j;
+    /* the nail and the cord up to it */
+    c.fillStyle = 'rgba(60,35,15,0.14)'; circ(c, x + 0.6, y + S.nail + 0.8, 1.6);
+    nib(c, '#8a6a45', 0.8); pen(c, x - 9, y + S.rodTop + 0.5); c.lineTo(x, y + S.nail); c.lineTo(x + 9, y + S.rodTop + 0.5); c.stroke();
+    c.fillStyle = '#8a8a90'; circ(c, x, y + S.nail, 1.3);
+    /* its shadow on the wall, the cloth and the paper */
+    rect(c, 'rgba(0,0,0,0.12)', x + m[0] + 1.5, y + m[1] + 1.5, m[2], m[3]);
+    rect(c, S.cloth, x + m[0], y + m[1], m[2], m[3]);
+    rect(c, S.clothD, x + m[0] + m[2] - 2, y + m[1], 2, m[3]);
+    rect(c, S.gold, x + p[0] - 0.5, y + p[1] - 1.6, p[2] + 1, 1);
+    rect(c, S.gold, x + p[0] - 0.5, y + p[1] + p[3] + 0.6, p[2] + 1, 1);
+    rect(c, S.paperC, x + p[0], y + p[1], p[2], p[3]);
+    /* the slim rod at the top */
+    rect(c, S.woodD, x - 13, y + S.rodTop, 26, 2.6);
+    rect(c, S.woodL, x - 13, y + S.rodTop, 26, 0.9);
+    /* the three lines of poem, brushed in ink: short, long, short */
+    var words = [[3, 2.5, 3.5], [4, 2, 3.6, 3.2], [2.6, 4, 2.6]];
+    c.lineCap = 'round';
+    for (i = 0; i < 3; i++) {
+      var wx = x - 7 + (i === 1 ? 0 : 1.2), ly = y + S.lines[i];
+      for (j = 0; j < words[i].length; j++) {
+        nib(c, S.ink, j % 2 ? 0.9 : 1.1); sline(c, wx, ly, wx + words[i][j], ly + (j % 2 ? 0.2 : -0.15));
+        wx += words[i][j] + 1.3;
+      }
+    }
+    /* the round rod at the bottom, with its knobs */
+    rect(c, S.wood, x - 12, y + S.rodBot, 24, 3.6);
+    rect(c, S.woodL, x - 12, y + S.rodBot + 0.5, 24, 0.9);
+    c.fillStyle = S.knob; rr(c, x - 15.5, y + S.rodBot - 0.4, 3.8, 4.4, 1.4); rr(c, x + 11.7, y + S.rodBot - 0.4, 3.8, 4.4, 1.4);
+  };
+  /* a leaf on its stalk, hanging from (x, y) at angle ang (0 straight
+     down), with its middle vein */
+  function hksLeaf(c, x, y, ang, col) {
+    c.save(); c.translate(x, y); c.rotate(ang);
+    nib(c, '#7a5434', 0.45); sline(c, 0, 0, 0, 1.2);
+    c.fillStyle = col; pen(c, 0, 1);
+    c.quadraticCurveTo(2.3, 2.6, 0, 5.6); c.quadraticCurveTo(-2.3, 2.6, 0, 1); c.fill();
+    nib(c, 'rgba(110,60,20,0.55)', 0.35); sline(c, 0, 1.4, 0, 5);
+    c.restore();
+  }
+  /* the season's little painting at the top of the paper; calm (or less
+     motion) holds it still */
+  A.haikuScrollLive = function (c, x, y, t, calm, month) {
+    var S = HKS, k = A.seasonsPicSeason(month), u = calm ? 0 : +t || 0, i;
+    if (!isFinite(u) || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) u = 0;
+    var X = x + S.pic[0], Y = y + S.pic[1], W = S.pic[2], H = S.pic[3];
+    c.save(); c.beginPath(); c.rect(X, Y, W, H); c.clip();
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    if (k === 0) {
+      /* spring: a twig of blossom, a petal drifting down */
+      nib(c, '#5a3e2a', 0.9); pen(c, X + 0.5, Y + 2.5); c.quadraticCurveTo(X + 8, Y + 4, X + 16, Y + 9); c.stroke();
+      nib(c, '#5a3e2a', 0.6); pen(c, X + 8, Y + 4.6); c.lineTo(X + 10, Y + 1.5); c.stroke();
+      flower5(c, X + 5.5, Y + 4.2, 1.2, '#f6a8c0', '#e06a90');
+      flower5(c, X + 10, Y + 1.8, 1, '#f8bccf', '#e06a90');
+      flower5(c, X + 12.5, Y + 7.4, 1.15, '#f6a8c0', '#e06a90');
+      var pf = (u * 0.22) % 1, px = X + 13 + Math.sin(u * 1.6) * 1.6, py = Y + 9 + pf * 6;
+      c.save(); c.globalAlpha *= calm || !u ? 1 : Math.min(1, (1 - pf) * 3);
+      c.fillStyle = '#f6a8c0'; ell(c, calm || !u ? X + 7 : px, calm || !u ? Y + 11 : py, 0.9, 0.55);
+      c.restore();
+    } else if (k === 1) {
+      /* summer: reeds, and a dragonfly hovering over them */
+      nib(c, '#5a9a4a', 0.7);
+      pen(c, X + 3, Y + H); c.quadraticCurveTo(X + 3.5, Y + 8, X + 2, Y + 4); c.stroke();
+      pen(c, X + 5, Y + H); c.quadraticCurveTo(X + 5.5, Y + 9, X + 7, Y + 6); c.stroke();
+      pen(c, X + 15, Y + H); c.quadraticCurveTo(X + 15.5, Y + 9, X + 16.5, Y + 6.5); c.stroke();
+      var dx = X + 10.5 + Math.sin(u * 0.7) * 1.6, dy = Y + 5 + Math.sin(u * 1.3) * 0.9;
+      c.fillStyle = 'rgba(190,225,245,0.9)';
+      ell(c, dx - 1.2, dy - 1.2, 1.9, 0.7); ell(c, dx + 1.2, dy - 1.2, 1.9, 0.7);
+      ell(c, dx - 1, dy + 0.9, 1.5, 0.6); ell(c, dx + 1, dy + 0.9, 1.5, 0.6);
+      nib(c, '#3a7ad8', 0.8); sline(c, dx - 3.2, dy, dx + 1.6, dy);
+      c.fillStyle = '#2a5ab0'; circ(c, dx + 2.1, dy, 0.8);
+    } else if (k === 2) {
+      /* autumn: a twig of coloured leaves on their stalks, each with its
+         middle vein, and one drifting down */
+      nib(c, '#5a3e2a', 0.9); pen(c, X + 1, Y + 1.5); c.quadraticCurveTo(X + 8, Y + 3, X + 15.5, Y + 2.2); c.stroke();
+      var AL = [[4.5, 2.4, 1.05, '#e07a2e'], [9.5, 3, 1.5, '#c8642e'], [14, 2.5, 0.95, '#e0a83a']];
+      for (i = 0; i < AL.length; i++) hksLeaf(c, X + AL[i][0], Y + AL[i][1], AL[i][2], AL[i][3]);
+      var lf = (u * 0.18) % 1, lx = X + 7 + Math.sin(u * 1.2) * 2.4, ly = Y + 6.5 + lf * 6;
+      c.save(); c.globalAlpha *= calm || !u ? 1 : Math.min(1, (1 - lf) * 3);
+      hksLeaf(c, calm || !u ? X + 6 : lx, calm || !u ? Y + 9.5 : ly, calm || !u ? 0.3 : 0.6 + Math.sin(u * 1.2) * 1.1, '#d8782e');
+      c.restore();
+    } else {
+      /* winter: snow on a bare twig, and a few flakes falling */
+      nib(c, '#5a3e2a', 0.9); pen(c, X + 0.5, Y + 4); c.quadraticCurveTo(X + 8, Y + 5.5, X + 16, Y + 3.5); c.stroke();
+      nib(c, '#5a3e2a', 0.6); pen(c, X + 7, Y + 5); c.lineTo(X + 9.5, Y + 8.5); c.stroke();
+      /* a ridge of snow lying along the top of the twig */
+      for (var pass = 0; pass < 2; pass++) {
+        c.fillStyle = pass ? '#ffffff' : '#c4cedb';
+        for (var q = 0.04; q <= 0.93; q += 0.045) {
+          var bx = (1 - q) * (1 - q) * 0.5 + 2 * (1 - q) * q * 8 + q * q * 16, by = (1 - q) * (1 - q) * 4 + 2 * (1 - q) * q * 5.5 + q * q * 3.5;
+          circ(c, X + bx, Y + by - 0.75 + (pass ? 0 : 0.3), 0.75 + 0.3 * Math.abs(Math.sin(q * 11)) + (pass ? 0 : 0.25));
+        }
+      }
+      c.fillStyle = '#8aa4c0';
+      for (i = 0; i < 4; i++) {
+        var ff = ((u * 0.16 + i * 0.27) % 1), fx = X + 2.5 + i * 4.2 + Math.sin(u * 1.1 + i) * 0.8, fy = Y + 6 + ff * 8;
+        circ(c, calm || !u ? X + 2.5 + i * 4.2 : fx, calm || !u ? Y + 7 + (i % 2) * 4 : fy, 0.55);
+      }
+    }
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -7058,6 +7208,7 @@
     if (id === 'crystaljar') A.crystalJarLive(c, x, y, t || 0, still);   // in Things, its crystal fully grown
     if (id === 'countrods' && !still) A.countRodsLive(c, x, y, t || 0, false, false);   // in Things, all its rods lying in place
     if (id === 'rainstick' && !still) A.rainstickLive(c, x, y, t || 0, false, false);   // in Things, the stick at rest on its post
+    if (id === 'haikuscroll' && !still) A.haikuScrollLive(c, x, y, t || 0, true);   // in Things, the season's painting, still
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

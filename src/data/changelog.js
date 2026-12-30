@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.447.0';
+  GG.VERSION = '1.447.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.447.1', title: 'A haiku scroll for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a haiku scroll for your cottage wall: a hanging scroll with a little painting of the season it is now, and three lines of poem brushed in ink below it.',
+        'Each garden day, the first time you walk up to it, a note shows the day’s haiku, written just for your garden. There are four for each season, about its little creatures and wonders.',
+        'A haiku with a little painting is called a haiga, often painted by the poet with the same brush and ink. In Japan, a hanging scroll like this is called a kakemono, and it rolls up round the wooden rod at its bottom.'
+      ]
+    },
     {
       v: '1.447.0', title: 'Haiku, limerick, sonnet or acrostic?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for does what it is used for: an alkaline battery slides into a torch and the torch lights up, a button cell slips into a watch and its hand goes round, a phone on charge fills its lithium-ion battery up again, and a lead-acid battery starts a little car, whose headlight comes on as it drives off.',
         'After the three cards, there is a question a day about batteries, and twelve facts for your notebook, under Electricity.'
       ]
-    },
-    {
-      v: '1.445.1', title: 'An albatross at sea',
-      lines: [
-        'By day, an albatross now and then glides over the sea, weaving from side to side on its long, stiff wings without ever flapping them.',
-        'Albatrosses can travel almost 1,000 km in a day without flapping their wings, and the biggest have the widest wings of any bird, more than 3.4 metres from tip to tip.',
-        'Look for one from the beach, at any time of year.'
-      ]
-    },
-    {
-      v: '1.445.0', title: 'Albatross, frigatebird, gannet or shearwater?',
-      lines: [
-        'A new table, the seabirds board, stands west of the house, in the savanna.',
-        'Each day three cards come up about four seabirds: the albatross, the frigatebird, the gannet and the shearwater. Say which one each card is about.',
-        'On the board, the one you are looking for does what it is known for: an albatross glides on and on over the waves without flapping, a frigatebird puffs up its red throat pouch, a gannet dives into the sea with a splash, and a shearwater skims the waves, tipping from side to side.',
-        'After the three cards, there is a question a day about seabirds, and twelve facts for your notebook, under Kinds of animal.'
-      ]
     }
   ].concat([
+    '1.445.1 An albatross at sea',
+    '1.445.0 Albatross, frigatebird, gannet or shearwater?',
     '1.444.1 A rainstick for your home',
     '1.444.0 Petrichor, virga, sunshower or diamond dust?',
     '1.443.1 A counting rods tray for your home',

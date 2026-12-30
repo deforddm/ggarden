@@ -692,6 +692,27 @@
       S.data.seenStation = true; S.save();
       GG.UI.toast('The Space Station! Just after dark and before dawn, it can look like a star gliding across the sky. Sunlight still shines on it, high above, though it is dark where you are.', 7500);
     },
+    /* v1.447.1: the haiku scroll. Each garden day, the first time she
+       comes up to it on the wall (and stays a moment), a note shows the
+       day's haiku, one of four for the season it is now
+       (GG.HomeArt.haikuFor); the first time ever, with a word on what a
+       haiku is. Saved as haikuDay, so it comes once a garden day */
+    HAIKU_NEAR_X: 40, HAIKU_NEAR_Y: 70, HAIKU_LOOK: 0.6,
+    haikuUpdate: function (dt, asleep) {
+      var S = GG.Save, P = GG.Player, HA = GG.HomeArt, items, it = null, i;
+      if (!S || !S.data || !P || !HA || !HA.haikuFor || !GG.UI || !GG.UI.toast) return;
+      items = this.items();
+      for (i = 0; i < items.length; i++) if (items[i].id === 'haikuscroll') { it = items[i]; break; }
+      var day = (GG.Time && GG.Time.day) || 0;
+      if (!it || asleep || S.data.haikuDay === day) { this._haikuLook = 0; return; }
+      if (Math.abs(P.x - it.x) > this.HAIKU_NEAR_X || P.y > FLOOR + this.HAIKU_NEAR_Y) { this._haikuLook = 0; return; }
+      this._haikuLook = (this._haikuLook || 0) + (dt || 0);
+      if (this._haikuLook < this.HAIKU_LOOK) return;
+      if (GG.UI.toastBusy && GG.UI.toastBusy()) return;
+      var first = !S.data.seenHaikuScroll, poem = HA.haikuFor(day).join(' / ');
+      S.data.haikuDay = day; S.data.seenHaikuScroll = true; S.save();
+      GG.UI.toast((first ? 'Your haiku scroll! A haiku is a short poem from Japan, in three lines of 5, 7 and 5 sounds. Today\u2019s is: ' : 'Today\u2019s haiku: ') + poem, 9000);
+    },
     /* frost ferns growing in from the corners of each of the four panes */
     drawFrost: function (c, wx, wy, ww, wh, a) {
       var pw = ww / 2, ph = wh / 2, q, cx, cy, sx, sy, b, j, L, ang, ex, ey, m;
@@ -828,6 +849,7 @@
         if (items[i].id === 'shipbell') HA.shipBellLive(c, items[i].x, items[i].y, t);   // v1.430.1: it strikes the bells every half hour of the garden clock
         if (items[i].id === 'noteboard') HA.noteBoardLive(c, items[i].x, items[i].y, t);   // v1.433.1: a yellow note for each thing she has done today
         if (items[i].id === 'solidshelf') HA.solidShelfLive(c, items[i].x, items[i].y, t);   // v1.434.1: its five solids turn slowly, each at its own pace
+        if (items[i].id === 'haikuscroll') HA.haikuScrollLive(c, items[i].x, items[i].y, t);   // v1.447.1: the season's little painting, its petal, dragonfly, leaf or snow drifting
       }
     },
 

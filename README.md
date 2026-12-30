@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A haiku scroll for your home (v1.447.1)** - after the poems board, a haiku
+  scroll for her cottage wall, for 25 sparkles in Things (`haikuscroll` in
+  `src/data/homedecor.js`): a hanging scroll on a nail, its paper mounted on
+  blue-green cloth between a slim rod at the top and a round one at the
+  bottom, with three lines of poem brushed in ink (painted once,
+  `ITEM.haikuscroll`) and a little painting of the season it is now at the top
+  of the paper, as the four seasons picture has the seasons: blossom in
+  spring, a dragonfly over the reeds in summer, coloured leaves in autumn and
+  snow on a bare twig in winter (drawn live, `GG.HomeArt.haikuScrollLive`,
+  still for less motion). Each garden day, the first time she walks up to it,
+  a note shows the day's haiku (`GG.House.haikuUpdate`, saved as `haikuDay`),
+  one of four for each season (`GG.HomeArt.HAIKU`, `GG.HomeArt.haikuFor`),
+  written new for her garden, each of 5, 7 and 5 sounds. From Wikipedia on
+  haiga (a haiku with a little painting, often painted by the poet with the
+  same brush and ink) and on the kakemono (a Japanese hanging scroll, rolled
+  up for keeping round the rod at its bottom). What's new now keeps only the
+  names of 1.445.0 and 1.445.1 (their words are in `HISTORY.md`). Test:
+  `tests29460/haikuscroll.js` (outside the repo).
 * **Haiku, limerick, sonnet or acrostic? (v1.447)** - a poems board,
   `src/game/poems.js` (`GG.Poems`, on `GG.pickTable` with its usual answers
   and buttons, save key, card and screen `poems`, ids `yc-`, the 374th spot,

@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.445 brought, as the game's What's new card said it at the time. From 1.445 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.446 brought, as the game's What's new card said it at the time. From 1.446 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.445.1: An albatross at sea
+
+- By day, an albatross now and then glides over the sea, weaving from side to side on its long, stiff wings without ever flapping them.
+- Albatrosses can travel almost 1,000 km in a day without flapping their wings, and the biggest have the widest wings of any bird, more than 3.4 metres from tip to tip.
+- Look for one from the beach, at any time of year.
+
+## 1.445.0: Albatross, frigatebird, gannet or shearwater?
+
+- A new table, the seabirds board, stands west of the house, in the savanna.
+- Each day three cards come up about four seabirds: the albatross, the frigatebird, the gannet and the shearwater. Say which one each card is about.
+- On the board, the one you are looking for does what it is known for: an albatross glides on and on over the waves without flapping, a frigatebird puffs up its red throat pouch, a gannet dives into the sea with a splash, and a shearwater skims the waves, tipping from side to side.
+- After the three cards, there is a question a day about seabirds, and twelve facts for your notebook, under Kinds of animal.
 
 ## 1.444.1: A rainstick for your home
 
