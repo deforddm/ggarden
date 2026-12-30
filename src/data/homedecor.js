@@ -389,7 +389,9 @@
       /* v1.439.1: after the frozen ground board, a northern lights lamp whose curtains of green and purple light ripple above it, brighter at night and when she comes close (drawn live: GG.HomeArt.northLampLive) */
       { id: 'northlamp', name: 'Northern lights lamp', price: 25, fw: 40, fd: 14, ht: 58, glow: 1, fresh: 1 },
       /* v1.440.1: after the unusual clouds board, a rain cloud planter whose little cloud gives its plant a shower when she comes close (drawn live: GG.HomeArt.rainCloudLive) */
-      { id: 'raincloud', name: 'Rain cloud planter', price: 25, fw: 30, fd: 12, ht: 56, fresh: 1 }
+      { id: 'raincloud', name: 'Rain cloud planter', price: 25, fw: 30, fd: 12, ht: 56, fresh: 1 },
+      /* v1.441.1: after the logic gates board, a two-switch lamp wired like an AND gate, whose switches flick when she comes close (drawn live: GG.HomeArt.twoLampLive) */
+      { id: 'twolamp', name: 'Two-switch lamp', price: 25, fw: 36, fd: 12, ht: 44, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

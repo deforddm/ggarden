@@ -4921,6 +4921,24 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A two-switch lamp for your home (v1.441.1)** - after the logic gates
+  board, a two-switch lamp for her cottage, in Things for 25 sparkles
+  (`twolamp` in `src/data/homedecor.js`): a little wooden board standing on
+  its edge, with two slide switches side by side on its face and a round
+  bulb in a socket on top, wired in a row like an AND gate. When she comes
+  close (`GG.HomeArt.TWOLAMP.reach`) the switches flick on and off in turn,
+  a second each, through each way they can be set
+  (`GG.HomeArt.twoSwitchesAt`), and the bulb lights, with a soft glow, only
+  when both are on (`GG.HomeArt.twoLampLit`); otherwise, and for less
+  motion, both switches rest on and the bulb stays lit. The board, wires,
+  switches and lit bulb are painted once (`ITEM.twolamp`) and the switches
+  and bulb as they flick drawn live (`GG.HomeArt.twoLampLive`,
+  `src/render/homeart.js`), in her cottage (`src/game/house.js`) and in
+  Things. From Wikipedia on the AND gate: a high output, 1, results only if
+  all the inputs to the AND gate are high. What's new now keeps only the
+  names of 1.439.0 and 1.439.1 (their words are in `HISTORY.md`). Test:
+  `tests29220/twolamp.js` (outside the repo).
+
 * **AND, OR, NOT or XOR? (v1.441)** - a logic gates board,
   `src/game/logicgates.js` (`GG.LogicGates`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `logicgates`, ids

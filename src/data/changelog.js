@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.441.0';
+  GG.VERSION = '1.441.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.441.1', title: 'A two-switch lamp for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a two-switch lamp for your cottage: a little wooden board with two switches side by side and a round bulb on top.',
+        'Walk up close, and its switches flick on and off in turn, and the bulb lights up only when both switches are on.',
+        'It is wired like an AND gate, which turns its output on only when all of its inputs are on.'
+      ]
+    },
     {
       v: '1.441.0', title: 'AND, OR, NOT or XOR?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for forms: air flows over a hill and a smooth lens of cloud forms above it and stays put, a cap forms on top of a growing cloud, a plane crosses a thin sheet of cloud and a hole opens behind it, or the underside of a cloud rolls like a rough sea.',
         'After the three cards, there is a question a day about unusual clouds, and twelve facts for your notebook, under Weather and ice.'
       ]
-    },
-    {
-      v: '1.439.1', title: 'A northern lights lamp for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a northern lights lamp for your cottage: a frosted dome on a little dark base.',
-        'Above it, soft curtains of green light, and a band of purple, ripple slowly. They glow brighter at night, and brighter still when you walk up close.',
-        'In the Arctic, the aurora is called the northern lights. It happens when tiny bits from the Sun bump into the air high up, and green is its most common colour.'
-      ]
-    },
-    {
-      v: '1.439.0', title: 'Pingo, palsa, ice wedge or stone circle?',
-      lines: [
-        'A new table, the frozen ground board, stands west of the house, in the badlands.',
-        'Each day three cards come up about four shapes that frost makes in cold places where the ground stays frozen: pingos, palsas, ice wedges and stone circles. Say which one each card is about.',
-        'On the board, the one you are looking for forms: ice grows under the ground and pushes up a hill, a mound of peat rises out of a bog, the frozen ground cracks and the crack fills with water that freezes, or freezing and thawing push the stones out into rings.',
-        'After the three cards, there is a question a day about frozen ground, and twelve facts for your notebook, under Landscapes.'
-      ]
     }
   ].concat([
+    '1.439.1 A northern lights lamp for your home',
+    '1.439.0 Pingo, palsa, ice wedge or stone circle?',
     '1.438.1 A little rock garden for your home',
     '1.438.0 Ripples, mud cracks, cross-bedding or raindrops?',
     '1.437.1 A fibre optic lamp for your home',

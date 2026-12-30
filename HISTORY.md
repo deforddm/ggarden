@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.439 brought, as the game's What's new card said it at the time. From 1.439 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.440 brought, as the game's What's new card said it at the time. From 1.440 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.439.1: A northern lights lamp for your home
+
+- In Things, for 25 sparkles, there is now a northern lights lamp for your cottage: a frosted dome on a little dark base.
+- Above it, soft curtains of green light, and a band of purple, ripple slowly. They glow brighter at night, and brighter still when you walk up close.
+- In the Arctic, the aurora is called the northern lights. It happens when tiny bits from the Sun bump into the air high up, and green is its most common colour.
+
+## 1.439.0: Pingo, palsa, ice wedge or stone circle?
+
+- A new table, the frozen ground board, stands west of the house, in the badlands.
+- Each day three cards come up about four shapes that frost makes in cold places where the ground stays frozen: pingos, palsas, ice wedges and stone circles. Say which one each card is about.
+- On the board, the one you are looking for forms: ice grows under the ground and pushes up a hill, a mound of peat rises out of a bog, the frozen ground cracks and the crack fills with water that freezes, or freezing and thawing push the stones out into rings.
+- After the three cards, there is a question a day about frozen ground, and twelve facts for your notebook, under Landscapes.
 
 ## 1.438.1: A little rock garden for your home
 

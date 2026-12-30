@@ -918,6 +918,10 @@
         var Pc = GG.Player, rainOn = !!(Pc && Math.hypot(Pc.x - e.x, Pc.y - e.y) < GG.HomeArt.RAINCLOUD.reach);
         GG.HomeArt.rainCloudLive(c, e.x - cam.x, e.y - cam.y, t, rainOn);
       }
+      if (e.id === 'twolamp') {   // v1.441.1: when she comes close its switches flick on and off in turn
+        var Pt = GG.Player, flickOn = !!(Pt && Math.hypot(Pt.x - e.x, Pt.y - e.y) < GG.HomeArt.TWOLAMP.reach);
+        GG.HomeArt.twoLampLive(c, e.x - cam.x, e.y - cam.y, t, flickOn);
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

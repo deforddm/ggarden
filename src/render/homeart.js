@@ -6680,6 +6680,71 @@
       [[-5, -19], [-2, -23], [3, -22], [6, -18], [0, -26]].forEach(function (q) { circ(c, x + q[0], y + q[1], 0.7); });
     }
   };
+  /* v1.441.1: after the logic gates board, a two-switch lamp for her
+     cottage: a little wooden board standing on its edge, with two slide
+     switches side by side on its face and a round bulb in a socket on top,
+     wired in a row so it works like an AND gate. When she walks up close,
+     the switches flick
+     on and off in turn, a second each (off and off, on and off, off and
+     on, on and on), and the bulb lights only when both are on (Wikipedia,
+     AND gate: a high output, 1, results only if all the inputs to the AND
+     gate are high). Otherwise, and for less motion, both switches rest on
+     and the bulb stays lit. The board, wires, switches and lit bulb are
+     painted once (ITEM.twolamp); the switches and bulb as they flick are
+     drawn live (A.twoLampLive). */
+  var TSL = { reach: 60, every: 4, board: '#b98a5a', boardD: '#94683e', boardL: '#d4a878', wire: '#4a4f5c', on: '#4cc06a', off: '#a4acb8', bulb: '#ffe066', dim: '#cdd3dc', socket: '#8a929e', bulbX: 9, bulbY: -32, swX: [-10, -1], swY: -12 };
+  A.TWOLAMP = TSL;
+  /* the two switches as they are at time t, 1 for on and 0 for off: they
+     rest both on, and flick through each way they can be set while she is
+     close */
+  A.twoSwitchesAt = function (t, active, still) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    if (!active || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return [1, 1];
+    var n = Math.floor(((u % TSL.every) + TSL.every) % TSL.every / (TSL.every / 4)) % 4;
+    return [[0, 0], [1, 0], [0, 1], [1, 1]][n];
+  };
+  /* like an AND gate: lit only when both are on */
+  A.twoLampLit = function (sw) { return !!(sw && sw[0] && sw[1]); };
+  function tslSwitch(c, x, y, on) {
+    var B = TSL;
+    c.fillStyle = on ? B.on : B.off; GG.roundRect(c, x - 3.6, y - 1.9, 7.2, 3.8, 1.9); c.fill();
+    c.fillStyle = '#ffffff'; circ(c, on ? x + 1.7 : x - 1.7, y, 1.3);
+  }
+  function tslBulb(c, x, y, lit) {
+    var B = TSL, bx = x + B.bulbX, by = y + B.bulbY;
+    c.fillStyle = lit ? B.bulb : B.dim; circ(c, bx, by, 5);
+    c.fillStyle = 'rgba(255,255,255,0.6)'; circ(c, bx - 1.6, by - 1.7, 1.4);
+  }
+  ITEM.twolamp = function (c, x, y) {
+    var B = TSL;
+    shadow(c, x, y, 16, 3);
+    /* the board, standing on its edge, with a lighter face */
+    c.fillStyle = B.boardD; c.fillRect(x - 16, y - 24, 32, 24);
+    c.fillStyle = B.board; c.fillRect(x - 15, y - 23, 30, 21);
+    c.fillStyle = B.boardL; c.fillRect(x - 16, y - 26, 32, 2.5);
+    /* the wires: from each switch along the face and up to the socket */
+    c.strokeStyle = B.wire; c.lineWidth = 0.9; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(x - 15, y + B.swY); c.lineTo(x + B.bulbX - 1, y + B.swY); c.lineTo(x + B.bulbX - 1, y - 24); c.stroke();
+    c.beginPath(); c.moveTo(x - 15, y - 5); c.lineTo(x + B.bulbX + 1.5, y - 5); c.lineTo(x + B.bulbX + 1.5, y - 24); c.stroke();
+    /* the socket on top, and the bulb, lit */
+    c.fillStyle = B.socket; c.fillRect(x + B.bulbX - 3, y - 29, 6, 4);
+    c.fillStyle = '#6e7682'; c.fillRect(x + B.bulbX - 3, y - 27, 6, 0.8);
+    B.swX.forEach(function (sx) { tslSwitch(c, x + sx, y + B.swY, true); });
+    tslBulb(c, x, y, true);
+  };
+  A.twoLampLive = function (c, x, y, t, active, still) {
+    var B = TSL;
+    if (!active || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return;
+    var sw = A.twoSwitchesAt(t, active, still), lit = A.twoLampLit(sw);
+    B.swX.forEach(function (sx, i) { tslSwitch(c, x + sx, y + B.swY, !!sw[i]); });
+    if (lit) {
+      /* a soft glow round the lit bulb, under the bulb itself */
+      var bx = x + B.bulbX, by = y + B.bulbY, g = c.createRadialGradient(bx, by, 4, bx, by, 10);
+      g.addColorStop(0, 'rgba(255,236,140,0.6)'); g.addColorStop(1, 'rgba(255,236,140,0)');
+      c.fillStyle = g; circ(c, bx, by, 10);
+    }
+    tslBulb(c, x, y, lit);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6790,6 +6855,7 @@
     if (id === 'rockgarden' && !still) A.rockGardenLive(c, x, y, t || 0, false, true);   // in Things, its rake resting at the side
     if (id === 'northlamp' && !still) A.northLampLive(c, x, y, t || 0, false, true);   // in Things, its curtains of light, still
     if (id === 'raincloud' && !still) A.rainCloudLive(c, x, y, t || 0, false, true);   // in Things, its cloud resting
+    if (id === 'twolamp' && !still) A.twoLampLive(c, x, y, t || 0, false, true);   // in Things, both switches on and its bulb lit
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
