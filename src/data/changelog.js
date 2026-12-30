@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.442.1';
+  GG.VERSION = '1.443.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.443.0', title: 'Tally, quipu, counting rods or clay tokens?',
+      lines: [
+        'A new table, the keeping count board, stands north-west of the house, in the tundra.',
+        'Each day three cards come up about four old ways people kept count: tally sticks, quipus, counting rods and clay tokens. Say which one each card is about.',
+        'On the board, the one you are looking for keeps a count: notches are cut one by one into a stick, which then splits in two, knots are tied one by one on a cord, little rods slide into place to make 27, or clay tokens drop into a clay bowl that closes into a ball, with marks pressed on its outside.',
+        'After the three cards, there is a question a day about keeping count, and twelve facts for your notebook, under Numbers and data.'
+      ]
+    },
     {
       v: '1.442.1', title: 'A crystal jar for your home',
       lines: [

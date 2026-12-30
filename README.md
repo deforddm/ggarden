@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Tally, quipu, counting rods or clay tokens? (v1.443)** - a keeping count
+  board, `src/game/keepcount.js` (`GG.KeepCount`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `keepcount`, ids
+  `xy-`, the 370th spot, north-west of the house, in the tundra). Three
+  cards for each of four old ways people kept count: tally sticks (a long
+  piece of wood or stone with notches cut into it, to help someone remember
+  a number; one could be split in two, so that two people each kept a half
+  with the same notches, and only the two real halves fitted together; in
+  England, usually of hazelwood, they kept records of money from about 1100
+  until 1826), quipus (knotted cords, the name from the word for knot in
+  Quechua; groups of knots stand for digits in a base ten system, a
+  figure-eight knot for 1 in the ones place, and a space with no knot for
+  zero; some have thousands of cords), counting rods (small bars, usually 3
+  to 14 centimetres long, used in China for over two thousand years to work
+  out sums; red for positive numbers and black for negative, one laid
+  crosswise for five; the Book of Han says they were of bamboo, kept in a
+  six-sided bundle of 271) and clay tokens (small clay shapes of different
+  sizes, sealed inside hollow clay balls called bullae, with marks pressed
+  on the outside; the earliest known writing, for keeping records, grew out
+  of them; some of the oldest were found in Syria and Iran). The pictures
+  use notched sticks that split in two (`stick`), knots and cords (`knot`,
+  `cord`, `topCord`), counting rods in bamboo, red or black (`rod`, laid out
+  as 27 by `rods27`), clay tokens (`token`), a hollow clay ball (`bulla`)
+  and a clay tablet (`tablet`). The board is four little windows, and the
+  card's one lights up in gold and keeps its count (`notching`, `knotting`,
+  `laying`, `sealing`). A question a day about keeping count, and twelve
+  facts in the notebook, under Numbers and data. From Wikipedia on the tally
+  stick, the quipu, counting rods and the history of ancient numeral
+  systems. Test: `tests29280/keepcount.js` (outside the repo).
+
 * **A crystal jar for your home (v1.442.1)** - after the surprising rocks
   board, a crystal jar for her cottage, in Things for 25 sparkles
   (`crystaljar` in `src/data/homedecor.js`, which grows, so the day she gets
