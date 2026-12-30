@@ -4921,6 +4921,32 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Ganges, Nile, Mississippi or Okavango? (v1.452)** - a deltas board,
+  `src/game/deltas.js` (`GG.Deltas`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `deltas`, ids `yh-`, the
+  379th spot, north of the house, in the tundra). Three cards for each of
+  four great river deltas: the Ganges Delta (the largest river delta in the
+  world, more than 105,000 square kilometres, in Bangladesh and India; the
+  Sundarbans, the largest mangrove forests; nicknamed the Green Delta), the
+  Nile Delta (like a triangle or a flower from above, along 240 km of the
+  Mediterranean coast; the Rosetta Stone found there in 1799; two main
+  branches, Damietta and Rosetta), the Mississippi Delta (the
+  seventh-largest, in Louisiana; New Orleans, the birthplace of jazz; a
+  stopping place for birds on their long flights) and the Okavango Delta (in
+  Botswana, never reaching the sea, its water going up into the air in the
+  Kalahari; the 1000th place on the World Heritage List, in 2014; its flood
+  in the dry winter, June to August). The coast waters board already says
+  that a delta is named after a Greek letter, forms where a river slows, and
+  that the Mississippi's is shaped like a bird's foot, so this board leaves
+  those out. The pictures use river channels seen from above (`channels`),
+  mangrove trees (`mangrove`), and white birds flying (`bird`) and standing
+  (`wader`). The board is four little windows, and the card's one lights up
+  in gold and comes to life (`growing`, `spreading`, `landing`, `flooding`).
+  A question a day about deltas, and twelve facts in the notebook, under
+  Rivers and oceans. From Wikipedia on the river delta, the Ganges Delta,
+  the Nile Delta, the Mississippi River Delta and the Okavango Delta. Test:
+  `tests29640/deltas.js` (outside the repo).
+
 * **A flower crown to wear (v1.451.1)** - a new accessory, `flowercrown`
   (Flower crown, in `GG.LOOKS.ACCS` right after the flower clip): a ring
   of green leaves over the head, the same line as the headband's, with

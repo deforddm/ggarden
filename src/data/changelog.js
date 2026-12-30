@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.451.1';
+  GG.VERSION = '1.452.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.452.0', title: 'Ganges, Nile, Mississippi or Okavango?',
+      lines: [
+        'A new table, the deltas board, stands north of the house, in the Tundra.',
+        'Each day three cards come up about four great river deltas, the new land a river builds from the sand and mud it carries: the Ganges, Nile, Mississippi and Okavango deltas. Say which one each card is about.',
+        'On the board, the one you are looking for comes to life: mangrove trees grow along the Ganges Delta, the Nile Delta spreads out green towards the sea, birds come in to land on the Mississippi Delta, and the Okavango’s flood spreads out over the sand.',
+        'After the three cards, there is a question a day about deltas, and twelve facts for your notebook, under Rivers and oceans.'
+      ]
+    },
     {
       v: '1.451.1', title: 'A flower crown to wear',
       lines: [
