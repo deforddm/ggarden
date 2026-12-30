@@ -976,6 +976,11 @@
         if (!nearS) SA.t0 = null; else if (SA.t0 === null || t < SA.t0) SA.t0 = t;
         GG.HomeArt.saturnLampLive(c, e.x - cam.x, e.y - cam.y, t, nearS ? t - SA.t0 : -1, false);
       }
+      if (e.id === 'letterpress') {   // v1.454.1: when she comes close, its tray is empty again and it prints three cards, one by one
+        var LP = GG.HomeArt.letterpressState(e.x, e.y), Pq = GG.Player, nearL = !!(Pq && Math.hypot(Pq.x - e.x, Pq.y - e.y) < GG.HomeArt.LETTERPRESS.reach);
+        if (!nearL) LP.t0 = null; else if (LP.t0 === null || t < LP.t0) LP.t0 = t;
+        GG.HomeArt.letterpressLive(c, e.x - cam.x, e.y - cam.y, t, nearL ? t - LP.t0 : -1, false);
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

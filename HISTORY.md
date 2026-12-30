@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.452 brought, as the game's What's new card said it at the time. From 1.452 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.453 brought, as the game's What's new card said it at the time. From 1.453 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.452.1: A delta tray for your home
+
+- In Things, for 25 sparkles, there is now a delta tray for your cottage: a little wooden tray of sand that slopes down to a pool, with a tank of water at its top end.
+- When you walk up close, the sand is smoothed, and then water runs down from the tank in a little stream. Where it reaches the still water of the pool, it drops the sand it carries, and a little delta grows out into the pool, splitting into channels.
+- Real deltas are made the same way, where a river meets slow or still water and drops the sand and mud it has carried.
+
+## 1.452.0: Ganges, Nile, Mississippi or Okavango?
+
+- A new table, the deltas board, stands north of the house, in the Tundra.
+- Each day three cards come up about four great river deltas, the new land a river builds from the sand and mud it carries: the Ganges, Nile, Mississippi and Okavango deltas. Say which one each card is about.
+- On the board, the one you are looking for comes to life: mangrove trees grow along the Ganges Delta, the Nile Delta spreads out green towards the sea, birds come in to land on the Mississippi Delta, and the Okavango’s flood spreads out over the sand.
+- After the three cards, there is a question a day about deltas, and twelve facts for your notebook, under Rivers and oceans.
 
 ## 1.451.1: A flower crown to wear
 

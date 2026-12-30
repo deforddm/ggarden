@@ -4921,6 +4921,21 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A little letterpress for your home (v1.454.1)** - a new thing in
+  Things, `letterpress` (Little letterpress, 25 sparkles): a small black
+  iron printing press with a round ink plate on top, a lever at its side and a
+  tray in front (painted once, `ITEM.letterpress`). When she walks up close
+  (`GG.HomeArt.LETTERPRESS.reach`), its tray is empty again, and then it
+  prints three cards, one by one: its lever comes down, the press closes
+  on a card, and the card slides out onto the tray with a star printed on
+  it, green, then blue, then purple (`letterpressAt(u)`, drawn live by
+  `letterpressLive`, each press keeping its own clock in
+  `letterpressState`, and `house.js` starting it when she comes close); the
+  cards stay when she walks away, and for less motion it stays as it is.
+  Letterpress printing presses an inked, raised surface against sheets of
+  paper, and is thought of as a craft, done by hand (Wikipedia, Letterpress
+  printing). What's new now keeps only the names of 1.452.0 and 1.452.1.
+  Test: `tests29740/letterpress.js` (outside the repo).
 * **Woodblock, clay type, press or lithography? (v1.454)** - a printing
   board, `src/game/printing.js` (`GG.Printing`, on `GG.pickTable` with its
   usual answers and buttons, save key, card and screen `printing`, ids

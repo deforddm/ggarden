@@ -407,7 +407,9 @@
       /* v1.452.1: after the deltas board, a delta tray of sand sloping down to a pool, where a stream runs from its tank when she comes close and builds a little delta into the pool (drawn live: GG.HomeArt.deltaTrayLive) */
       { id: 'deltatray', name: 'Delta tray', price: 25, fw: 48, fd: 14, ht: 30, fresh: 1 },
       /* v1.453.1: after the rings board, a Saturn lamp, a glowing banded ball with a ring round it, whose ring tilts shut until it is edge on and almost vanishes, then open again, when she comes close (drawn live: GG.HomeArt.saturnLampLive) */
-      { id: 'saturnlamp', name: 'Saturn lamp', price: 25, fw: 40, fd: 14, ht: 40, fresh: 1 }
+      { id: 'saturnlamp', name: 'Saturn lamp', price: 25, fw: 40, fd: 14, ht: 40, fresh: 1 },
+      /* v1.454.1: after the printing board, a little letterpress that prints three cards, each with a star on it, one by one, when she comes close (drawn live: GG.HomeArt.letterpressLive) */
+      { id: 'letterpress', name: 'Little letterpress', price: 25, fw: 50, fd: 14, ht: 34, fresh: 1 }
       /* v1.330.1: fresh marks the things that came most lately, which wear
          a New label in Things the first time she looks (GG.HomeDecor); any
          thing added after that is new to her until she has seen it */

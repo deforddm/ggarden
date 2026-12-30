@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.454.0';
+  GG.VERSION = '1.454.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.454.1', title: 'A little letterpress for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a little letterpress for your cottage: a small black iron printing press with a round plate of ink on top, a lever at its side and a tray in front.',
+        'When you walk up close, its tray is empty again, and then it prints three cards, one by one. Each time, its lever comes down, the press closes on a card, and the card slides out onto the tray with a star printed on it: green, then blue, then purple.',
+        'Letterpress printing makes many copies by pressing an inked, raised surface against sheets of paper. It is done by hand, and many people print this way today as a craft.'
+      ]
+    },
     {
       v: '1.454.0', title: 'Woodblock, clay type, press or lithography?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for comes to life: Saturn’s icy rings tilt open, dust drifts off a little moon of Jupiter and makes a faint ring, a star blinks as it passes behind the thin rings of Uranus, and the bright arcs in Neptune’s outer ring light up one by one.',
         'After the three cards, there is a question a day about the planets’ rings, and twelve facts for your notebook, under Space.'
       ]
-    },
-    {
-      v: '1.452.1', title: 'A delta tray for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a delta tray for your cottage: a little wooden tray of sand that slopes down to a pool, with a tank of water at its top end.',
-        'When you walk up close, the sand is smoothed, and then water runs down from the tank in a little stream. Where it reaches the still water of the pool, it drops the sand it carries, and a little delta grows out into the pool, splitting into channels.',
-        'Real deltas are made the same way, where a river meets slow or still water and drops the sand and mud it has carried.'
-      ]
-    },
-    {
-      v: '1.452.0', title: 'Ganges, Nile, Mississippi or Okavango?',
-      lines: [
-        'A new table, the deltas board, stands north of the house, in the Tundra.',
-        'Each day three cards come up about four great river deltas, the new land a river builds from the sand and mud it carries: the Ganges, Nile, Mississippi and Okavango deltas. Say which one each card is about.',
-        'On the board, the one you are looking for comes to life: mangrove trees grow along the Ganges Delta, the Nile Delta spreads out green towards the sea, birds come in to land on the Mississippi Delta, and the Okavango’s flood spreads out over the sand.',
-        'After the three cards, there is a question a day about deltas, and twelve facts for your notebook, under Rivers and oceans.'
-      ]
     }
   ].concat([
+    '1.452.1 A delta tray for your home',
+    '1.452.0 Ganges, Nile, Mississippi or Okavango?',
     '1.451.1 A flower crown to wear',
     '1.451.0 Equals, plus, times or division sign?',
     '1.450.1 A smaller one-file garden',

@@ -7457,6 +7457,98 @@
     c.restore();
     saturnRing(c, x, cy, ry, S.open, false);
   };
+  /* v1.454.1: after the printing board, a little letterpress for her
+     cottage: a small black iron press on a table, with a round ink plate on top,
+     a lever at its side and a tray in front for the cards it prints. When
+     she walks up close, its tray is empty again, and then it prints three
+     cards, one by one: each time its lever comes down, the press closes
+     on a card, and the card slides out onto the tray with a star printed
+     on it, a star, green, then blue, then purple. When she walks away the cards
+     stay. Letterpress printing makes many copies by pressing an inked,
+     raised surface against sheets of paper, and it is thought of as a
+     craft, done by hand (Wikipedia, Letterpress printing). For less
+     motion it stays as it is, with three cards printed. The press is
+     painted once (ITEM.letterpress); its lever and its cards are drawn
+     live (A.letterpressLive). */
+  var LPR = { reach: 60, fresh: 0.8, per: 1.8, down: 0.5, up: 0.5, cycle: 8.4, cards: 3,
+    body: '#2e3440', bodyD: '#1e222a', bodyL: '#4a5262', gold: '#d0a848', bed: '#8a909c', platen: '#c8ccd4', disc: '#3a3e4a', discL: '#6a7080', iron: '#4a4e58', tray: '#8a6440', trayL: '#a87e52',
+    card: '#f8f2e0', cardD: '#ddd2b4', inks: ['#3e8a46', '#2e64a8', '#8a4ac0'], cy: -18, w: 15 };
+  A.LETTERPRESS = LPR;
+  A._letterpresses = {};
+  /* each press's own clock: when she came close to it (t0), or null */
+  A.letterpressState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._letterpresses[k] || (A._letterpresses[k] = { t0: null }); };
+  /* how things stand u seconds after she came close (u < 0: she is not
+     close): how many cards lie printed on the tray (0 to 3), how far down
+     its lever is (0 to 1) and how far the card being printed has slid out
+     (0 to 1, or -1 when none is sliding) */
+  A.letterpressAt = function (u, still) {
+    var B = LPR, out = { cards: B.cards, lever: 0, slide: -1 };
+    var v = +u; if (!isFinite(v)) v = -1;
+    if (v < 0 || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return out;
+    var p = v % B.cycle;
+    if (p < B.fresh) { out.cards = 0; return out; }
+    var q = p - B.fresh, n = Math.floor(q / B.per);
+    if (n >= B.cards) return out;
+    var r = q - n * B.per;
+    out.cards = n;
+    if (r < B.down) out.lever = r / B.down;
+    else if (r < B.down + B.up) { out.lever = 1 - (r - B.down) / B.up; out.slide = 0; }
+    else out.slide = Math.min(1, (r - B.down - B.up) / (B.per - B.down - B.up - 0.2));
+    return out;
+  };
+  ITEM.letterpress = function (c, x, y) {
+    var B = LPR;
+    shadow(c, x, y, 18, 4);
+    /* the tray in front, where the printed cards land */
+    c.fillStyle = B.tray; rr(c, x - 3, y - 5, 27, 5, 1.2);
+    c.fillStyle = B.trayL; c.fillRect(x - 2, y - 5, 25, 1.2);
+    /* the press: a low iron base, two sloping side frames with a gold
+       line, the upright bed where the type sits, and a round ink plate on
+       top, tipped towards her */
+    c.fillStyle = B.bodyD; c.fillRect(x - 21, y - 6, 20, 6);
+    c.fillStyle = B.body; c.fillRect(x - 21, y - 6, 20, 2);
+    c.fillStyle = B.body; c.beginPath(); c.moveTo(x - 20, y - 6); c.lineTo(x - 17, y - 26); c.lineTo(x - 13, y - 26); c.lineTo(x - 12, y - 6); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(x - 10, y - 6); c.lineTo(x - 8, y - 26); c.lineTo(x - 4, y - 26); c.lineTo(x - 2, y - 6); c.closePath(); c.fill();
+    c.strokeStyle = B.gold; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x - 18.5, y - 8); c.lineTo(x - 16, y - 24); c.moveTo(x - 4, y - 8); c.lineTo(x - 6, y - 24); c.stroke();
+    c.fillStyle = B.bed; c.fillRect(x - 13, y - 22, 4, 14);
+    c.fillStyle = B.bodyL; c.fillRect(x - 13, y - 22, 4, 1.2);
+    c.fillStyle = B.iron; c.fillRect(x - 18, y - 28, 16, 2.4);
+    c.fillStyle = B.disc; ell(c, x - 10, y - 30, 8, 2.8);
+    c.fillStyle = B.discL; ell(c, x - 12, y - 30.6, 3, 1);
+    /* the platen, the plate that closes on the card, standing open in front */
+    c.fillStyle = B.platen; c.fillRect(x - 7.5, y - 20, 3, 11);
+  };
+  /* a little card lying flat, seen at a slant, with a star printed on it
+     in colour col */
+  function lpCard(c, x, y, col) {
+    var B = LPR;
+    c.fillStyle = B.cardD; c.fillRect(x - 3.5, y - 1.2, 7, 1.6);
+    c.fillStyle = B.card; c.beginPath(); c.moveTo(x - 3, y - 4.6); c.lineTo(x + 3.8, y - 4.6); c.lineTo(x + 3.5, y - 1.2); c.lineTo(x - 3.5, y - 1.2); c.closePath(); c.fill();
+    if (col) {
+      /* a little five-pointed star */
+      c.fillStyle = col; c.beginPath();
+      for (var k = 0; k < 10; k++) { var an = -Math.PI / 2 + k * Math.PI / 5, rr0 = k % 2 ? 0.8 : 1.9, px = x + 0.2 + Math.cos(an) * rr0, py = y - 2.9 + Math.sin(an) * rr0 * 0.8; if (k) c.lineTo(px, py); else c.moveTo(px, py); }
+      c.closePath(); c.fill();
+    }
+  }
+  A.letterpressLive = function (c, x, y, t, u, still) {
+    var B = LPR, S = A.letterpressAt(u, still), i;
+    /* the cards on the tray, side by side */
+    for (i = 0; i < S.cards; i++) lpCard(c, x + 3 + i * 8, y - 4.6, B.inks[i]);
+    /* the card coming out of the slot, sliding down to its place */
+    if (S.slide >= 0) {
+      var k = S.slide, sx = x - 6 + (9 + S.cards * 8) * k, sy = y - 9 + (-4.6 + 9) * k;
+      lpCard(c, sx, sy, k > 0 ? B.inks[S.cards] : null);
+    }
+    /* the lever at its left side, swinging down from nearly upright */
+    var a = 0.15 + 0.85 * S.lever, px = x - 17, py = y - 16, ex = px - Math.sin(a) * 9, ey = py - Math.cos(a) * 9;
+    c.save(); c.lineCap = 'round';
+    c.strokeStyle = B.iron; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(px, py); c.lineTo(ex, ey); c.stroke();
+    c.fillStyle = B.bodyD; circ(c, ex, ey, 2);
+    c.fillStyle = B.iron; circ(c, px, py, 1.6);
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -7576,6 +7668,7 @@
     if (id === 'paintbox' && !still) A.paintBoxLive(c, x, y, t || 0, -1, true);   // in Things, its three washes, and its brush lying on the tin
     if (id === 'deltatray' && !still) A.deltaTrayLive(c, x, y, t || 0, -1, true);   // in Things, its stream and its delta, grown
     if (id === 'saturnlamp' && !still) A.saturnLampLive(c, x, y, t || 0, -1, true);   // in Things, glowing softly, its ring open
+    if (id === 'letterpress' && !still) A.letterpressLive(c, x, y, t || 0, -1, true);   // in Things, with its three printed cards
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
