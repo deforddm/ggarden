@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.443.1';
+  GG.VERSION = '1.444.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.444.0', title: 'Petrichor, virga, sunshower or diamond dust?',
+      lines: [
+        'A new table, the weather wonders board, stands west of the house, in the savanna.',
+        'Each day three cards come up about four small wonders of the weather: petrichor, virga, sunshowers and diamond dust. Say which one each card is about.',
+        'On the board, the one you are looking for happens: rain falls on dry ground and tiny bubbles carry its earthy smell up, streaks of rain slide down from a cloud and fade away before the ground, rain falls in sunshine as a rainbow shows, or tiny ice crystals glitter in a clear, cold sky.',
+        'After the three cards, there is a question a day about weather wonders, and twelve facts for your notebook, under Weather and ice.'
+      ]
+    },
     {
       v: '1.443.1', title: 'A counting rods tray for your home',
       lines: [

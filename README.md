@@ -4921,6 +4921,38 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Petrichor, virga, sunshower or diamond dust? (v1.444)** - a weather
+  wonders board, `src/game/weatherwonders.js` (`GG.WeatherWonders`, on
+  `GG.pickTable` with its usual answers and buttons, save key, card and
+  screen `weatherwonders`, ids `xz-`, the 371st spot, west of the house, in
+  the savanna). Three cards for each of four small wonders of the weather:
+  petrichor (the earthy smell often noticed when rain falls on dry soil or
+  rock; named in 1964 by the Australian scientists Isabel Joy Bear and
+  Richard Thomas, partly from the Greek for stone; raindrops hitting the
+  ground trap tiny bubbles of air, which rise and burst and carry it into
+  the air, and our noses can pick up even a tiny trace of geosmin, one of
+  its smells), virga (rain or snow that dries up into the air before it
+  reaches the ground, seen as streaks below a cloud; a Latin word for a rod,
+  branch or twig; very common in deserts; in 2008 NASA's Phoenix lander saw
+  snow virga falling from clouds on Mars, and on Venus rain dries up before
+  it reaches the hot ground), sunshowers (rain falling while the sun shines,
+  as the wind blows raindrops from a faraway cloud or the sun shines in
+  under a passing shower's cloud; with the sun low enough they often bring a
+  rainbow; the fox's wedding in Japan and a monkey's wedding in South
+  Africa) and diamond dust (a cloud of tiny ice crystals right down at the
+  ground, forming under a clear sky below freezing and glittering like tiny
+  diamonds; seen most often in Antarctica and the Arctic, often with haloes
+  and sun dogs; over 70 per cent of what fell at Plateau Station,
+  Antarctica, in 1967). The pictures use clouds (`cloud`), raindrops and
+  rain (`drop`, `rain`), dry cracked ground (`dryGround`), rising bubbles
+  and a faint curl of smell (`smell`), fading streaks of virga (`streaks`),
+  the sun (`sun`), a rainbow (`rainbow`) and glints of ice (`glint`). The
+  board is four little windows, and the card's one lights up in gold and
+  happens (`wafting`, `drying`, `shining`, `glittering`). A question a day
+  about weather wonders, and twelve facts in the notebook, under Weather and
+  ice. From Wikipedia on petrichor, virga, the sunshower and diamond dust.
+  Test: `tests29320/weatherwonders.js` (outside the repo).
+
 * **A counting rods tray for your home (v1.443.1)** - after the keeping
   count board, a counting rods tray for her cottage, in Things for 25
   sparkles (`countrods` in `src/data/homedecor.js`): a little wooden frame
