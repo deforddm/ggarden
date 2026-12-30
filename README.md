@@ -4921,6 +4921,44 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Albatross, frigatebird, gannet or shearwater? (v1.445)** - a seabirds
+  board, `src/game/seabirds.js` (`GG.Seabirds`, on `GG.pickTable` with its
+  usual answers and buttons, save key, card and screen `seabirds`, ids
+  `ya-`, the 372nd spot, west of the house, in the savanna). Three cards for
+  each of four seabirds: the albatross (the great albatrosses have the
+  widest wings of any bird, more than 3.4 metres; a sheet of tendon at the
+  shoulder locks the wing out straight, and it can travel almost 1,000 km a
+  day without flapping; Wisdom, a Laysan albatross ringed on Midway Island
+  in 1956, hatched another chick in 2021 at at least 70, the oldest known
+  wild bird; pairs form over several years with ritual dances and last for
+  life), the frigatebird (the male puffs up a big red throat pouch in the
+  breeding season to attract a mate; one, tracked by satellite over the
+  Indian Ocean, stayed in the air for two months, and they sleep on the
+  wing, usually with one half of the brain at a time; it never settles on
+  the sea, as its feathers would soak through, and for its weight it has
+  more wing than any other bird; five kinds, over tropical oceans), the
+  gannet (the northern gannet is the largest seabird of the northern
+  Atlantic, mainly white with dark wingtips and a yellowish head; it dives
+  from as high as 70 metres and can hit the water at up to 100 km an hour;
+  its nostrils are inside its bill and can be closed; over 150,000 nest on
+  the Bass Rock in Scotland, the biggest colony in the world, and from the
+  shore much of the rock looks white) and the shearwater (the Manx
+  shearwater flies low, tipping from side to side on stiff wings with its
+  wingtips almost touching the water, flashing black then white; it nests in
+  burrows on small islands, visited only at night, and winters off Brazil
+  and Argentina; one ringed on Bardsey Island in 1957 was reckoned to have
+  flown over 8 million km in its 50-year life; it has a tube nose, like an
+  albatross). The pictures use the sky, the sea and its little waves (`sea`,
+  `swell`), seabirds in flight, seen from the front with their heads turned
+  (`flyer`), and standing or perched (`percher`), a fluffy chick (`chick`),
+  a splash (`splash`) and far-off birds (`farbird`). The board is four
+  little windows, and the card's one lights up in gold and happens
+  (`gliding`, `puffing`, `diving`, `skimming`). A question a day about
+  seabirds, and twelve facts in the notebook, under Kinds of animal. From
+  Wikipedia on the albatross, the frigatebird, the northern gannet, the Bass
+  Rock and the Manx shearwater. Test: `tests29360/seabirds.js` (outside the
+  repo).
+
 * **A rainstick for your home (v1.444.1)** - after the weather wonders
   board, a rainstick for her cottage, in Things for 25 sparkles
   (`rainstick` in `src/data/homedecor.js`): a long tube of dried cactus,

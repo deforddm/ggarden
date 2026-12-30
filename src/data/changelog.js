@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.444.1';
+  GG.VERSION = '1.445.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.445.0', title: 'Albatross, frigatebird, gannet or shearwater?',
+      lines: [
+        'A new table, the seabirds board, stands west of the house, in the savanna.',
+        'Each day three cards come up about four seabirds: the albatross, the frigatebird, the gannet and the shearwater. Say which one each card is about.',
+        'On the board, the one you are looking for does what it is known for: an albatross glides on and on over the waves without flapping, a frigatebird puffs up its red throat pouch, a gannet dives into the sea with a splash, and a shearwater skims the waves, tipping from side to side.',
+        'After the three cards, there is a question a day about seabirds, and twelve facts for your notebook, under Kinds of animal.'
+      ]
+    },
     {
       v: '1.444.1', title: 'A rainstick for your home',
       lines: [
