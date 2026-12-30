@@ -4921,6 +4921,36 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Amethyst, citrine, rose quartz or smoky quartz? (v1.456)** - a quartz
+  board, `src/game/quartzkinds.js` (`GG.QuartzKinds`, on `GG.pickTable` with
+  its usual answers and buttons, save key, card and screen `quartzkinds`,
+  ids `yl-`, the 383rd spot, west of the house, up on Cloudtop Ridge). The
+  rocks list has clear and milky quartz, agate and jasper, and an amethyst
+  geode stands in the cottage, but no board had the coloured kinds; this one
+  says nothing about geodes, hardness or quartz watches. Three cards for
+  each: amethyst (violet from natural radiation and a little iron;
+  yellow-orange or brown when heated, like citrine, and fading in strong
+  light; February's birthstone, as hard as any quartz), citrine (rare in
+  nature, most of it made by heating amethyst or smoky quartz; see-through
+  and yellow, the cause of its colour not agreed; a newer choice for
+  November's birthstone, in place of yellow topaz, and found in Bolivia
+  among other places), rose quartz (light pink, never well-shaped crystals,
+  only lumps; its colour from tiny fibres of a mineral related to
+  dumortierite; unlike crystals of pink quartz, it does not fade in
+  sunlight) and smoky quartz (brown to black, its colour from natural rays
+  given off by the rock around it; Cairngorm quartz from the Cairngorm
+  Mountains of Scotland, used in Scottish jewellery; morion, so dark that no
+  light passes, and fading if heated a lot). The pictures use a calm room
+  (`room`), a six-sided crystal with a pointed top (`crystal`), crystals
+  standing along a rock that lean only a little, never fanning out from one
+  point (`cluster` and `rockBed`), an uneven lump of stone, never round
+  (`lump`), a ring with a stone set in it (`ring`) and a colour mixer
+  (`mix`). The board is four little windows, and the card's one lights up in
+  gold and comes to life (`growing`, `warming`, `sweeping` and `darkening`).
+  A question a day about quartz, and twelve facts in the notebook, under
+  Rocks and the Earth. From Wikipedia on amethyst, citrine, rose quartz and
+  smoky quartz. Test: `tests29800/quartzkinds.js` (outside the repo).
+
 * **A marbling tray for your home (v1.455.1)** - a new thing in Things,
   `marblingtray` (Marbling tray, 25 sparkles): a wooden tray of water on
   a little bench, with a sheet of paper beside it (painted once,

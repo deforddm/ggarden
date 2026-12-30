@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.455.1';
+  GG.VERSION = '1.456.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.456.0', title: 'Amethyst, citrine, rose quartz or smoky quartz?',
+      lines: [
+        'A new table, the quartz board, stands west of the house, up on Cloudtop Ridge.',
+        'Each day three cards come up about four kinds of quartz, each its own colour: violet amethyst, yellow citrine, light pink rose quartz and brown to black smoky quartz. Say which kind each card is about.',
+        'On the board, the one you are looking for comes to life: violet crystals grow, point by point, a violet crystal is warmed and turns yellow, a brush sweeps the dust off a band of pink in a rock, and a clear crystal slowly darkens as faint glints reach it from the rock around it.',
+        'After the three cards, there is a question a day about quartz, and twelve facts for your notebook, under Rocks and the Earth.'
+      ]
+    },
     {
       v: '1.455.1', title: 'A marbling tray for your home',
       lines: [
