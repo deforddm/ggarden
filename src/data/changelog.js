@@ -30,9 +30,18 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.447.1';
+  GG.VERSION = '1.448.0';
 
   GG.CHANGELOG = [
+    {
+      v: '1.448.0', title: 'Meteor Crater, Vredefort, Lonar or Ries?',
+      lines: [
+        'A new table, the craters board, stands north-east of the house, in the Spruce Taiga.',
+        'Each day three cards come up about four craters made when a rock from space struck the Earth: Meteor Crater, Vredefort, Lonar Lake and the Ries crater. Say which one each card is about.',
+        'On the board, the one you are looking for comes to life: a tiny astronaut walks down into Meteor Crater, a ring of hills rises where the Vredefort crater has worn away, Lonar Lake turns from green to pink, and the town inside the Ries crater twinkles with its tiny diamonds.',
+        'After the three cards, there is a question a day about craters, and twelve facts for your notebook, under Landscapes.'
+      ]
+    },
     {
       v: '1.447.1', title: 'A haiku scroll for your home',
       lines: [

@@ -4921,6 +4921,35 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **Meteor Crater, Vredefort, Lonar or Ries? (v1.448)** - a craters board,
+  `src/game/craters.js` (`GG.Craters`, on `GG.pickTable` with its usual
+  answers and buttons, save key, card and screen `craters`, ids `yd-`, the
+  375th spot, north-east of the house, in the Spruce Taiga). Three cards for
+  each of four craters made when a rock from space struck the Earth: Meteor
+  Crater (also called Barringer Crater, still owned by the Barringer family;
+  NASA astronauts trained in it for the Apollo trips to the Moon; made about
+  50,000 years ago in the desert of northern Arizona), Vredefort (in South
+  Africa, made about 2 billion years ago by a space rock about 20 to 25 km
+  wide; worn away to part of a ring of hills 70 km across; its middle, the
+  Vredefort Dome, a UNESCO World Heritage Site from 2005), Lonar Lake (in
+  India, the only impact crater on Earth made entirely in basalt; its salty,
+  very alkaline lake turned from green to pink in June 2020) and the Ries
+  crater (in Germany, 24 km across and about 14.8 million years old; a town
+  stands inside it, whose stone buildings hold millions of tiny diamonds;
+  the green glass moldavite is believed to come from it). The pictures use a
+  desert under a blue sky (`desert`), a crater's rim and bowl (`crater`), a
+  little astronaut (`astronaut`), round green hills set round a part-ring
+  (`hill`, `ringSpot`), a lake in a basalt crater (`lake`, `lakeCol`), stone
+  houses and a church (`house`, `church`), twinkles (`twinkle`) and a lump
+  of moldavite (`glassLump`). The board is four little windows, and the
+  card's one lights up in gold and comes to life (`walking`, `growing`,
+  `pinking`, `twinkling`). A question a day about craters, and twelve facts
+  in the notebook, under Landscapes. From Wikipedia on Meteor Crater, the
+  Vredefort impact structure, Lonar Lake and the Ries crater (the meteors
+  board has Meteor Crater's size and the rock that made it, so this board
+  keeps to other things about it). Test: `tests29480/craters.js` (outside
+  the repo).
+
 * **A haiku scroll for your home (v1.447.1)** - after the poems board, a haiku
   scroll for her cottage wall, for 25 sparkles in Things (`haikuscroll` in
   `src/data/homedecor.js`): a hanging scroll on a nail, its paper mounted on
