@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.442.0';
+  GG.VERSION = '1.442.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.442.1', title: 'A crystal jar for your home',
+      lines: [
+        'In Things, for 25 sparkles, there is now a crystal jar for your cottage: a glass jar of water with a pencil across its top, and a tiny seed crystal hanging on a thread.',
+        'Its crystal grows a little bigger every day for seven days from the day you get it, and when you walk up close, its faces catch the light.',
+        'A seed crystal is a small piece of crystal. Dip it into a solution with lots of material dissolved in it, and a larger crystal can grow from it.'
+      ]
+    },
     {
       v: '1.442.0', title: 'Geode, concretion, fulgurite or desert rose?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for works: its little switches flick on and off in turn, and its lamp lights up only when that gate gives a 1.',
         'After the three cards, there is a question a day about logic gates, and twelve facts for your notebook, under Electricity.'
       ]
-    },
-    {
-      v: '1.440.1', title: 'A rain cloud planter for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a rain cloud planter for your cottage: a little clay pot with a leafy plant, and a small white cloud above it on a thin curved stand.',
-        'Walk up close, and the cloud gives the plant a short shower of rain, and the drops sparkle on its leaves for a moment after.',
-        'Rain is drops of water falling from clouds. Inside a cloud, tiny drops bump together and join into bigger ones, until they are heavy enough to fall.'
-      ]
-    },
-    {
-      v: '1.440.0', title: 'Lenticular, cap cloud, hole punch or asperitas?',
-      lines: [
-        'A new table, the unusual clouds board, stands west of the house, in the savanna.',
-        'Each day three cards come up about four unusual kinds of cloud: lenticular clouds, cap clouds, hole punch clouds and asperitas. Say which one each card is about.',
-        'On the board, the one you are looking for forms: air flows over a hill and a smooth lens of cloud forms above it and stays put, a cap forms on top of a growing cloud, a plane crosses a thin sheet of cloud and a hole opens behind it, or the underside of a cloud rolls like a rough sea.',
-        'After the three cards, there is a question a day about unusual clouds, and twelve facts for your notebook, under Weather and ice.'
-      ]
     }
   ].concat([
+    '1.440.1 A rain cloud planter for your home',
+    '1.440.0 Lenticular, cap cloud, hole punch or asperitas?',
     '1.439.1 A northern lights lamp for your home',
     '1.439.0 Pingo, palsa, ice wedge or stone circle?',
     '1.438.1 A little rock garden for your home',

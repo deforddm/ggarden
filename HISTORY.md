@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.440 brought, as the game's What's new card said it at the time. From 1.440 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.441 brought, as the game's What's new card said it at the time. From 1.441 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.440.1: A rain cloud planter for your home
+
+- In Things, for 25 sparkles, there is now a rain cloud planter for your cottage: a little clay pot with a leafy plant, and a small white cloud above it on a thin curved stand.
+- Walk up close, and the cloud gives the plant a short shower of rain, and the drops sparkle on its leaves for a moment after.
+- Rain is drops of water falling from clouds. Inside a cloud, tiny drops bump together and join into bigger ones, until they are heavy enough to fall.
+
+## 1.440.0: Lenticular, cap cloud, hole punch or asperitas?
+
+- A new table, the unusual clouds board, stands west of the house, in the savanna.
+- Each day three cards come up about four unusual kinds of cloud: lenticular clouds, cap clouds, hole punch clouds and asperitas. Say which one each card is about.
+- On the board, the one you are looking for forms: air flows over a hill and a smooth lens of cloud forms above it and stays put, a cap forms on top of a growing cloud, a plane crosses a thin sheet of cloud and a hole opens behind it, or the underside of a cloud rolls like a rough sea.
+- After the three cards, there is a question a day about unusual clouds, and twelve facts for your notebook, under Weather and ice.
 
 ## 1.439.1: A northern lights lamp for your home
 

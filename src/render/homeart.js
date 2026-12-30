@@ -6745,6 +6745,70 @@
     }
     tslBulb(c, x, y, lit);
   };
+  /* v1.442.1: after the surprising rocks board, a crystal jar for her
+     cottage: a glass jar of water with a pencil laid across its top, and a
+     thread hanging from the pencil into the water with a little seed
+     crystal on its end. The crystal grows a little bigger each day for
+     CJ.days days from the day she gets it (A.crystalJarDays, as the
+     redwood sapling grows), and when she walks up close its faces catch
+     the light, one after another; still for less motion (Wikipedia, Seed
+     crystal: a small piece of crystal, from which a large crystal is
+     grown by dipping it into a supersaturated solution). The jar, water,
+     pencil and thread are painted once (ITEM.crystaljar); the crystal is
+     drawn live (A.crystalJarLive). In Things it shows fully grown. */
+  var CJ = { days: 7, reach: 60, every: 3, glass: 'rgba(120,150,170,0.9)', water: 'rgba(170,215,240,0.55)', pencil: '#f2c230', pencilD: '#c89a1c', rubber: '#f08aa0', wood: '#e8c890', lead: '#4a4a4a', thread: '#f4f0e8',
+    cry: '#cfeefa', cryD: '#9ccfe8', cryL: '#ffffff', cx: 0, cy: -12, min: 0.3 };
+  A.CRYSTALJAR = CJ;
+  /* how many days the crystal has grown since she got it, 0 to CJ.days, or null if she has not got one */
+  A.crystalJarDays = function () {
+    var d = GG.Save && GG.Save.data, h = d && d.home, since = h && h.since && h.since.crystaljar;
+    if (since == null || !GG.Time) return null;
+    var n = Math.floor((GG.Time.day || 0) - since);
+    return isFinite(n) ? Math.max(0, Math.min(CJ.days, n)) : 0;
+  };
+  /* how big the crystal is after n days, from a small seed to all of it (1) */
+  A.crystalJarSize = function (n) { var k = +n; if (!isFinite(k)) k = 0; k = Math.max(0, Math.min(CJ.days, k)); return CJ.min + (1 - CJ.min) * k / CJ.days; };
+  /* which of its faces is catching the light while she is close, 0 to 4, or -1 */
+  A.crystalJarGlint = function (t, near, still) {
+    var u = +t || 0; if (!isFinite(u)) u = 0;
+    if (!near || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return -1;
+    var p = ((u % CJ.every) + CJ.every) % CJ.every / CJ.every;
+    return p < 0.75 ? Math.min(4, Math.floor(p / 0.15)) : -1;
+  };
+  /* the crystal's faces: little diamond shapes, each [x, y, half-width, half-height] at full size */
+  var CJF = [[0, 0, 4.2, 6.4], [-3.6, 1.8, 2.8, 4.2], [3.4, 2.4, 3, 4.4], [-1.6, -3.6, 2.4, 3.4], [2, -3, 2.2, 3.2]];
+  function cjDiamond(c, x, y, hw, hh, col, edge) {
+    c.fillStyle = col; c.beginPath(); c.moveTo(x, y - hh); c.lineTo(x + hw, y); c.lineTo(x, y + hh); c.lineTo(x - hw, y); c.closePath(); c.fill();
+    c.fillStyle = edge; c.beginPath(); c.moveTo(x, y - hh); c.lineTo(x + hw, y); c.lineTo(x, y + hh * 0.2); c.closePath(); c.fill();
+  }
+  ITEM.crystaljar = function (c, x, y) {
+    var B = CJ;
+    shadow(c, x, y, 12, 3);
+    /* the water in the jar, then the glass */
+    c.fillStyle = B.water; GG.roundRect(c, x - 10.5, y - 26, 21, 25.5, 3); c.fill();
+    c.strokeStyle = B.glass; c.lineWidth = 0.9; GG.roundRect(c, x - 11, y - 31, 22, 31, 3.5); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(x - 11, y - 32.5, 22, 2);
+    c.strokeStyle = B.glass; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x - 10.5, y - 26); c.lineTo(x + 10.5, y - 26); c.stroke();
+    /* the thread from the pencil down into the water */
+    c.strokeStyle = B.thread; c.lineWidth = 0.6; c.beginPath(); c.moveTo(x + B.cx, y - 34); c.lineTo(x + B.cx, y + B.cy - 4); c.stroke();
+    /* the pencil laid across the top */
+    c.fillStyle = B.pencilD; c.fillRect(x - 13, y - 34, 22, 2.6);
+    c.fillStyle = B.pencil; c.fillRect(x - 13, y - 34.8, 22, 2);
+    c.fillStyle = B.rubber; c.fillRect(x - 15.5, y - 34.8, 2.5, 2.6);
+    c.fillStyle = B.wood; pen(c, x + 9, y - 34.8); c.lineTo(x + 13, y - 33.5); c.lineTo(x + 9, y - 32.2); shut(c);
+    c.fillStyle = B.lead; pen(c, x + 12, y - 33.85); c.lineTo(x + 13.4, y - 33.5); c.lineTo(x + 12, y - 33.15); shut(c);
+  };
+  A.crystalJarLive = function (c, x, y, t, still, near, days) {
+    var B = CJ, n = days != null ? days : still ? B.days : A.crystalJarDays(); if (n == null) n = B.days;
+    var s = A.crystalJarSize(n), g = A.crystalJarGlint(t, near, still), X = x + B.cx, Y = y + B.cy;
+    /* the end of the thread down to the top of the crystal */
+    c.strokeStyle = B.thread; c.lineWidth = 0.6; c.beginPath(); c.moveTo(X, Y - 4); c.lineTo(X, Y - 6.4 * s); c.stroke();
+    CJF.forEach(function (q, i) {
+      cjDiamond(c, X + q[0] * s, Y + q[1] * s, q[2] * s, q[3] * s, i === g ? B.cryL : i % 2 ? B.cryD : B.cry, 'rgba(255,255,255,0.55)');
+    });
+    /* the glass in front catches a little light */
+    c.fillStyle = 'rgba(255,255,255,0.28)'; c.fillRect(x - 8.5, y - 28, 1.6, 24);
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6856,6 +6920,7 @@
     if (id === 'northlamp' && !still) A.northLampLive(c, x, y, t || 0, false, true);   // in Things, its curtains of light, still
     if (id === 'raincloud' && !still) A.rainCloudLive(c, x, y, t || 0, false, true);   // in Things, its cloud resting
     if (id === 'twolamp' && !still) A.twoLampLive(c, x, y, t || 0, false, true);   // in Things, both switches on and its bulb lit
+    if (id === 'crystaljar') A.crystalJarLive(c, x, y, t || 0, still);   // in Things, its crystal fully grown
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

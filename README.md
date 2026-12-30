@@ -4921,6 +4921,26 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A crystal jar for your home (v1.442.1)** - after the surprising rocks
+  board, a crystal jar for her cottage, in Things for 25 sparkles
+  (`crystaljar` in `src/data/homedecor.js`, which grows, so the day she gets
+  it is kept in `home.since`): a glass jar of water with a pencil laid
+  across its top and a thread hanging from it into the water, with a little
+  seed crystal on its end. The crystal, a cluster of pale blue
+  diamond-shaped faces, grows a little bigger each day for seven days from
+  the day she gets it (`GG.HomeArt.crystalJarDays`,
+  `GG.HomeArt.crystalJarSize`), and when she comes close
+  (`GG.HomeArt.CRYSTALJAR.reach`) its faces catch the light one after
+  another (`GG.HomeArt.crystalJarGlint`); still for less motion. The jar,
+  water, pencil and thread are painted once (`ITEM.crystaljar`) and the
+  crystal drawn live (`GG.HomeArt.crystalJarLive`, `src/render/homeart.js`),
+  in her cottage (`src/game/house.js`) and in Things, where it shows fully
+  grown. From Wikipedia on the seed crystal: a small piece of crystal, from
+  which a large crystal is grown by dipping it into a supersaturated
+  solution. What's new now keeps only the names of 1.440.0 and 1.440.1
+  (their words are in `HISTORY.md`). Test: `tests29260/crystaljar.js`
+  (outside the repo).
+
 * **Geode, concretion, fulgurite or desert rose? (v1.442)** - a surprising
   rocks board, `src/game/oddrocks.js` (`GG.OddRocks`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `oddrocks`, ids
