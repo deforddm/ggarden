@@ -986,6 +986,11 @@
         if (!nearM) MT.t0 = null; else if (MT.t0 === null || t < MT.t0) MT.t0 = t;
         GG.HomeArt.marblingTrayLive(c, e.x - cam.x, e.y - cam.y, t, nearM ? t - MT.t0 : -1, false);
       }
+      if (e.id === 'rainbowcrystal') {   // v1.456.1: on a sunny day its little rainbows lie round it, and drift round it when she comes close
+        var RC = GG.HomeArt.rainbowCrystalState(e.x, e.y), Pr = GG.Player, nearR = !!(Pr && Math.hypot(Pr.x - e.x, Pr.y - e.y) < GG.HomeArt.RAINBOWCRYSTAL.reach);
+        if (!nearR) RC.t0 = null; else if (RC.t0 === null || t < RC.t0) RC.t0 = t;
+        GG.HomeArt.rainbowCrystalLive(c, e.x - cam.x, e.y - cam.y, t, nearR ? t - RC.t0 : -1, false);
+      }
       if (e.id === 'beanmachine') GG.HomeArt.beanMachineLive(c, e.x - cam.x, e.y - cam.y, t);   // v1.415.1: its beads drop through the pegs and pile up into a hump
       if (e.id === 'sensorlamp') {   // v1.386.1: at night it lights up when she walks near it
         var SL = GG.HomeArt.sensorLampState(e.x, e.y), Pl = GG.Player, near = !!Pl && Math.hypot(Pl.x - e.x, Pl.y - e.y) < GG.HomeArt.SENSOR_LAMP.reach;

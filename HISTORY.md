@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.454 brought, as the game's What's new card said it at the time. From 1.454 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.455 brought, as the game's What's new card said it at the time. From 1.455 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.454.1: A little letterpress for your home
+
+- In Things, for 25 sparkles, there is now a little letterpress for your cottage: a small black iron printing press with a round plate of ink on top, a lever at its side and a tray in front.
+- When you walk up close, its tray is empty again, and then it prints three cards, one by one. Each time, its lever comes down, the press closes on a card, and the card slides out onto the tray with a star printed on it: green, then blue, then purple.
+- Letterpress printing makes many copies by pressing an inked, raised surface against sheets of paper. It is done by hand, and many people print this way today as a craft.
+
+## 1.454.0: Woodblock, clay type, press or lithography?
+
+- A new table, the printing board, stands north-west of the house, in the Spruce Taiga.
+- Each day three cards come up about four ways of printing: from a carved woodblock, with little tiles of clay type, with a printing press and by lithography, from a flat stone. Say which way each card is about.
+- On the board, the one you are looking for comes to life: a roller inks a carved block and a sheet lifts off with the print, little clay tiles are set one by one into an iron frame, a press comes down and prints a page at a time, and a roller of ink runs over a flat stone, where the ink sticks only to the greasy drawing.
+- After the three cards, there is a question a day about printing, and twelve facts for your notebook, under Materials.
 
 ## 1.453.1: A Saturn lamp for your home
 

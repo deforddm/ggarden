@@ -7668,6 +7668,83 @@
     if (S.printed && S.sheet < 0) mbtPattern(c, x + 9.5, y - 18.5, 11, 4.6, 1, seed);
     c.restore();
   };
+  /* v1.456.1: after the quartz board, a rainbow crystal for her cottage:
+     three clear quartz crystals growing together on a little wooden
+     stand. On a sunny day little rainbows fall on the floor around it,
+     and when she walks up close they slowly drift round it as the light
+     catches the crystal in new ways; at night, or while it rains or
+     snows, there are none. Pure quartz, traditionally called rock crystal
+     or clear quartz, is colourless and transparent (Wikipedia, Quartz),
+     and light going into it bends, each colour by a different amount, so
+     the colours spread apart. For less motion the rainbows stay where they
+     are. The stand and the crystals are painted once
+     (ITEM.rainbowcrystal); the rainbows and the glint are drawn live
+     (A.rainbowCrystalLive). */
+  var RBC = { reach: 60, spin: 0.5, n: 5, rx: 15, ry: 3,
+    wood: '#9a6a40', woodD: '#74502e', woodL: '#b8885a', clear: '#dfe8ee', clearL: '#f8fbfd', clearD: '#b4c4d0',
+    bands: ['#ff5a5a', '#ffa63a', '#ffe24a', '#5ad25a', '#4a9ef0', '#9a6ae6'] };
+  A.RAINBOWCRYSTAL = RBC;
+  A._rainbowCrystals = {};
+  A.rainbowCrystalState = function (x, y) { var k = Math.round(x) + ',' + Math.round(y); return A._rainbowCrystals[k] || (A._rainbowCrystals[k] = { t0: null }); };
+  /* is the sun shining in? daytime, with no rain or snow */
+  A.rainbowSunny = function () { var T = GG.Time; return !!(T && !(T.isDark && T.isDark()) && !T.rain && !T.snow); };
+  /* how things stand u seconds after she came close (u < 0: she is not
+     close), with the sun in or not: how many rainbows lie on the floor
+     (0 or 5), how far round they have drifted (radians) and how bright
+     they are (0 to 1) */
+  A.rainbowCrystalAt = function (u, still, sunny) {
+    var B = RBC, sun = sunny === undefined ? A.rainbowSunny() : !!sunny, v = +u;
+    if (!sun) return { n: 0, turn: 0, glow: 0 };
+    if (!isFinite(v) || v < 0 || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) return { n: B.n, turn: 0, glow: 0.7 };
+    return { n: B.n, turn: (v * B.spin) % (Math.PI * 2), glow: 0.7 + 0.3 * Math.min(1, v / 1.2) };
+  };
+  function rbcCrystal(c, x, y, w, h, a) {
+    var B = RBC, t = w * 0.85, hw = w / 2;
+    c.save(); c.translate(x, y); c.rotate(a);
+    c.fillStyle = B.clearD; c.beginPath(); c.moveTo(-hw, 0); c.lineTo(-hw, -h); c.lineTo(0, -h - t); c.lineTo(0, 0); c.closePath(); c.fill();
+    c.fillStyle = B.clear; c.beginPath(); c.moveTo(-hw * 0.2, 0); c.lineTo(-hw * 0.2, -h - t * 0.8); c.lineTo(0, -h - t); c.lineTo(hw, -h); c.lineTo(hw, 0); c.closePath(); c.fill();
+    c.fillStyle = B.clearL; c.fillRect(-hw * 0.2, -h - t * 0.75, hw * 0.35, h + t * 0.7);
+    c.restore();
+  }
+  ITEM.rainbowcrystal = function (c, x, y) {
+    var B = RBC;
+    shadow(c, x, y, 12, 3);
+    /* the little wooden stand */
+    c.fillStyle = B.woodD; c.fillRect(x - 9, y - 6, 18, 6);
+    c.fillStyle = B.wood; c.fillRect(x - 9, y - 8, 18, 3);
+    c.fillStyle = B.woodL; c.fillRect(x - 9, y - 8, 18, 0.9);
+    /* three clear crystals growing together */
+    rbcCrystal(c, x - 4.5, y - 7.5, 5, 9, -0.3);
+    rbcCrystal(c, x + 4.5, y - 7.5, 5, 7, 0.28);
+    rbcCrystal(c, x, y - 7.5, 6.4, 15, 0.02);
+  };
+  /* one little rainbow lying on the floor: a thin streak of light with
+     its colours running from red to violet, never stripes */
+  function rbcPatch(c, x, y, len, ang, alpha) {
+    var B = RBC, g;
+    c.save(); c.translate(x, y); c.rotate(ang); c.globalAlpha *= alpha;
+    g = c.createLinearGradient(-len / 2, 0, len / 2, 0);
+    B.bands.forEach(function (col, i) { g.addColorStop(i / (B.bands.length - 1), col); });
+    /* a faint wide glow, then a thin bright streak of light: light, never
+       a little coloured sweet */
+    c.fillStyle = g; c.globalAlpha *= 0.35; c.beginPath(); c.ellipse(0, 0, len / 2, 1.2, 0, 0, Math.PI * 2); c.fill();
+    c.globalAlpha /= 0.35; c.globalAlpha *= 0.8; c.beginPath(); c.ellipse(0, 0, len / 2 - 0.4, 0.5, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  A.rainbowCrystalLive = function (c, x, y, t, u, still, sunny) {
+    var B = RBC, S = A.rainbowCrystalAt(u, still, sunny), i;
+    if (!S.n) return;
+    for (i = 0; i < S.n; i++) {
+      var a = S.turn + i / S.n * Math.PI * 2 + 0.4, px = x + Math.cos(a) * B.rx, py = y + 0.5 + Math.sin(a) * B.ry;
+      /* one that has gone round behind the stand is hidden by it */
+      if (Math.abs(px - x) < 11 && py < y + 1) continue;
+      rbcPatch(c, px, py, 7, 0.22 * Math.sin(a), S.glow * (0.75 + 0.25 * Math.sin(a * 2 + 1)));
+    }
+    /* a glint high on the middle crystal */
+    c.save(); c.globalAlpha *= S.glow; c.fillStyle = '#ffffff';
+    c.beginPath(); c.ellipse(x + 0.8, y - 19.5, 0.9, 2.2, 0.3, 0, Math.PI * 2); c.fill();
+    c.restore();
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -7789,6 +7866,7 @@
     if (id === 'saturnlamp' && !still) A.saturnLampLive(c, x, y, t || 0, -1, true);   // in Things, glowing softly, its ring open
     if (id === 'letterpress' && !still) A.letterpressLive(c, x, y, t || 0, -1, true);   // in Things, with its three printed cards
     if (id === 'marblingtray' && !still) A.marblingTrayLive(c, x, y, t || 0, -1, true);   // in Things, with today's print beside it
+    if (id === 'rainbowcrystal' && !still) A.rainbowCrystalLive(c, x, y, t || 0, -1, true, true);   // in Things, with its little rainbows
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);

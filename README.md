@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A rainbow crystal for your home (v1.456.1)** - a new thing in Things,
+  `rainbowcrystal` (Rainbow crystal, 25 sparkles): three clear quartz
+  crystals growing together on a little wooden stand (painted once,
+  `ITEM.rainbowcrystal`). On a sunny day, which is daytime with no rain or
+  snow (`rainbowSunny`), five little rainbows lie on the floor around it,
+  each a soft patch running from red to violet, never stripes, and one
+  that goes round behind the stand is hidden by it; when she walks up
+  close (`GG.HomeArt.RAINBOWCRYSTAL.reach`), they slowly drift round it
+  and a glint brightens on the crystal (`rainbowCrystalAt(u)`, drawn live
+  by `rainbowCrystalLive`, each crystal keeping its own clock in
+  `rainbowCrystalState`, and `house.js` starting it when she comes
+  close). At night, or while it rains or snows, there are none; for less
+  motion they stay where they are. Pure quartz, traditionally called rock
+  crystal or clear quartz, is colourless and transparent (Wikipedia,
+  Quartz). What's new now keeps only the names of 1.454.0 and 1.454.1.
+  Test: `tests29820/rainbowcrystal.js` (outside the repo).
+
 * **Amethyst, citrine, rose quartz or smoky quartz? (v1.456)** - a quartz
   board, `src/game/quartzkinds.js` (`GG.QuartzKinds`, on `GG.pickTable` with
   its usual answers and buttons, save key, card and screen `quartzkinds`,
