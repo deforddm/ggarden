@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.437.0';
+  GG.VERSION = '1.437.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.437.1', title: 'A fibre optic lamp for your home',
+      lines: [
+        'In Things, for 20 sparkles, there is now a fibre optic lamp for your cottage: a fan of thin strands rising from a little base, branching out a bit like a nerve cell’s dendrites, with a dot of coloured light at the tip of each one.',
+        'Its colours drift slowly round the rainbow, and they shine brighter when you walk up close. It glows at night too.',
+        'Light goes in at the bottom of each strand and stays inside it, bouncing off its sides, until it shines out at the tip. Real optical fibres are made of glass or plastic, and some are about as thin as a hair.'
+      ]
+    },
     {
       v: '1.437.0', title: 'Dendrite, axon, myelin or synapse?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for does something: the macaw flies in to its branch, the cockatoo raises its crest and bobs to a beat, the kea lifts a wing to show the orange beneath, or the budgerigar hops along its perch to ring a little bell.',
         'After the three cards, there is a question a day about parrots, and twelve facts for your notebook, under Kinds of animal.'
       ]
-    },
-    {
-      v: '1.435.1', title: 'A plasma ball for your home',
-      lines: [
-        'In Things, for 20 sparkles, there is now a plasma ball for your cottage: a glass ball on a black stand, with tendrils of coloured light that wander slowly about inside it.',
-        'Walk up close, and one tendril reaches out to your side, brighter and thinner, just as one does to a fingertip on the glass. At night it glows.',
-        'Nikola Tesla invented the plasma lamp. The glass is filled with gases such as neon, round a little ball in the middle.'
-      ]
-    },
-    {
-      v: '1.435.0', title: 'Which static electricity machine?',
-      lines: [
-        'A new table, the static machines board, stands north-west of the house, in the taiga.',
-        'Each day three cards come up about four machines that make static electricity: the Van de Graaff generator, the Wimshurst machine, the electrophorus and the Kelvin water dropper. Say which machine each card is about.',
-        'On the board, the one you are looking for does its work: a belt carries charge up to a metal ball, two discs turn opposite ways, a plate is rubbed, touched and lifted, or drops of water fall into two cans, until a little spark jumps.',
-        'After the three cards, there is a question a day about static electricity machines, and twelve facts for your notebook, under Electricity.'
-      ]
     }
   ].concat([
+    '1.435.1 A plasma ball for your home',
+    '1.435.0 Which static electricity machine?',
     '1.434.1 Five Platonic solids for your home',
     '1.434.0 Which Platonic solid?',
     '1.433.1 A sticky note board for your home',

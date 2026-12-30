@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.435 brought, as the game's What's new card said it at the time. From 1.435 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.436 brought, as the game's What's new card said it at the time. From 1.436 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.435.1: A plasma ball for your home
+
+- In Things, for 20 sparkles, there is now a plasma ball for your cottage: a glass ball on a black stand, with tendrils of coloured light that wander slowly about inside it.
+- Walk up close, and one tendril reaches out to your side, brighter and thinner, just as one does to a fingertip on the glass. At night it glows.
+- Nikola Tesla invented the plasma lamp. The glass is filled with gases such as neon, round a little ball in the middle.
+
+## 1.435.0: Which static electricity machine?
+
+- A new table, the static machines board, stands north-west of the house, in the taiga.
+- Each day three cards come up about four machines that make static electricity: the Van de Graaff generator, the Wimshurst machine, the electrophorus and the Kelvin water dropper. Say which machine each card is about.
+- On the board, the one you are looking for does its work: a belt carries charge up to a metal ball, two discs turn opposite ways, a plate is rubbed, touched and lifted, or drops of water fall into two cans, until a little spark jumps.
+- After the three cards, there is a question a day about static electricity machines, and twelve facts for your notebook, under Electricity.
 
 ## 1.434.1: Five Platonic solids for your home
 

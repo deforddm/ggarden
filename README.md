@@ -4921,6 +4921,23 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A fibre optic lamp for your home (v1.437.1)** - after the nerve cells
+  board, a fibre optic lamp for her cottage, in Things for 20 sparkles
+  (`fibrelamp` in `src/data/homedecor.js`): a fan of 15 thin strands rising
+  from a little dark base, branching out a bit like a nerve cell's dendrites
+  (`GG.HomeArt.fibreTip`), with a dot of coloured light at each tip. The
+  colours drift slowly round the rainbow (`GG.HomeArt.fibreHue`), and shine
+  brighter when she comes close (`GG.HomeArt.FIBRELAMP.reach`); it glows at
+  night, and for less motion its colours keep still. The base and strands
+  are painted once (`ITEM.fibrelamp`) and the lights drawn live
+  (`GG.HomeArt.fibreLampLive`, `src/render/homeart.js`), in her cottage
+  (`src/game/house.js`) and in Things. From Wikipedia on the optical fibre:
+  a flexible glass or plastic fibre that carries light from one end to the
+  other, kept inside it by total internal reflection, used for decoration in
+  signs, art and toys, its strands about the size of a human hair. What's
+  new now keeps only the names of 1.435.0 and 1.435.1 (their words are in
+  `HISTORY.md`). Test: `tests29060/fibrelamp.js` (outside the repo).
+
 * **Dendrite, axon, myelin or synapse? (v1.437)** - a nerve cells board,
   `src/game/neurons.js` (`GG.Neurons`, on `GG.pickTable` with its usual
   answers and buttons, save key, card and screen `neurons`, ids `xs-`, the

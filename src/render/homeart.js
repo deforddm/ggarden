@@ -6415,6 +6415,56 @@
     var left = typeof faceLeft === 'boolean' ? faceLeft : P.dir < 0;
     if (GG.AnimalArt) GG.AnimalArt.draw(c, { id: 'stand_budgie', art: B.art, size: 1 }, x + P.x, top - 0.6 - P.up, 0.42, left, 0.3, 0, null);
   };
+  /* v1.437.1: after the nerve cells board, a fibre optic lamp for her
+     cottage: a fan of thin strands rising from a little base, branching out
+     like a nerve cell's dendrites, each with a dot of coloured light at its
+     tip. The colours drift slowly round the rainbow, and when she walks up
+     close the tips shine brighter; it glows at night (Wikipedia, Optical
+     fiber: a flexible glass or plastic fibre that carries light from one
+     end to the other; light is kept inside it by total internal
+     reflection; optical-fibre lamps are used for decoration, in signs, art
+     and toys; the strands of glass fibre are about the size of a human
+     hair). For less motion its colours keep still. The base and strands
+     are painted once (ITEM.fibrelamp); the lights at the tips are drawn
+     live (A.fibreLampLive). */
+  var FBL = { n: 15, reach: 56, base: '#34343e', baseL: '#4a4a58', strand: 'rgba(226,236,250,0.55)', top: -14, len: 32, spread: 0.68, speed: 24 };
+  A.FIBRELAMP = FBL;
+  /* where strand i's tip is, from the lamp's base at (x, y) */
+  A.fibreTip = function (i, x, y) {
+    var B = FBL, u = B.n > 1 ? i / (B.n - 1) : 0.5, a = (u - 0.5) * 2 * B.spread, L = B.len * (0.9 + 0.1 * Math.cos((u - 0.5) * 5)) * (i % 2 ? 0.8 : 1);
+    return [x + Math.sin(a) * L * 0.85, y + B.top - Math.cos(a) * L * 0.95 + Math.abs(Math.sin(a)) * 10];
+  };
+  /* the hue of strand i's light at time t; still keeps it where it starts */
+  A.fibreHue = function (i, t, still) {
+    var u = +t || 0; if (!isFinite(u) || still || (GG.FxUI && GG.FxUI.reduced && GG.FxUI.reduced())) u = 0;
+    return ((u * FBL.speed + i * 360 / FBL.n) % 360 + 360) % 360;
+  };
+  ITEM.fibrelamp = function (c, x, y) {
+    var B = FBL, sx = x, sy = y + B.top;
+    shadow(c, x, y, 12, 3);
+    /* the strands, painted once */
+    c.strokeStyle = B.strand; c.lineWidth = 0.6; c.lineCap = 'round';
+    for (var i = 0; i < B.n; i++) {
+      var p = A.fibreTip(i, x, y), mx = sx + (p[0] - sx) * 0.3, my = Math.min(p[1], sy - B.len * 0.8) - 6;
+      c.beginPath(); c.moveTo(sx + (i - (B.n - 1) / 2) * 0.25, sy); c.quadraticCurveTo(mx, my, p[0], p[1]); c.stroke();
+    }
+    /* the base: a little dark cone with a collar round the strands */
+    c.fillStyle = B.base; pen(c, x - 8, y - 1); c.lineTo(x - 3.2, sy + 2); c.lineTo(x + 3.2, sy + 2); c.lineTo(x + 8, y - 1); shut(c);
+    c.fillStyle = B.baseL; ell(c, x, y - 1.2, 8, 2.2);
+    c.fillStyle = B.base; ell(c, x, y - 1.6, 7.6, 1.8);
+    c.fillStyle = B.baseL; c.fillRect(x - 3, sy, 6, 3);
+  };
+  A.fibreLampLive = function (c, x, y, t, near, still) {
+    var B = FBL, glow = near ? 1.6 : 1;
+    for (var i = 0; i < B.n; i++) {
+      var p = A.fibreTip(i, x, y), h = A.fibreHue(i, t, still), col = 'hsl(' + h.toFixed(0) + ',95%,70%)';
+      var g = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], 3.2 * glow);
+      g.addColorStop(0, 'hsla(' + h.toFixed(0) + ',100%,75%,0.75)'); g.addColorStop(1, 'hsla(' + h.toFixed(0) + ',100%,70%,0)');
+      c.fillStyle = g; circ(c, p[0], p[1], 3.2 * glow);
+      c.fillStyle = col; circ(c, p[0], p[1], 1.1);
+      c.fillStyle = 'rgba(255,255,255,0.85)'; circ(c, p[0], p[1], 0.45);
+    }
+  };
   ITEM._decorate = function (c, x, y) {
     shadow(c, x, y, 18, 4);
     nib(c, '#a0703f', 2.2); c.lineCap = 'round';
@@ -6521,6 +6571,7 @@
     if (id === 'solidshelf' && !still) A.solidShelfLive(c, x, y, 0, true);   // in Things, still
     if (id === 'plasmaball' && !still) A.plasmaBallLive(c, x, y, t || 0, null);   // in Things, its tendrils of light
     if (id === 'budgiestand' && !still) A.budgieStandLive(c, x, y, t || 0, null, true);   // in Things, its budgerigar sitting on its perch
+    if (id === 'fibrelamp' && !still) A.fibreLampLive(c, x, y, t || 0, false, true);   // in Things, the lights at its tips
     if (id === 'beanmachine') A.beanMachineLive(c, x, y, t || 0, still);   // in Things, its slots full
     if (id === 'planthanger' && !still) A.plantHangerLive(c, x, y, t || 0);
     if (id === 'pantograph' && !still) A.pantographLive(c, x, y, t || 0);
