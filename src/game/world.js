@@ -1115,6 +1115,12 @@
          (GG.Kite, GG.FX.drawKite) */
       this.kitepost = { type: 'kitepost', x: HOUSE.x - 90, y: HOUSE.y + 210, r: 16, seed: 0.5, solid: true, rad: 4 };
       self.props.push(this.kitepost); self._addSolid(this.kitepost);
+      /* (v1.446.1) and, after the batteries board, a solar lamp on a little
+         stake outside the fence, to the right of the gate, past the wind
+         turbine, set down the same way; it lights itself when it is dark
+         (GG.SolarLamp, GG.FX.drawLights) */
+      this.solarlamp = { type: 'solarlamp', x: HOUSE.x + 215, y: HOUSE.y + 120, r: 12, seed: 0.5, solid: true, rad: 3 };
+      self.props.push(this.solarlamp); self._addSolid(this.solarlamp);
 
       add('sign', 4180, 1660, 26, false, 0, { label: 'Meadow' });
       add('sign', 5400, 1860, 26, false, 0, { label: 'Woods' });
@@ -1178,12 +1184,14 @@
 
       /* (v1.375.1) the flowers, tufts and reeds that grew just where the
          prairie dogs' mounds are go, once everything has been set down */
-      var PDT = this.prairiedogs, FCL = this.floralclock;
+      var PDT = this.prairiedogs, FCL = this.floralclock, SLP = this.solarlamp;
       for (var q = this.props.length - 1; PDT && q >= 0; q--) {
         var o = this.props[q];
         if (!o.solid && (o.type === 'flower' || o.type === 'grassTuft' || o.type === 'reed') && Math.abs(o.x - PDT.x) < 46 && Math.abs(o.y - PDT.y) < 24) this.props.splice(q, 1);
         /* (v1.416.1) and those where the floral clock's bed is */
         else if (FCL && !o.solid && (o.type === 'flower' || o.type === 'grassTuft' || o.type === 'reed') && Math.abs(o.x - FCL.x) < 48 && Math.abs(o.y - FCL.y) < 28) this.props.splice(q, 1);
+        /* (v1.446.1) and those just where the solar lamp stands, so none hides it */
+        else if (SLP && !o.solid && (o.type === 'flower' || o.type === 'grassTuft' || o.type === 'reed') && Math.abs(o.x - SLP.x) < 26 && o.y > SLP.y - 10 && o.y < SLP.y + 34) this.props.splice(q, 1);
       }
       this.props.push({ type: 'house', x: HOUSE.x, y: HOUSE.y, r: HOUSE.w, seed: 0.5, solid: false });
       this.chunks = null;

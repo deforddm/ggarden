@@ -864,6 +864,26 @@
     }
   };
 
+  /* v1.446.1: the solar lamp outside the fence: a thin dark stake, a
+     little frosted glass and a cap with a solar panel on top. When it is
+     dark its glass is lit (and GG.FX.drawLights adds its glow) */
+  P.solarlamp = function (c, x, y, r) {
+    var on = !!(GG.SolarLamp && GG.SolarLamp.on());
+    shadow(c, x, y, r * 0.6, r * 0.2);
+    c.save(); c.translate(x, y); c.scale(1.3, 1.3);
+    var top = -22;
+    c.fillStyle = '#3a3e44'; c.fillRect(-1.2, top + 13, 2.4, -top - 13);
+    c.fillStyle = '#4a4f56'; c.fillRect(-3.2, top + 12, 6.4, 2);
+    /* the glass */
+    c.fillStyle = on ? '#fff1b0' : 'rgba(226,234,240,0.95)'; c.fillRect(-4.6, top + 4, 9.2, 8);
+    c.fillStyle = on ? 'rgba(255,255,236,0.95)' : 'rgba(255,255,255,0.7)'; c.fillRect(-3.4, top + 4.5, 1.6, 7);
+    /* its cap, with a little dark blue solar panel on top */
+    c.fillStyle = '#2e3238'; c.fillRect(-6, top + 1.5, 12, 3);
+    c.fillStyle = '#26406e'; c.beginPath(); c.moveTo(-6, top + 1.5); c.lineTo(-4.5, top - 1); c.lineTo(4.5, top - 1); c.lineTo(6, top + 1.5); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(160,190,230,0.55)'; c.lineWidth = 0.6; c.beginPath(); c.moveTo(-1.6, top - 1); c.lineTo(-2, top + 1.5); c.moveTo(1.6, top - 1); c.lineTo(2, top + 1.5); c.stroke();
+    c.restore();
+  };
+
   /* v1.409.1: the cup anemometer outside the fence: a slim pole on a
      little base, and at its top a hub with three arms, each ending in a
      cup, seen from a little above, turned to GG.FX.anemoA; the cups at

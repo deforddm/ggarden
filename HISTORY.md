@@ -1,6 +1,19 @@
 # Guin's Garden: the history
 
-What each version before 1.444 brought, as the game's What's new card said it at the time. From 1.444 on, it is in the game itself (`src/data/changelog.js`).
+What each version before 1.445 brought, as the game's What's new card said it at the time. From 1.445 on, it is in the game itself (`src/data/changelog.js`).
+
+## 1.444.1: A rainstick for your home
+
+- In Things, for 25 sparkles, there is now a rainstick for your cottage: a long tube of dried cactus, painted with bands of colour, standing upright on a little wooden post.
+- When you walk up close, it turns over every few seconds, and a few little drops of rain drift down beside it as the pebbles inside fall to its other end.
+- Rainsticks are believed to have been invented in South America by the Mapuche. Small pins or thorns inside make the falling pebbles bounce, with a sound like rain.
+
+## 1.444.0: Petrichor, virga, sunshower or diamond dust?
+
+- A new table, the weather wonders board, stands west of the house, in the savanna.
+- Each day three cards come up about four small wonders of the weather: petrichor, virga, sunshowers and diamond dust. Say which one each card is about.
+- On the board, the one you are looking for happens: rain falls on dry ground and tiny bubbles carry its earthy smell up, streaks of rain slide down from a cloud and fade away before the ground, rain falls in sunshine as a rainbow shows, or tiny ice crystals glitter in a clear, cold sky.
+- After the three cards, there is a question a day about weather wonders, and twelve facts for your notebook, under Weather and ice.
 
 ## 1.443.1: A counting rods tray for your home
 

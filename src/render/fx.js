@@ -283,6 +283,24 @@
       return { dx: -95 - k * 45 + Math.sin(u * 0.9) * 10, dy: -95 - k * 55 + Math.sin(u * 1.7) * 6, a: -0.2 + Math.sin(u * 1.3) * 0.16, p: u * 0.7 };
     }
   };
+  /* v1.446.1: and, after the batteries board, a solar lamp on a little
+     stake outside the fence, to the right of the gate, past the wind
+     turbine. By day the little solar panel on its cap saves up energy
+     from the sunshine in its battery; when it gets dark it turns itself on
+     and glows until morning. The first time she comes up to it, a note
+     says how it works (Wikipedia, Solar lamp: a lighting system made of an
+     LED lamp, solar panels, a battery and a charge controller; the battery,
+     charged by the solar panel, saves up energy and gives power at night,
+     and the light turns itself on at dark and off by day; small ones light
+     up gardens). The lamp is a prop (propart.js); its glow is drawn with
+     the other lights (GG.FX.drawLights) */
+  var SL_NEAR = 100, SL_TELL = 1.5;
+  GG.SolarLamp = {
+    /* the middle of its glass, above its foot */
+    GLASS: 20,
+    /* is it lit just now: when it is dark */
+    on: function () { var T = GG.Time; return !!T && !!(T.isDark && T.isDark()); }
+  };
   GG.Anemometer = {
     /* its cups turn this many times faster than the turbine's blades */
     CUPS: 2.4,
@@ -511,6 +529,18 @@
       if (this.kiteT >= KITE_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
         S.data.seenKite = true; S.save();
         GG.UI.toast('A diamond kite, flying high on its long line! As the air moves round it, it gives the kite lift, and the line holds it against the wind\u2019s pull, so up it stays. Its tail keeps it steady.', 7000);
+      }
+    },
+    slUpdate: function (dt) {
+      var W = GG.World, P = GG.Player, D = W && W.solarlamp, S = GG.Save;
+      if (!D || !P || !S || !S.data || S.data.seenSolarLamp) return;
+      if (Math.hypot(P.x - D.x, P.y - D.y) > SL_NEAR) { this.slT = 0; return; }
+      this.slT += dt;
+      if (this.slT >= SL_TELL && GG.UI && GG.UI.toast && !(GG.UI.toastBusy && GG.UI.toastBusy())) {
+        S.data.seenSolarLamp = true; S.save();
+        GG.UI.toast(GG.SolarLamp.on()
+          ? 'A solar lamp, glowing in the dark! All day its little solar panel saved up energy from the sunshine in its battery, and when it got dark it turned itself on.'
+          : 'A solar lamp! All day its little solar panel saves up energy from the sunshine in its battery, and when it gets dark it turns itself on.', 7000);
       }
     },
     kfUpdate: function (dt, cam, vw, vh, night) {
@@ -1151,6 +1181,7 @@
       this.turbineUpdate(dt, night, rain || snowy);   // v1.353.1
       this.anemoUpdate(dt, night, rain || snowy);   // v1.409.1
       this.kiteUpdate(dt);   // v1.426.1
+      this.slUpdate(dt);   // v1.446.1
       this.kfUpdate(dt, cam, vw, vh, night);   // v1.411.1
       this.sbUpdate(dt);   // v1.414.1
       this.sgUpdate(dt);   // v1.428.1
@@ -1363,6 +1394,15 @@
           c.drawImage(w, H.x - cam.x - hw * 0.62, H.y - cam.y - 16, hw * 1.24, 60);
         }
       }
+      /* v1.446.1: the solar lamp by the gate, lit, and its light on the grass */
+      var SLP = GG.World.solarlamp;
+      if (SLP && GG.SolarLamp && GG.SolarLamp.on()) {
+        var lx = SLP.x - cam.x, ly = SLP.y - GG.SolarLamp.GLASS - cam.y;
+        if (lx > -80 && lx < vw + 80 && ly > -80 && ly < vh + 80) {
+          c.globalAlpha = 0.75 * night; c.drawImage(w, lx - 24, ly - 20, 48, 40);
+          c.globalAlpha = 0.32 * night; c.drawImage(w, lx - 34, ly + 4, 68, 26);
+        }
+      }
       /* fireflies */
       for (i = 0; i < MAX; i++) {
         p = pool[i];
@@ -1389,7 +1429,7 @@
       this.turtle = null; this.turtleT = 0;
       this.alb = null; this.albT = 0;
       this.breeze = []; this.breezeT = 0; this._breezeDir = null; this._breezeCheck = 0;
-      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0; this.kiteT = 0; this.sgSeen = 0;
+      this.dialT = 0; this.raftSeen = 0; this.turbineT = 0; this.pdT = 0; this.anemoT = 0; this.kfSeen = 0; this.sbSeen = 0; this.kiteT = 0; this.sgSeen = 0; this.slT = 0;
     }
   };
 })(window.GG = window.GG || {});

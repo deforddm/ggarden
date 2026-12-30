@@ -30,9 +30,17 @@
 (function (GG) {
   'use strict';
 
-  GG.VERSION = '1.446.0';
+  GG.VERSION = '1.446.1';
 
   GG.CHANGELOG = [
+    {
+      v: '1.446.1', title: 'A solar lamp by the gate',
+      lines: [
+        'A solar lamp stands on a little stake outside the fence, to the right of the gate, past the wind turbine.',
+        'All day the little solar panel on its cap saves up energy from the sunshine in its battery, and when it gets dark it turns itself on and glows until morning.',
+        'The first time you come up to it, a note says how it works.'
+      ]
+    },
     {
       v: '1.446.0', title: 'Alkaline, button cell, lithium-ion or lead-acid?',
       lines: [
@@ -58,25 +66,10 @@
         'On the board, the one you are looking for does what it is known for: an albatross glides on and on over the waves without flapping, a frigatebird puffs up its red throat pouch, a gannet dives into the sea with a splash, and a shearwater skims the waves, tipping from side to side.',
         'After the three cards, there is a question a day about seabirds, and twelve facts for your notebook, under Kinds of animal.'
       ]
-    },
-    {
-      v: '1.444.1', title: 'A rainstick for your home',
-      lines: [
-        'In Things, for 25 sparkles, there is now a rainstick for your cottage: a long tube of dried cactus, painted with bands of colour, standing upright on a little wooden post.',
-        'When you walk up close, it turns over every few seconds, and a few little drops of rain drift down beside it as the pebbles inside fall to its other end.',
-        'Rainsticks are believed to have been invented in South America by the Mapuche. Small pins or thorns inside make the falling pebbles bounce, with a sound like rain.'
-      ]
-    },
-    {
-      v: '1.444.0', title: 'Petrichor, virga, sunshower or diamond dust?',
-      lines: [
-        'A new table, the weather wonders board, stands west of the house, in the savanna.',
-        'Each day three cards come up about four small wonders of the weather: petrichor, virga, sunshowers and diamond dust. Say which one each card is about.',
-        'On the board, the one you are looking for happens: rain falls on dry ground and tiny bubbles carry its earthy smell up, streaks of rain slide down from a cloud and fade away before the ground, rain falls in sunshine as a rainbow shows, or tiny ice crystals glitter in a clear, cold sky.',
-        'After the three cards, there is a question a day about weather wonders, and twelve facts for your notebook, under Weather and ice.'
-      ]
     }
   ].concat([
+    '1.444.1 A rainstick for your home',
+    '1.444.0 Petrichor, virga, sunshower or diamond dust?',
     '1.443.1 A counting rods tray for your home',
     '1.443.0 Tally, quipu, counting rods or clay tokens?',
     '1.442.1 A crystal jar for your home',

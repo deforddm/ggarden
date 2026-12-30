@@ -4921,6 +4921,21 @@ checks something happens.
   (`GG.HomeArt.spineModelLive`, from `spineModelAt(t)`). What's new keeps
   only the names of 1.358.0 and 1.358.1 (their lines are in
   `HISTORY.md`). Test: `tests25960/spinemodel.js` (outside the repo).
+* **A solar lamp by the gate (v1.446.1)** - after the batteries board, a
+  solar lamp on a little stake outside the fence, to the right of the gate,
+  past the wind turbine (`World.solarlamp`, a solid prop drawn by
+  `GG.Props.solarlamp` in `src/render/propart.js`: a thin dark stake, a
+  little frosted glass and a cap with a dark blue solar panel on top). When
+  it is dark (`GG.SolarLamp.on`) its glass is lit, and `GG.FX.drawLights`
+  adds a warm glow round it and a pool of light on the grass. The first time
+  she comes up to it, a note says how it works, by day or by night
+  (`GG.FX.slUpdate`, saved as `seenSolarLamp`). From Wikipedia on the solar
+  lamp: a lighting system made of an LED lamp, solar panels, a battery and a
+  charge controller, whose battery, charged by the solar panel, saves up
+  energy and gives power at night, and which turns itself on at dark. What's
+  new now keeps only the names of 1.444.0 and 1.444.1 (their words are in
+  `HISTORY.md`). Test: `tests29420/solarlamp.js` (outside the repo).
+
 * **Alkaline, button cell, lithium-ion or lead-acid? (v1.446)** - a
   batteries board, `src/game/batteries.js` (`GG.Batteries`, on
   `GG.pickTable` with its usual answers and buttons, save key, card and
